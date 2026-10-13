@@ -64,7 +64,7 @@ export default function WorkPage() {
         <footer className="site-footer">
           <p>Ray Sha</p>
           <p>More activities and everyday photographs.</p>
-          <a href="/index">Browse the index</a>
+          <a href="/personal-index">Browse the index</a>
         </footer>
       </main>
     </div>

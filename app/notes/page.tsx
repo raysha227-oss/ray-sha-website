@@ -93,7 +93,7 @@ export default function NotesPage() {
                 Subway rides and a visit to WAIC. Some photographs stay here
                 simply because I want to remember them.
               </p>
-              <a className="text-link" href="/index">
+              <a className="text-link" href="/personal-index">
                 More rides, hosting, and everyday things
               </a>
             </div>

@@ -50,7 +50,7 @@ export default function AboutPage() {
         <footer className="site-footer">
           <p>Ray Sha</p>
           <p>A personal archive, still in motion.</p>
-          <a href="/index">Full index</a>
+          <a href="/personal-index">Full index</a>
         </footer>
       </main>
     </div>

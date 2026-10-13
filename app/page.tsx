@@ -144,7 +144,7 @@ export default function Home() {
                 speaking, Model UN, environmental organizing, photography,
                 cycling, cooking, and the smaller things around the work.
               </p>
-              <a className="project-cta" href="/index">
+              <a className="project-cta" href="/personal-index">
                 <span>Personal index</span>
                 <strong>Browse the wider archive</strong>
               </a>
@@ -185,7 +185,7 @@ export default function Home() {
         <footer className="site-footer">
           <p>Ray Sha</p>
           <p>Environmental measurement, making, and unfinished questions.</p>
-          <a href="/index">Index</a>
+          <a href="/personal-index">Index</a>
         </footer>
       </main>
     </div>

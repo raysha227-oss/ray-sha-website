@@ -1,5 +1,5 @@
 const navigation = [
-  { label: "Index", href: "/index" },
+  { label: "Index", href: "/personal-index" },
   { label: "Work", href: "/work" },
   { label: "Notes", href: "/notes" },
   { label: "About", href: "/about" },
