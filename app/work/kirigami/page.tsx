@@ -14,7 +14,7 @@ export default function KirigamiPage() {
       <SiteHeader active="Work" />
       <main id="main-content" tabIndex={-1}>
         <header className="project-hero">
-          <p className="eyebrow">Making / 2024—now</p>
+          <p className="eyebrow">Making / 2024 to now</p>
           <h1>A cut made room to move.</h1>
           <p>
             A low-cost robot for carrying sensors into drains, riverbanks, and

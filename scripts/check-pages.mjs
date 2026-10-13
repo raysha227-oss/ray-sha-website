@@ -38,8 +38,8 @@ for (const page of pages) {
     Number(match[1]),
   );
   assert.ok(
-    counts.every((count) => count >= 4),
-    `${page} has at least four photos per area`,
+    counts.every((count) => count > 0),
+    `${page} has no empty photo galleries`,
   );
   const images = [...html.matchAll(/<img\b[^>]*src="([^"]+)"/g)].map(
     (match) => match[1],

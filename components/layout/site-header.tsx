@@ -1,3 +1,5 @@
+import { AppearanceSelect } from "./appearance-select";
+
 const navigation = [
   { label: "Index", href: "/personal-index" },
   { label: "Work", href: "/work" },
@@ -25,6 +27,7 @@ export function SiteHeader({ active }: { active?: string }) {
           ))}
         </ul>
       </nav>
+      <AppearanceSelect />
     </header>
   );
 }

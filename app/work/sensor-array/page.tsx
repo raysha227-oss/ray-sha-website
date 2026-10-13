@@ -53,7 +53,7 @@ export default function SensorArrayPage() {
             />
             <div>
               <p className="kicker">02 / Current project</p>
-              <h2>CoreS3, SEN66, BME688—and a lot of wiring.</h2>
+              <h2>CoreS3, SEN66, BME688, and a lot of wiring.</h2>
               <p>
                 I’m combining particulate and VOC sensing with microclimate,
                 light, and GPS data. The photographs show the electronics on a

@@ -29,7 +29,7 @@ export function EditorialFigure({
   if (galleryKey)
     return (
       <div className={`editorial-figure editorial-gallery ${className}`.trim()}>
-        <PhotoSlider photos={photos} label={caption} />
+        <PhotoSlider photos={photos} label={caption} priority={priority} />
       </div>
     );
   return (

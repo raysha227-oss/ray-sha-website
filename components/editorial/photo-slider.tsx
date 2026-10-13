@@ -15,10 +15,12 @@ export function PhotoSlider({
   photos,
   label,
   variant = "slider",
+  priority = false,
 }: {
   photos: readonly GalleryPhoto[];
   label: string;
   variant?: "slider" | "window";
+  priority?: boolean;
 }) {
   const track = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useState(0);
@@ -88,7 +90,8 @@ export function PhotoSlider({
                 alt={photo.alt}
                 width={photo.width}
                 height={photo.height}
-                loading="lazy"
+                loading={priority ? "eager" : "lazy"}
+                fetchPriority={priority ? "high" : "auto"}
                 decoding="async"
               />
             </a>
@@ -110,6 +113,12 @@ export function PhotoSlider({
         className="photo-track"
         tabIndex={0}
         aria-label="Scroll or use the arrow buttons to browse photos"
+        onKeyDown={(event) => {
+          if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+            event.preventDefault();
+            move(event.key === "ArrowLeft" ? -1 : 1);
+          }
+        }}
         onScroll={() => {
           const element = track.current;
           if (element)
@@ -130,7 +139,8 @@ export function PhotoSlider({
                 alt={photo.alt}
                 width={photo.width}
                 height={photo.height}
-                loading="lazy"
+                loading={priority && index === 0 ? "eager" : "lazy"}
+                fetchPriority={priority && index === 0 ? "high" : "auto"}
                 decoding="async"
                 style={{ objectPosition: photo.focalPosition ?? "50% 50%" }}
               />
@@ -141,7 +151,7 @@ export function PhotoSlider({
       </div>
       <div className="photo-controls">
         <span aria-live="polite" aria-atomic="true">
-          {current + 1} / {photos.length}
+          Photo {current + 1} of {photos.length}
         </span>
         <div>
           <button
@@ -162,26 +172,32 @@ export function PhotoSlider({
           </button>
         </div>
       </div>
-      <div className="photo-thumbnails" aria-label={`Choose a ${label} photo`}>
-        {photos.map((photo, index) => (
-          <button
-            key={photo.src}
-            type="button"
-            onClick={() => select(index)}
-            aria-label={`Show ${label} photo ${index + 1}: ${photo.caption ?? photo.alt}`}
-            aria-current={index === current ? "true" : undefined}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={photo.src}
-              alt=""
-              width={photo.width}
-              height={photo.height}
-              loading="lazy"
-            />
-          </button>
-        ))}
-      </div>
+      <details className="photo-picker">
+        <summary>Choose a photo</summary>
+        <div
+          className="photo-thumbnails"
+          aria-label={`Choose a ${label} photo`}
+        >
+          {photos.map((photo, index) => (
+            <button
+              key={photo.src}
+              type="button"
+              onClick={() => select(index)}
+              aria-label={`Show ${label} photo ${index + 1}: ${photo.caption ?? photo.alt}`}
+              aria-current={index === current ? "true" : undefined}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={photo.src}
+                alt=""
+                width={photo.width}
+                height={photo.height}
+                loading="lazy"
+              />
+            </button>
+          ))}
+        </div>
+      </details>
     </div>
   );
 }

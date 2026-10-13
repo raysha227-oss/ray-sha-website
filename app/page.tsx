@@ -8,50 +8,40 @@ export default function Home() {
     <div className="site-shell">
       <SiteHeader />
       <main id="main-content" tabIndex={-1}>
-        <details className="project-rail">
-          <summary className="project-rail-tab">3 projects</summary>
-          <nav
-            className="project-rail-panel"
-            aria-label="Three connected projects"
-          >
-            <p>One measurement problem, three approaches.</p>
-            <ol>
-              <li>
-                <a href="/work/kirigami">
-                  <span>01</span>
-                  <strong>Reach safely</strong>
-                  <small>Cut PET robot</small>
-                </a>
-              </li>
-              <li>
-                <a href="/work/pesticide-dispersion">
-                  <span>02</span>
-                  <strong>Measure precisely</strong>
-                  <small>Pesticide fieldwork</small>
-                </a>
-              </li>
-              <li>
-                <a href="/work/sensor-array">
-                  <span>03</span>
-                  <strong>Measure sooner</strong>
-                  <small>Mobile sensor array</small>
-                </a>
-              </li>
-            </ol>
-          </nav>
-        </details>
         <section className="prototype-opening" aria-labelledby="opening-title">
-          <div>
-            <p className="eyebrow">Ray Sha / work and everyday things</p>
+          <div className="home-opening-copy">
+            <p className="eyebrow">Environmental research & everyday life</p>
             <h1 id="opening-title">
-              Things I’m making. Things I’m still figuring out.
+              <span>Making things.</span>
+              <span>Figuring things out.</span>
             </h1>
+            <p className="prototype-opening-note">
+              I build environmental sensors and robots, study what remains after
+              spraying, and make room for everyday things.
+            </p>
+            <a className="home-work-link" href="/work">
+              Explore my work
+            </a>
           </div>
-          <p className="prototype-opening-note">
-            I build environmental sensors and robots, do field research, and
-            help run events. I also like cooking, cycling, and sending my
-            friends bad jokes.
-          </p>
+          <figure className="home-opening-photo">
+            <a
+              href="/work/pesticide-dispersion"
+              aria-label="Read about my pesticide field research"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/media/field-monitor.jpg"
+                alt="Ray checking an air-sampling monitor beside the rice plots"
+                width={1800}
+                height={1350}
+                loading="eager"
+                fetchPriority="high"
+              />
+            </a>
+            <figcaption>
+              Checking the air-sampling monitor beside the treated plots.
+            </figcaption>
+          </figure>
         </section>
 
         <div id="work" className="prototype-stream">
@@ -65,7 +55,7 @@ export default function Home() {
               caption="A repeating cut pattern turns a flat PET sheet into a flexible structure."
             />
             <div className="prototype-lead-copy">
-              <p className="kicker">01 / Safety through flexibility</p>
+              <p className="kicker">Safety through flexibility</p>
               <h2>Cutting PET to reach difficult places.</h2>
               <p>
                 Kirigami cut patterns let a light sheet stretch and bend. I used
@@ -82,13 +72,13 @@ export default function Home() {
 
           <article className="prototype-research">
             <div className="prototype-research-copy">
-              <p className="kicker">02 / Precise measurement</p>
+              <p className="kicker">Precise measurement</p>
               <h2>Following what remains after spraying.</h2>
               <p>
                 My interest in drones, mechanics, and environmental science led
                 me to a research team studying UAV-applied fungicides. I helped
                 collect and extract air, crop, soil, and mulch samples to
-                compare their distribution and dissipation—and to think more
+                compare their distribution and dissipation, and to think more
                 carefully about persistence and possible inhalation exposure.
               </p>
               <a
@@ -114,7 +104,7 @@ export default function Home() {
               photos={galleries.sensors}
             />
             <div>
-              <p className="kicker">03 / Timely, accessible sensing</p>
+              <p className="kicker">Timely, accessible sensing</p>
               <h2>From precise samples to repeated measurements.</h2>
               <p>
                 Laboratory tests are precise, but they take time and resources.

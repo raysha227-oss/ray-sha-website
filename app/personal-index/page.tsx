@@ -142,7 +142,7 @@ export default function IndexPage() {
           aria-labelledby="club-title"
         >
           <div>
-            <p className="section-label">E# club / 2024–2026</p>
+            <p className="section-label">E# club / 2024-2026</p>
             <h2 id="club-title">One club, several ways to look.</h2>
             <p>
               E# moved between water testing, drone surveys, classroom
@@ -156,7 +156,7 @@ export default function IndexPage() {
           </div>
           <ol className="club-timeline">
             <li>
-              <p className="section-label">2024–2025 / Water testing</p>
+              <p className="section-label">2024-2025 / Water testing</p>
               <h3>Getting better measurements</h3>
               <p>
                 We moved from test strips to better equipment, compared repeated
@@ -164,7 +164,7 @@ export default function IndexPage() {
               </p>
             </li>
             <li>
-              <p className="section-label">2025–2026 / Drone inspections</p>
+              <p className="section-label">2025-2026 / Drone inspections</p>
               <h3>Looking beyond the sampling point</h3>
               <p>
                 We built a simple imaging drone to add visual context beyond
@@ -172,7 +172,7 @@ export default function IndexPage() {
               </p>
             </li>
             <li>
-              <p className="section-label">2025–2026 / Energy audit</p>
+              <p className="section-label">2025-2026 / Energy audit</p>
               <h3>Bringing the survey back to school</h3>
               <p>
                 We audited twenty classrooms and two buildings, then proposed
