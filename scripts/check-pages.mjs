@@ -17,7 +17,7 @@ for (const page of pages) {
   assert.match(html, /<h1\b/, `${page} needs a page heading`);
   if (page === "/personal-index") {
     assert.ok(
-      html.includes("The rest of what I do."),
+      html.includes("A few things I like."),
       "Personal index renders its own heading",
     );
     assert.ok(

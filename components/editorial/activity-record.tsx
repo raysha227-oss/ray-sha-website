@@ -1,5 +1,6 @@
+import { personalGalleries } from "@/content/personal-galleries";
 import { activityGroups } from "@/content/activity-events";
-import { galleries } from "@/content/galleries";
+
 import { PhotoSlider } from "./photo-slider";
 
 export function ActivityRecord() {
@@ -11,35 +12,32 @@ export function ActivityRecord() {
     >
       <div className="activity-overview">
         <div className="activity-intro">
-          <p className="section-label">ASB / behind the events</p>
-          <h2 id="activity-title">What I actually worked on.</h2>
+          <h2 id="activity-title">School life, together.</h2>
           <p>
-            As Vice President and then President, I helped turn half-finished
-            ideas into events people could actually join. For the Welcome Party,
-            that meant a quiet place to talk, a group game, and food and drinks.
+            For the Welcome Party, we made room for different kinds of
+            socialising: somewhere quiet to talk, a group game, and food and
+            drinks.
           </p>
           <p>
-            I asked what people wanted to take on, changed the plan when someone
-            had too much, and left room for ideas better than mine. Some events
-            were mine to lead; in others, I took one useful part and did it
-            well.
+            Other days meant rehearsing, checking scripts, gathering music
+            recommendations for a campus scavenger hunt, or staying after an
+            event to clean up.
+          </p>
+          <p>
+            I’ve been part of the ASB since Grade 9, first in the Secretariat,
+            then as Vice President, and now as President.
           </p>
         </div>
         <PhotoSlider
-          label="ASB events"
-          photos={galleries.asb}
-          variant="window"
+          label="ASB and friends"
+          photos={personalGalleries.people}
         />
       </div>
       <div className="event-groups">
+        <h3>A few events</h3>
         {activityGroups.map((group) => (
-          <details key={group.title} open={group.role === "Main lead"}>
-            <summary>
-              <span>{group.title}</span>
-              <span className="event-role">
-                {group.role} · {group.events.length} events
-              </span>
-            </summary>
+          <details key={group.title}>
+            <summary>{group.title}</summary>
             <dl>
               {group.events.map(([name, description]) => (
                 <div key={name}>

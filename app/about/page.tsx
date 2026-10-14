@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/layout/site-header";
+import { SiteFooter } from "@/components/layout/site-footer";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "A short introduction to Ray Sha and this working archive.",
+  description:
+    "Ray Sha, on friends, painting, music, family trips, and everyday life.",
 };
 
 export default function AboutPage() {
@@ -11,48 +13,56 @@ export default function AboutPage() {
     <div className="site-shell">
       <SiteHeader active="About" />
       <main id="main-content" tabIndex={-1}>
-        <section className="about-page" aria-labelledby="about-title">
-          <div className="about-title-block">
-            <p className="eyebrow">About / short version</p>
-            <h1 id="about-title">Hi, I’m Ray.</h1>
+        <section className="personal-about" aria-labelledby="about-title">
+          <div className="about-portrait">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/media/cycling-portrait.jpg"
+              alt="Ray wearing a cycling helmet, out on the bike"
+              width={1350}
+              height={1800}
+              loading="eager"
+              fetchPriority="high"
+            />
           </div>
-          <div className="about-copy">
+          <div className="personal-about-copy">
+            <h1 id="about-title">A little about me.</h1>
             <p>
-              I build environmental tools: a flexible kirigami robot, a mobile
-              sensor array, and a Raspberry Pi camera. I also study what happens
-              to pesticide residues after drone spraying.
+              I’m Ray. With friends, I’m usually talking, making exaggerated
+              faces, finding a meme, or telling a dad joke. Sometimes we end up
+              arguing about the news. Sometimes we end up inventing a coded
+              language, which a few of us actually did.
             </p>
             <p>
-              In student government, I plan carefully but try not to treat
-              people like parts in a workflow. I ask what they want to do,
-              notice when the plan is asking too much, and keep space for ideas
-              I did not think of.
+              At home, I’m often the one putting something together: LEGO, a
+              robot, or IKEA furniture. I also plan our family trips, from the
+              itinerary to checking what we’ve packed.
             </p>
             <p>
-              Away from projects, I cycle, cook, play tennis and erhu, paint,
-              take photographs, and make bad jokes. A rabbit, penguin, and seal
-              serve as my unofficial luck committee.
+              I’ve spent years painting Chinese landscapes and flower-and-bird
+              paintings. I like watching the brushstrokes gradually become a
+              scene. I fold paper planes, make kirigami, and play erhu as an
+              amateur.
             </p>
-            <div className="about-links">
-              <a className="text-link" href="/work/kirigami">
-                A making project
-              </a>
-              <a className="text-link" href="/work/pesticide-dispersion">
-                A field research project
-              </a>
-              <a className="text-link" href="/notes">
-                The unfinished questions
-              </a>
+            <p>
+              I cycle, cook, take photographs, and play tennis. A rabbit,
+              penguin, and seal move between my desk and suitcase. They’re my
+              mascots.
+            </p>
+            <p>
+              At school, I work with the ASB, the TV station, the Portrait blog,
+              and the E# club. I also build environmental tools and join field
+              research. You can find those projects in the work collection.
+            </p>
+            <div className="about-personal-links">
+              <a href="/personal-index">Photographs & everyday life</a>
+              <a href="/notes">Conversations & notes</a>
+              <a href="/work">School work & projects</a>
             </div>
           </div>
         </section>
-
-        <footer className="site-footer">
-          <p>Ray Sha</p>
-          <p>A personal archive, still in motion.</p>
-          <a href="/personal-index">Full index</a>
-        </footer>
       </main>
+      <SiteFooter />
     </div>
   );
 }

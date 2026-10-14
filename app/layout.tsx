@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { siteMetadata } from "@/lib/metadata/site";
 import "./globals.css";
 import "./design-refinement.css";
+import "./personal-redesign.css";
 
 export const metadata: Metadata = siteMetadata;
 
