@@ -1,72 +1,153 @@
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/layout/site-header";
-import { PhotoSlider } from "@/components/editorial/photo-slider";
-import { galleries } from "@/content/galleries";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { JournalPhoto } from "@/components/editorial/journal-photo";
+import { personalGalleries as photos } from "@/content/personal-galleries";
+import { activityGroups } from "@/content/activity-events";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Robots, field research, and environmental sensing by Ray Sha.",
+  description:
+    "A collected record of Ray Sha’s research, engineering, school media, and community activities.",
 };
 const projects = [
   {
-    number: "01",
-    title: "Kirigami environmental robot",
-    copy: "Laser-cut PET becomes a flexible, low-cost body for carrying sensors into confined places that can be difficult or unsafe to inspect.",
-    href: "/work/kirigami",
-    gallery: "kirigami",
+    title: "Kirigami robot",
+    body: "A flexible robot, four design iterations, and experiments with water-quality and gas sensors. China International College Students’ Innovation Competition finalist.",
   },
   {
-    number: "02",
     title: "Pesticide field research",
-    copy: "Following drone-applied fungicides through air, crops, soil, and mulch to study distribution, dissipation, persistence, and possible exposure.",
-    href: "/work/pesticide-dispersion",
-    gallery: "fieldwork",
+    body: "Sampling air, leaves, soil, and mulch with a university research team.",
   },
   {
-    number: "03",
-    title: "A mobile air-pollution sensor array",
-    copy: "The current project: a CoreS3, SEN66, BME688, and other sensors working together for timely, geolocated measurements while moving.",
-    href: "/work/sensor-array",
-    gallery: "sensors",
+    title: "Portable sensor array",
+    body: "An ongoing build for air-pollution measurements with location and weather data.",
   },
-] as const;
+];
 export default function WorkPage() {
   return (
     <div className="site-shell">
       <SiteHeader active="Work" />
-      <main id="main-content" tabIndex={-1}>
-        <header className="index-hero">
-          <p className="eyebrow">Work / making and measuring</p>
-          <h1>Out of the notebook.</h1>
-          <p>The builds, field days, and measurements behind the projects.</p>
+      <main id="main-content" tabIndex={-1} className="journal-work">
+        <header className="journal-page-title">
+          <h1>
+            Some of
+            <br />
+            <span>my work.</span>
+          </h1>
+          <p>
+            Things built, questions followed,
+            <br />
+            and work done with other people.
+          </p>
         </header>
-        <section className="work-collection" aria-label="Selected projects">
-          {projects.map((project) => (
-            <article className="work-collection-entry" key={project.number}>
-              <PhotoSlider
-                label={project.title}
-                photos={galleries[project.gallery]}
-                variant="window"
-              />
-              <div>
-                <p className="kicker">{project.number} / Work</p>
-                <h2>
-                  <a href={project.href}>{project.title}</a>
-                </h2>
-                <p>{project.copy}</p>
-                <a className="text-link" href={project.href}>
-                  Open the project
-                </a>
-              </div>
-            </article>
-          ))}
+        <section
+          id="research"
+          className="work-archive"
+          aria-labelledby="research-title"
+        >
+          <h2 id="research-title">Research & engineering</h2>
+          <div>
+            {projects.map((project) => (
+              <article key={project.title}>
+                <h3>{project.title}</h3>
+                <p>{project.body}</p>
+              </article>
+            ))}
+          </div>
         </section>
-        <footer className="site-footer">
-          <p>Ray Sha</p>
-          <p>More activities and everyday photographs.</p>
-          <a href="/index">Browse the index</a>
-        </footer>
+        <section id="school-media" className="work-media">
+          <JournalPhoto photo={photos.camera[0]} />
+          <div>
+            <h2>
+              School TV
+              <br />& Portrait.
+            </h2>
+            <p>
+              I photograph campus events, write news, and work on our student
+              portrait blog. Over two years, I published 26 articles and
+              co-founded Portrait.
+            </p>
+            <p>Quill & Scroll journalism nominee.</p>
+          </div>
+        </section>
+        <section id="asb-events" className="work-archive">
+          <h2 id="activity-title">School life, together</h2>
+          <div>
+            <p>
+              I’ve been part of the ASB since Grade 9, first in the Secretariat,
+              then as Vice President, and now as President.
+            </p>
+            <p>
+              For the Welcome Party, we made room for different ways of
+              socialising: somewhere quiet to talk, a group game, and food and
+              drinks.
+            </p>
+            <details>
+              <summary>Events & activities</summary>
+              {activityGroups.map((group) => (
+                <div key={group.title}>
+                  <h3>{group.title}</h3>
+                  <dl>
+                    {group.events.map(([name, description]) => (
+                      <div key={name}>
+                        <dt>{name}</dt>
+                        <dd>{description}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              ))}
+            </details>
+          </div>
+        </section>
+        <section id="club-activities" className="work-archive">
+          <h2>E# Environmental Club</h2>
+          <div>
+            <p>
+              I founded and lead E#. We’ve sampled four rivers and audited 22
+              classrooms, alongside meetings, drone surveys, and environmental
+              discussions.
+            </p>
+            <p>
+              After YYGS, I continued environmental advocacy as Shanghai Chapter
+              President of Students for a Better Future, expanding the chapter
+              to more than 100 students.
+            </p>
+          </div>
+        </section>
+        <section className="work-archive">
+          <h2>More things I’ve pursued</h2>
+          <div>
+            <details>
+              <summary>Debate, economics & other work</summary>
+              <p>
+                I take part in Model UN, British Parliamentary debate, and mock
+                trial. I also coach cross-examination, objections, and briefs.
+              </p>
+              <p>
+                HMUN China 2024 Best Large Delegation; ILMUN 2024 Commendation;
+                WEMUN 2023 and 2024 Honorable Mention; Oxford BP 4th Speaker;
+                SEMT Champion.
+              </p>
+              <p>
+                Independent work on environmental discounting and climate
+                economics. At YYGS Innovations in Science & Technology, a
+                four-member capstone on a fungal gene-editing strategy for
+                plastic degradation.
+              </p>
+              <p>
+                Level 10 Chinese painting certification and more than 200 hours
+                on paper craft.
+              </p>
+            </details>
+            <a className="journal-link" href="/personal-index#art">
+              The personal side of making <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </section>
       </main>
+      <SiteFooter />
     </div>
   );
 }

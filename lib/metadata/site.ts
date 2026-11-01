@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 const title = "Ray Sha";
 const description =
-  "A personal archive of work, notes, objects, and questions.";
+  "Ray Sha: photographs, friends, painting, music, bike rides, and everyday life.";
 
 export const siteMetadata: Metadata = {
   title: {

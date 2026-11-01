@@ -1,193 +1,153 @@
-import { EditorialFigure } from "@/components/editorial";
-import { PhotoSlider } from "@/components/editorial/photo-slider";
-import { galleries } from "@/content/galleries";
 import { SiteHeader } from "@/components/layout/site-header";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { JournalPhoto } from "@/components/editorial/journal-photo";
+import { personalGalleries as photos } from "@/content/personal-galleries";
 
 export default function Home() {
   return (
     <div className="site-shell">
       <SiteHeader />
-      <main id="main-content" tabIndex={-1}>
-        <details className="project-rail">
-          <summary className="project-rail-tab">3 projects</summary>
-          <nav
-            className="project-rail-panel"
-            aria-label="Three connected projects"
-          >
-            <p>One measurement problem, three approaches.</p>
-            <ol>
-              <li>
-                <a href="/work/kirigami">
-                  <span>01</span>
-                  <strong>Reach safely</strong>
-                  <small>Cut PET robot</small>
-                </a>
-              </li>
-              <li>
-                <a href="/work/pesticide-dispersion">
-                  <span>02</span>
-                  <strong>Measure precisely</strong>
-                  <small>Pesticide fieldwork</small>
-                </a>
-              </li>
-              <li>
-                <a href="/work/sensor-array">
-                  <span>03</span>
-                  <strong>Measure sooner</strong>
-                  <small>Mobile sensor array</small>
-                </a>
-              </li>
-            </ol>
-          </nav>
-        </details>
-        <section className="prototype-opening" aria-labelledby="opening-title">
-          <div>
-            <p className="eyebrow">Ray Sha / work and everyday things</p>
+      <main id="main-content" tabIndex={-1} className="journal-home">
+        <section className="journal-cover" aria-labelledby="opening-title">
+          <div className="cover-copy">
             <h1 id="opening-title">
-              Things I’m making. Things I’m still figuring out.
+              A closer look,
+              <br />
+              <span>then another.</span>
             </h1>
+            <p>
+              I’m Ray. I paint, play erhu, take the long way home, and stop for
+              photographs when something catches my eye.
+            </p>
+            <a className="journal-link" href="#thread-title">
+              Follow a thread <span aria-hidden="true">↗</span>
+            </a>
           </div>
-          <p className="prototype-opening-note">
-            I build environmental sensors and robots, do field research, and
-            help run events. I also like cooking, cycling, and sending my
-            friends bad jokes.
+          <JournalPhoto
+            photo={photos.cycling[1]}
+            priority
+            className="cover-landscape"
+          />
+          <JournalPhoto photo={photos.cycling[0]} className="cover-portrait" />
+          <p className="cover-margin-note">
+            A few things from
+            <br />
+            my everyday life.
           </p>
         </section>
-
-        <div id="work" className="prototype-stream">
-          <article className="prototype-lead">
-            <EditorialFigure
-              src="/media/kirigami-pet-cut.jpg"
-              alt="A laser-cut sheet of PET showing a repeating kirigami pattern"
-              width={1200}
-              height={1600}
-              priority
-              caption="A repeating cut pattern turns a flat PET sheet into a flexible structure."
-            />
-            <div className="prototype-lead-copy">
-              <p className="kicker">01 / Safety through flexibility</p>
-              <h2>Cutting PET to reach difficult places.</h2>
-              <p>
-                Kirigami cut patterns let a light sheet stretch and bend. I used
-                them to build a low-cost robot that could carry sensors into
-                drains, riverbanks, and canals where direct inspection can be
-                awkward or unsafe.
-              </p>
-              <a className="project-cta" href="/work/kirigami">
-                <span>Project 01</span>
-                <strong>See the PET cuts and build notes</strong>
-              </a>
-            </div>
-          </article>
-
-          <article className="prototype-research">
-            <div className="prototype-research-copy">
-              <p className="kicker">02 / Precise measurement</p>
-              <h2>Following what remains after spraying.</h2>
-              <p>
-                My interest in drones, mechanics, and environmental science led
-                me to a research team studying UAV-applied fungicides. I helped
-                collect and extract air, crop, soil, and mulch samples to
-                compare their distribution and dissipation—and to think more
-                carefully about persistence and possible inhalation exposure.
-              </p>
-              <a
-                className="project-cta project-cta-light"
-                href="/work/pesticide-dispersion"
-              >
-                <span>Project 02</span>
-                <strong>Follow the field sampling path</strong>
-              </a>
-            </div>
-            <EditorialFigure
-              src="/media/field-monitor.jpg"
-              alt="Ray standing beside an air-sampling monitor at the edge of a rice field"
-              width={1800}
-              height={1350}
-              caption="Checking the monitor beside the treated plots."
-            />
-          </article>
-
-          <article className="prototype-pair">
-            <PhotoSlider
-              label="Building the sensor array"
-              photos={galleries.sensors}
-            />
-            <div>
-              <p className="kicker">03 / Timely, accessible sensing</p>
-              <h2>From precise samples to repeated measurements.</h2>
-              <p>
-                Laboratory tests are precise, but they take time and resources.
-                I’m now building a low-cost mobile array around a CoreS3, SEN66,
-                BME688, and other sensors for near-real-time, geolocated air-
-                pollution measurements. The longer-term goal is a tool that can
-                support field studies and citizen science.
-              </p>
-              <a className="project-cta" href="/work/sensor-array">
-                <span>Project 03</span>
-                <strong>Follow the current sensor build</strong>
-              </a>
-            </div>
-          </article>
-
-          <article className="prototype-pair home-index-preview">
-            <PhotoSlider
-              label="Speaking, organizing, cycling, and cooking"
-              photos={galleries.homeIndex}
-              variant="window"
-            />
-            <div>
-              <p className="kicker">Beyond the three projects</p>
-              <h2>Events, arguments, cameras, rides, and dinner.</h2>
-              <p>
-                The index is a wider picture of me: ASB event planning, public
-                speaking, Model UN, environmental organizing, photography,
-                cycling, cooking, and the smaller things around the work.
-              </p>
-              <a className="project-cta" href="/index">
-                <span>Personal index</span>
-                <strong>Browse the wider archive</strong>
-              </a>
-            </div>
-          </article>
-
-          <aside className="home-notes" aria-label="Notes preview">
-            <div>
-              <p className="section-label">Notes / small thoughts</p>
-              <p>
-                Bad jokes, technology, ethics, energy, and questions I have not
-                finished.
-              </p>
-            </div>
-            <a className="text-link" href="/notes">
-              Open notes
-            </a>
-          </aside>
-        </div>
-
-        <section className="prototype-closing" aria-labelledby="closing-title">
-          <p className="section-label">A working archive</p>
+        <section className="thread-introduction" aria-labelledby="thread-title">
           <div>
-            <h2 id="closing-title">
-              Not everything needs to become a project.
+            <h2 id="thread-title">
+              One thing
+              <br />
+              leads to another.
             </h2>
             <p>
-              Some things deserve a full record. Others are better kept as a
-              photograph, a question, a joke that survives the week, or a note
-              about an idea worth trying later.
+              A ride becomes a photograph. A conversation becomes a made-up
+              language. A few things from my life, connected by the attention I
+              give them.
             </p>
-            <a className="text-link" href="/about">
-              A short introduction
+          </div>
+          <details className="thread-discovery">
+            <summary>
+              Find a small detail <span aria-hidden="true">+</span>
+            </summary>
+            <p>
+              A rabbit, a penguin, and a seal travel between my desk and my
+              suitcase. They’re my mascots.
+            </p>
+            <a className="journal-link" href="/about">
+              A little more about me <span aria-hidden="true">↗</span>
+            </a>
+          </details>
+        </section>
+        <section
+          id="everyday"
+          className="journal-noticing"
+          aria-labelledby="noticing-title"
+        >
+          <div className="section-intro">
+            <h2 id="noticing-title">
+              Taking the
+              <br />
+              <span>long way home.</span>
+            </h2>
+            <p>
+              Water, a bridge, trees overhead. I go out on my bike and sometimes
+              stop for photographs.
+            </p>
+            <a className="journal-link" href="/personal-index#cycling">
+              Along the way <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <JournalPhoto photo={photos.cycling[3]} />
+          <JournalPhoto photo={photos.cycling[2]} />
+        </section>
+        <section className="journal-making" aria-labelledby="fragments-title">
+          <div className="making-copy">
+            <h2 id="fragments-title">
+              One more
+              <br />
+              brushstroke?
+            </h2>
+            <p>
+              I spent tens of hours on a landscape scroll, and still wanted to
+              add another rock texture. Then I sat back and left the empty space
+              alone.
+            </p>
+            <a className="journal-link" href="/notes#art">
+              The painting was already finished{" "}
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div className="making-kitchen">
+            <JournalPhoto photo={photos.cooking[0]} />
+            <div>
+              <h3>Back in the kitchen.</h3>
+              <p>
+                Preparing ingredients, checking the oven, making something to
+                eat together.
+              </p>
+              <a className="journal-link" href="/personal-index#cooking">
+                Come in <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </section>
+        <section className="journal-people" aria-labelledby="people-title">
+          <JournalPhoto photo={photos.people[0]} />
+          <div>
+            <h2 id="people-title">
+              The people
+              <br />
+              <span>in the pictures.</span>
+            </h2>
+            <p>
+              Rehearsals, conversations backstage, and the group photograph
+              afterward. Then a dad joke, probably.
+            </p>
+            <a className="journal-link" href="/personal-index#asb-events">
+              Life together <span aria-hidden="true">↗</span>
             </a>
           </div>
         </section>
-
-        <footer className="site-footer">
-          <p>Ray Sha</p>
-          <p>Environmental measurement, making, and unfinished questions.</p>
-          <a href="/index">Index</a>
-        </footer>
+        <aside id="work" className="journal-ending">
+          <h2>
+            There’s more
+            <br />
+            between the lines.
+          </h2>
+          <div>
+            <a className="journal-link" href="/notes">
+              Conversations & notes <span aria-hidden="true">↗</span>
+            </a>
+            <a className="journal-link" href="/work">
+              A little of my work <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </aside>
       </main>
+      <SiteFooter />
     </div>
   );
 }
