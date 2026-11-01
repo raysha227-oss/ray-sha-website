@@ -39,20 +39,8 @@ export default function AboutPage() {
               itinerary to checking what we’ve packed.
             </p>
             <p>
-              I’ve spent years painting Chinese landscapes and flower-and-bird
-              paintings. I like watching the brushstrokes gradually become a
-              scene. I fold paper planes, make kirigami, and play erhu as an
-              amateur.
-            </p>
-            <p>
-              I cycle, cook, take photographs, and play tennis. A rabbit,
-              penguin, and seal move between my desk and suitcase. They’re my
-              mascots.
-            </p>
-            <p>
-              At school, I work with the ASB, the TV station, the Portrait blog,
-              and the E# club. I also build environmental tools and join field
-              research. You can find those projects in the work collection.
+              A rabbit, penguin, and seal move between my desk and suitcase.
+              They’re my mascots. They come along for the trips, too.
             </p>
             <div className="about-personal-links">
               <a href="/personal-index">Photographs & everyday life</a>

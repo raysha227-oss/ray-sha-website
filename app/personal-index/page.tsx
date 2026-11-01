@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { PhotoSlider } from "@/components/editorial/photo-slider";
-import { ActivityRecord } from "@/components/editorial/activity-record";
 import { galleries } from "@/content/galleries";
 
 export const metadata: Metadata = {
@@ -64,9 +63,8 @@ export default function IndexPage() {
           <div>
             <h2>Behind the camera.</h2>
             <p>
-              I photograph campus events and work with the school TV station.
-              With the Portrait student blog, I also help make space for stories
-              from around school.
+              Sometimes I’m behind the camera. Sometimes I’m in the group
+              photograph afterward.
             </p>
             <p>
               Some photographs are from the event itself. Others are the group
@@ -113,30 +111,34 @@ export default function IndexPage() {
           </article>
         </section>
 
-        <ActivityRecord />
+        <section id="asb-events" className="personal-photo-story">
+          <div>
+            <h2 id="activity-title">The photograph afterward.</h2>
+            <p>
+              Rehearsals, conversations backstage, and staying to clean up
+              together. These are the people around the events.
+            </p>
+          </div>
+          <PhotoSlider
+            label="Friends and school life"
+            photos={personalGalleries.people}
+          />
+        </section>
 
         <section id="club-activities" className="personal-photo-story">
           <div>
-            <h2>With the E# club.</h2>
+            <h2>Out with the club.</h2>
             <p>
-              There are classroom meetings, water-sampling trips, drone surveys,
-              and walks around school for the energy audit.
-            </p>
-            <p>
-              I founded the club and work with the other members on these
-              activities. The audit covered 22 classrooms; our water sampling
-              took us to four rivers.
+              Water-sampling trips, walks around school, and comparing what
+              we’ve found with the other members of E#.
             </p>
           </div>
-          <PhotoSlider label="E# club" photos={galleries.eclub} />
+          <PhotoSlider label="Out with E#" photos={galleries.eclub} />
         </section>
         <section className="personal-photo-story personal-photo-story-reverse">
           <div>
-            <h2>People I met at YYGS.</h2>
-            <p>
-              These are a few photographs from Yale Young Global Scholars:
-              friends, campus, and our group together.
-            </p>
+            <h2>Out together.</h2>
+            <p>Friends, a walk around campus, and an evening by the water.</p>
           </div>
           <PhotoSlider label="YYGS friends" photos={personalGalleries.yygs} />
         </section>

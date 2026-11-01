@@ -126,11 +126,10 @@ export default function WorkPage() {
           </p>
           <div className="research-project-list">
             {projects.map((project) => (
-              <a key={project.href} href={project.href}>
+              <article key={project.href}>
                 <h3>{project.title}</h3>
                 <p>{project.copy}</p>
-                <span>Open project</span>
-              </a>
+              </article>
             ))}
           </div>
           <details className="activity-record-details">

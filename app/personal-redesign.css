@@ -1,4 +1,155 @@
 /* Personal album direction. Existing type, rust, and paper tokens are retained. */
+.portfolio-opening {
+  display: grid;
+  grid-template-columns: 1fr 0.8fr;
+  gap: clamp(3rem, 8vw, 8rem);
+  align-items: center;
+  padding: clamp(3rem, 6vw, 5rem) 0;
+}
+.portfolio-intro h1 {
+  font-size: clamp(3.2rem, 6vw, 5rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  max-width: none;
+}
+.portfolio-intro h1 span {
+  color: var(--accent);
+}
+.portfolio-intro p {
+  max-width: 35ch;
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  margin: 2rem 0 1rem;
+}
+.portfolio-opening figure,
+.portfolio-story figure,
+.portfolio-pair figure {
+  margin: 0;
+}
+.portfolio-opening-photo img {
+  width: 100%;
+  max-height: 42rem;
+  object-fit: cover;
+  aspect-ratio: 4/5;
+}
+.portfolio-opening figcaption,
+.portfolio-story figcaption,
+.portfolio-pair figcaption {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 0.75rem;
+}
+.portfolio-story {
+  display: grid;
+  grid-template-columns: 1fr 0.65fr;
+  gap: clamp(3rem, 10vw, 10rem);
+  align-items: center;
+  padding: clamp(5rem, 10vw, 10rem) 0;
+  border-top: 1px solid var(--border);
+}
+.portfolio-story h2,
+.portfolio-collection h2,
+.portfolio-work h2 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+.portfolio-story-copy {
+  max-width: 37rem;
+}
+.portfolio-story-copy p {
+  max-width: 48ch;
+  font-size: 1.1rem;
+}
+.portfolio-detail-photo {
+  width: 85%;
+  justify-self: end;
+}
+.portfolio-detail-photo img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+}
+.portfolio-collection {
+  border-top: 1px solid var(--border);
+  padding: clamp(5rem, 9vw, 9rem) 0;
+}
+.portfolio-collection-heading {
+  max-width: 40rem;
+  margin-bottom: 3rem;
+}
+.portfolio-collection-heading p {
+  font-size: 1.15rem;
+}
+.portfolio-pair {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+.portfolio-pair figure:nth-child(2) {
+  margin-top: 7rem;
+}
+.portfolio-pair img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+.portfolio-pair figcaption a {
+  color: var(--foreground);
+  margin-left: 0.5rem;
+  text-underline-offset: 0.3em;
+}
+.portfolio-links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 6rem;
+}
+.portfolio-links a {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid var(--foreground);
+  padding: 1rem 0;
+  color: var(--foreground);
+  text-decoration: none;
+  font-size: 1.15rem;
+}
+.portfolio-links a:hover {
+  color: var(--accent);
+}
+.portfolio-work {
+  border-top: 1px solid var(--border);
+  padding: 5rem 0 7rem;
+}
+.portfolio-work h2 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+}
+@media (max-width: 700px) {
+  .portfolio-opening,
+  .portfolio-story {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .portfolio-opening-photo {
+    width: 85%;
+    margin-left: auto !important;
+  }
+  .portfolio-detail-photo {
+    width: 70%;
+  }
+  .portfolio-pair {
+    grid-template-columns: 1fr;
+  }
+  .portfolio-pair figure:nth-child(2) {
+    margin: 0 0 0 15%;
+  }
+  .portfolio-links {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: 4rem;
+  }
+}
 .theme-toggle {
   display: inline-grid;
   place-items: center;
@@ -400,7 +551,7 @@ main [id] {
 .research-project-list {
   margin-block: 2rem;
 }
-.research-project-list > a {
+.research-project-list > article {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr) auto;
   gap: 2rem;
@@ -786,7 +937,7 @@ main [id] {
     gap: 2rem;
     padding-block: 2rem;
   }
-  .research-project-list > a {
+  .research-project-list > article {
     grid-template-columns: 1fr;
     gap: 0.5rem;
   }
