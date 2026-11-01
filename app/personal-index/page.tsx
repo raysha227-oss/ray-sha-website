@@ -1,157 +1,145 @@
-import { personalGalleries } from "@/content/personal-galleries";
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { PhotoSlider } from "@/components/editorial/photo-slider";
-import { galleries } from "@/content/galleries";
+import { JournalPhoto } from "@/components/editorial/journal-photo";
+import { personalGalleries as photos } from "@/content/personal-galleries";
 
 export const metadata: Metadata = {
   title: "Index",
   description:
-    "Cooking, bike rides, photography, painting, erhu, friends, and life at school.",
+    "A personal collection of photographs, painting, cooking, music, and everyday life.",
 };
-
 export default function IndexPage() {
   return (
     <div className="site-shell">
       <SiteHeader active="Index" />
-      <main id="main-content" tabIndex={-1}>
-        <header className="personal-page-heading">
-          <h1>A few things I like.</h1>
-          <p>Photographs, people, and things I do because I enjoy them.</p>
+      <main id="main-content" tabIndex={-1} className="journal-index">
+        <header className="journal-page-title">
+          <h1>
+            A few things
+            <br />
+            <span>I like.</span>
+          </h1>
           <nav
-            className="personal-section-links"
+            className="journal-index-nav"
             aria-label="Explore the personal index"
           >
-            <a href="#cooking">Cooking</a>
             <a href="#cycling">Rides</a>
+            <a href="#cooking">Cooking</a>
             <a href="#photography">Photography</a>
             <a href="#art">Art</a>
             <a href="#music">Music</a>
             <a href="#asb-events">School life</a>
           </nav>
         </header>
-
-        <section id="cooking" className="personal-photo-story">
-          <div>
-            <h2>In the kitchen.</h2>
-            <p>
-              I like cooking at home. Preparing ingredients, checking on the
-              oven, and making something to eat together.
-            </p>
-          </div>
+        <section id="cycling" className="index-rides">
           <PhotoSlider
-            label="Cooking at home"
-            photos={personalGalleries.cooking}
+            label="Bike rides"
+            photos={photos.cycling.slice(1)}
             priority
           />
-        </section>
-        <section
-          id="cycling"
-          className="personal-photo-story personal-photo-story-reverse"
-        >
-          <div>
+          <div className="index-caption">
             <h2>Out for a ride.</h2>
             <p>
               I ride my bike, stop by the water, and sometimes take photographs
-              along the way. These are a few things I’ve stopped for.
+              along the way.
             </p>
           </div>
-          <PhotoSlider label="Bike rides" photos={personalGalleries.cycling} />
         </section>
-        <section id="photography" className="personal-photo-story">
+        <section id="cooking" className="index-kitchen">
           <div>
-            <h2>Behind the camera.</h2>
+            <h2>
+              Something
+              <br />
+              <span>in the oven.</span>
+            </h2>
             <p>
-              Sometimes I’m behind the camera. Sometimes I’m in the group
-              photograph afterward.
-            </p>
-            <p>
-              Some photographs are from the event itself. Others are the group
-              photographs and moments around it.
+              Preparing ingredients, checking on the pastries, and making
+              something to eat together.
             </p>
           </div>
-          <PhotoSlider
-            label="Cameras and friends"
-            photos={personalGalleries.camera}
-          />
+          <JournalPhoto photo={photos.cooking[1]} />
+          <JournalPhoto photo={photos.cooking[3]} />
         </section>
-
-        <section
-          id="notes"
-          className="art-and-music"
-          aria-label="Painting, paper, and music"
-        >
+        <section id="notes" className="index-art">
           <article id="art">
-            <h2>Brushstrokes & paper folds.</h2>
+            <h2>
+              Brushstrokes
+              <br />& paper folds.
+            </h2>
             <p>
               I paint Chinese landscapes and flower-and-bird paintings. I also
               make kirigami structures and fold paper planes.
             </p>
-            <p>
-              Once, while finishing a long landscape scroll, I kept wanting to
-              add another rock texture. After tens of hours of painting, I sat
-              back and left the empty space alone.
-            </p>
-            <a className="personal-link" href="/notes#art">
-              A note about that painting
+            <a className="journal-link" href="/notes#art">
+              A note about leaving space <span aria-hidden="true">↗</span>
             </a>
           </article>
           <article id="music">
-            <h2>Playing erhu.</h2>
+            <h2>
+              And music,
+              <br />
+              <span>too.</span>
+            </h2>
             <p>
-              I’ve been an amateur erhu player for three years. Practising is
-              part of my week, alongside the other things I like doing.
+              I’ve played erhu as an amateur for three years. Practising is part
+              of my week.
             </p>
           </article>
+        </section>
+        <section id="photography" className="index-camera">
+          <JournalPhoto photo={photos.camera[0]} />
+          <div>
+            <h2>
+              Behind
+              <br />
+              the camera.
+            </h2>
+            <p>
+              Sometimes I’m filming the event. Sometimes I’m in the group
+              photograph afterward.
+            </p>
+          </div>
+        </section>
+        <section id="asb-events" className="index-friends">
+          <header>
+            <h2 id="activity-title">
+              The photograph
+              <br />
+              <span>afterward.</span>
+            </h2>
+            <p>Friends, rehearsals, and conversations backstage.</p>
+          </header>
+          <div className="contact-sheet">
+            {photos.people.slice(0, 3).map((photo) => (
+              <JournalPhoto key={photo.src} photo={photo} />
+            ))}
+          </div>
+        </section>
+        <section id="club-activities" className="index-small-stories">
           <article>
-            <h2>On the tennis court.</h2>
-            <p>I play for fun, often in the evening.</p>
-            <PhotoSlider label="Tennis" photos={personalGalleries.tennis} />
-          </article>
-        </section>
-
-        <section id="asb-events" className="personal-photo-story">
-          <div>
-            <h2 id="activity-title">The photograph afterward.</h2>
-            <p>
-              Rehearsals, conversations backstage, and staying to clean up
-              together. These are the people around the events.
-            </p>
-          </div>
-          <PhotoSlider
-            label="Friends and school life"
-            photos={personalGalleries.people}
-          />
-        </section>
-
-        <section id="club-activities" className="personal-photo-story">
-          <div>
-            <h2>Out with the club.</h2>
-            <p>
-              Water-sampling trips, walks around school, and comparing what
-              we’ve found with the other members of E#.
-            </p>
-          </div>
-          <PhotoSlider label="Out with E#" photos={galleries.eclub} />
-        </section>
-        <section className="personal-photo-story personal-photo-story-reverse">
-          <div>
             <h2>Out together.</h2>
-            <p>Friends, a walk around campus, and an evening by the water.</p>
+            <p>
+              Water-sampling trips with E#, a walk around campus, an evening on
+              the tennis court. There’s a lot of life around the activities.
+            </p>
+          </article>
+          <JournalPhoto photo={photos.tennis[0]} />
+        </section>
+        <aside id="about" className="journal-ending">
+          <h2>
+            Rabbit, penguin,
+            <br />
+            seal.
+          </h2>
+          <div>
+            <p>My mascots come along between my desk and my suitcase.</p>
+            <a className="journal-link" href="/about">
+              A little more about me <span aria-hidden="true">↗</span>
+            </a>
           </div>
-          <PhotoSlider label="YYGS friends" photos={personalGalleries.yygs} />
-        </section>
-        <section id="about" className="personal-small-ending">
-          <h2>Rabbit, penguin, seal.</h2>
-          <p>
-            My mascots come along between my desk and my suitcase. They’re part
-            of the picture, too.
-          </p>
-          <a className="personal-link" href="/about">
-            A little more about me
-          </a>
-        </section>
+        </aside>
       </main>
       <SiteFooter />
     </div>

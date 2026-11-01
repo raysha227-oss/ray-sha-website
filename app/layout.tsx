@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { siteMetadata } from "@/lib/metadata/site";
 import "./globals.css";
-import "./design-refinement.css";
-import "./personal-redesign.css";
+import "./editorial.css";
 
 export const metadata: Metadata = siteMetadata;
 
@@ -14,6 +13,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <link
+          rel="preload"
+          href="/fonts/newsreader-variable.ttf"
+          as="font"
+          type="font/ttf"
+          crossOrigin="anonymous"
+        />
         <link
           rel="preload"
           href="/fonts/geist-latin.woff2"

@@ -43,21 +43,25 @@ export function PhotoSlider({
     return () => observer.disconnect();
   }, []);
 
-  function select(index: number) {
+  function select(index: number, instant = false) {
     const element = track.current;
     if (!element) return;
     const next = Math.max(0, Math.min(photos.length - 1, index));
     element.scrollTo({
       left: next * element.clientWidth,
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "instant"
-        : "smooth",
+      behavior:
+        instant || window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
     });
   }
-  function move(direction: number) {
+  function move(direction: number, instant = false) {
     const element = track.current;
     if (!element || !element.clientWidth) return;
-    select(Math.round(element.scrollLeft / element.clientWidth) + direction);
+    select(
+      Math.round(element.scrollLeft / element.clientWidth) + direction,
+      instant,
+    );
   }
   if (!photos.length) return null;
   if (variant === "window")
@@ -109,7 +113,7 @@ export function PhotoSlider({
           onKeyDown={(event) => {
             if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
               event.preventDefault();
-              move(event.key === "ArrowLeft" ? -1 : 1);
+              move(event.key === "ArrowLeft" ? -1 : 1, true);
             }
           }}
           onScroll={() => {
@@ -153,7 +157,7 @@ export function PhotoSlider({
           <div className="gallery-navigation">
             <button
               type="button"
-              onClick={() => move(-1)}
+              onClick={(event) => move(-1, event.detail === 0)}
               disabled={current === 0}
               aria-label={"Previous " + label + " photo"}
             >
@@ -161,7 +165,7 @@ export function PhotoSlider({
             </button>
             <button
               type="button"
-              onClick={() => move(1)}
+              onClick={(event) => move(1, event.detail === 0)}
               disabled={current === photos.length - 1}
               aria-label={"Next " + label + " photo"}
             >
@@ -185,7 +189,7 @@ export function PhotoSlider({
             <button
               key={photo.src}
               type="button"
-              onClick={() => select(index)}
+              onClick={(event) => select(index, event.detail === 0)}
               aria-label={
                 "Show " +
                 label +
