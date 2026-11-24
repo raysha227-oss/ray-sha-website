@@ -446,6 +446,20 @@ export const galleries = {
       height: 1024,
       caption: "New-gen assembly: fitting the updated drive head and electronics.",
     },
+    {
+      src: "/media/kirigami-newgen-head.webp",
+      alt: "Close-up of the 3D-printed circular robot head with twin micro-servos and ribbon cable.",
+      width: 768,
+      height: 1024,
+      caption: "New-gen head: twin micro-servos and ribbon cable mounted in the printed housing.",
+    },
+    {
+      src: "/media/kirigami-newgen-electronics.webp",
+      alt: "Securing the control board wiring and connectors at the workbench.",
+      width: 1024,
+      height: 767,
+      caption: "New-gen electronics: securing the control board and servo harness.",
+    },
   ],
   homeIndex: [
     {

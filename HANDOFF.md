@@ -62,6 +62,8 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/kirigami-newgen-assembly.webp` — /work/kirigami
 - `media/kirigami-newgen-cad.webp` — /work/kirigami
 - `media/kirigami-newgen-design.webp` — /work/kirigami
+- `media/kirigami-newgen-electronics.webp` — /work/kirigami
+- `media/kirigami-newgen-head.webp` — /work/kirigami
 - `media/kirigami-pet-body.jpg` — /
 - `media/kirigami-pet-cut.jpg` — /work/kirigami
 - `media/kirigami-pet-flex.jpg` — /
