@@ -98,10 +98,10 @@ export const personalGalleries = {
   ],
   yygs: [
     photo(
-      "yygs-tower-friends.jpg",
-      "With friends on campus at dusk.",
-      1800,
-      1350,
+      "yygs-group.jpg",
+      "With my YYGS capstone group after presenting.",
+      1600,
+      900,
     ),
     photo("yygs-reading.webp", "Inside the library at Yale.", 1275, 1700),
     photo("yygs-gallery.webp", "A visit to the gallery.", 1275, 1700),

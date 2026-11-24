@@ -25,10 +25,10 @@ export const galleries = {
     },
     {
       src: "/media/asb-vice-president.jpg",
-      alt: "An earlier campaign.",
+      alt: "Speaking onstage during the same ASB campaign.",
       width: 1800,
       height: 1350,
-      caption: "An earlier campaign.",
+      caption: "Speaking onstage during the same ASB campaign.",
     },
   ],
   mockTrial: [

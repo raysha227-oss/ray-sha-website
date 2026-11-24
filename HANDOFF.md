@@ -182,12 +182,12 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/yygs-friends.jpg` — available
 - `media/yygs-gallery.webp` — /off-track
 - `media/yygs-group-session.webp` — available
-- `media/yygs-group.jpg` — available
+- `media/yygs-group.jpg` — /off-track
 - `media/yygs-lecture-friends.jpg` — available
 - `media/yygs-reading.webp` — /off-track
 - `media/yygs-shore.jpg` — available
 - `media/yygs-talk.jpg` — available
-- `media/yygs-tower-friends.jpg` — /off-track
+- `media/yygs-tower-friends.jpg` — available
 
 ## Source archive
 
