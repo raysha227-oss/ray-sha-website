@@ -110,6 +110,12 @@ export const personalGalleries = {
       1275,
     ),
     photo(
+      "yygs-last-night-friends.webp",
+      "Last night at YYGS with a friend.",
+      1600,
+      1200,
+    ),
+    photo(
       "yygs-departure.webp",
       "Departure day at Yale—on the verge of crying.",
       1600,

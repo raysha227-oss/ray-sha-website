@@ -88,8 +88,8 @@ const records = [
     id: "yygs",
     subject: "School life",
     title: "Yale Young Global Scholars",
-    body: "Summer 2025 at Yale—my capstone group, YYGS family, and departure day.",
-    images: photos.yygs.slice(0, 3),
+    body: "Summer 2025 at Yale—my capstone group, YYGS family, our last night, and departure day.",
+    images: photos.yygs.slice(0, 4),
   },
 ];
 export function SubjectIndex() {

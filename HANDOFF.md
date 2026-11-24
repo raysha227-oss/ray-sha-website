@@ -184,6 +184,7 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/yygs-gallery.webp` — available
 - `media/yygs-group-session.webp` — /off-track
 - `media/yygs-group.jpg` — /off-track
+- `media/yygs-last-night-friends.webp` — /off-track
 - `media/yygs-lecture-friends.jpg` — available
 - `media/yygs-reading.webp` — available
 - `media/yygs-shore.jpg` — available
