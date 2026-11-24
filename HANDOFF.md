@@ -63,8 +63,10 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/kirigami-bench.webp` — /work/kirigami
 - `media/kirigami-cut-structure.jpg` — /off-track
 - `media/kirigami-grade9-cad.webp` — /work/kirigami
+- `media/kirigami-grade9-inspect.webp` — /work/kirigami
 - `media/kirigami-grade9-laser.webp` — /work/kirigami
-- `media/kirigami-grade9-wiring.webp` — /work/kirigami
+- `media/kirigami-grade9-manifold.webp` — /work/kirigami
+- `media/kirigami-grade9-sleeve.webp` — /work/kirigami
 - `media/kirigami-newgen-assembly.webp` — /work/kirigami
 - `media/kirigami-newgen-cad.webp` — /work/kirigami
 - `media/kirigami-newgen-design.webp` — /work/kirigami
