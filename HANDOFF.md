@@ -188,7 +188,7 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/trip-friends.webp` — /off-track
 - `media/trip-headphones.webp` — /off-track
 - `media/trip-street.webp` — /off-track
-- `media/tv-camera-work.jpg` — /work
+- `media/tv-camera-work.jpg` — available
 - `media/tv-filming-close.jpg` — available
 - `media/tv-filming-wide.jpg` — available
 - `media/waic-hall.webp` — /off-track
@@ -210,6 +210,7 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/welcome-selfie.jpg` — /work
 - `media/welcome-setup.webp` — /work
 - `media/welcome-team.webp` — /work, global menu
+- `media/work-experience-ray.webp` — /work
 - `media/yygs-campus.jpg` — available
 - `media/yygs-departure.webp` — /off-track
 - `media/yygs-evening-friends.jpg` — available

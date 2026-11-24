@@ -37,7 +37,7 @@ export default function WorkPage() {
         </div>
         <BuildSpecs/>
         <section className="motto"><BlockWipeReveal><small>Design premise // Systems &amp; friction</small><blockquote>Technology is not a magic wand to fix politics. But by designing correct systems that are cheaper/easier, we lower the economic friction of doing the right thing.</blockquote></BlockWipeReveal></section>
-        <section className="experience"><header><small>2022–2026</small><h2>Experience &amp; development</h2><JournalPhoto photo={photos.camera[0]}/></header><div className="milestones">{[
+        <section className="experience"><header><small>2022–2026</small><h2>Experience &amp; development</h2><JournalPhoto photo={{src:"/media/work-experience-ray.webp",alt:"Ray looking back with a smile along a Shanghai street.",caption:"Out in Shanghai.",width:1024,height:768}}/></header><div className="milestones">{[
           ["asb-events","ASB President","2026 · From Secretariat to Vice President and President."],
           ["club-activities","E# Environmental Club","Four rivers sampled and 22 classrooms audited."],
           ["school-media","School TV & Portrait","26 articles over two years. Co-founded Portrait."],
