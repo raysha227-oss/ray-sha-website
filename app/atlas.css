@@ -1774,7 +1774,7 @@ html:has(dialog[open]) {
   z-index: 1;
 }
 .off-track .spread-head .index-banner {
-  object-position: 50% 22%;
+  object-position: 50% 42%;
 }
 .portrait-cover { --cover-title: clamp(4.5rem, 15vw, 13rem); --cover-top: clamp(20px, 3vh, 40px); }
 .portrait-cover h1 { left: 0; right: auto; top: var(--cover-top); bottom: auto; z-index: -1; }
@@ -1806,9 +1806,10 @@ html:has(dialog[open]) {
 .atlas {--pine:#74b49b;font-variant-numeric:tabular-nums;font-feature-settings:"zero" 0}
 .atlas small,.work-stats b,.atlas summary {font-feature-settings:"zero" 0;font-variant-numeric:tabular-nums}
 .river-break {width:100%;height:clamp(180px,30vw,480px);object-fit:cover}
-.hero-peek {position:absolute;inset:0;background:transparent;border:0;padding:0;z-index:1;clip-path:inset(0)}
+.hero-peek {position:absolute;inset:0;background:transparent;border:0;padding:0;z-index:1;clip-path:inset(0);cursor:pointer}
 .hero-peek img {position:absolute;top:calc(var(--cover-top) + var(--cover-title)*.7225);right:0;width:100%;height:calc(100% - var(--cover-top) - var(--cover-title)*.7225);object-fit:contain;object-position:center top;transform:translateX(var(--shift,0px))}
 .hero-peek>span{position:absolute;inset:0}.hero-peek:not([aria-pressed=true])>span {clip-path:url(#portrait-lens)}
+.hero-cue{position:absolute;right:var(--edge);bottom:5%;z-index:3;padding:6px 10px;border:1px solid #24574755;background:#f6f5f0e6;color:#245747;letter-spacing:.08em;pointer-events:none}
 .portrait-cover:has(.hero-peek) {isolation:isolate}
 .portrait-cover .river-hud{pointer-events:none;z-index:3}
 .artifact-frame{border:1px solid #f4f3ee1f;border-radius:12px}
@@ -1830,7 +1831,7 @@ button.ledger-row{width:100%;text-align:left;cursor:pointer}.motto{background:#1
 .off-track .subject figure:before{content:"";display:block;width:6px;height:6px;background:#245747;margin-bottom:8px}
 .page-curtain{view-transition-name:none;background:#74b49b;color:#0a0b0a}
 @media(prefers-reduced-motion:no-preference){.wipe-in::before{animation-duration:440ms}.footer-signature .signature{animation:signature-ink linear both;animation-timeline:view();animation-range:entry 0% entry 100%}@keyframes signature-ink{from{stroke-dasharray:1200;stroke-dashoffset:1200}to{stroke-dasharray:1200;stroke-dashoffset:0}}}
-@media(max-width:700px){.experience{grid-template-columns:1fr}.hero-peek img{width:100%;object-position:center top}.spec-frame{grid-template-columns:auto 1fr}.spec-frame img{grid-column:2}.closing nav{font-size:12px}.year-strip{gap:8px}}
+@media(max-width:700px){.experience{grid-template-columns:1fr}.hero-peek img{width:100%;object-position:center top}.hero-cue{top:calc(var(--cover-top) + 10px);bottom:auto}.spec-frame{grid-template-columns:auto 1fr}.spec-frame img{grid-column:2}.closing nav{font-size:12px}.year-strip{gap:8px}}
 @media(prefers-reduced-motion:reduce){.candid-deck{--fan:1!important}.artifact-grid img+img{transition:none}}
 .ray-mark { display: block; height: auto; pointer-events: none; }
 .mast .ray-mark { width: 32px; stroke: none; }

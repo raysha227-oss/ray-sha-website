@@ -107,7 +107,7 @@ export default function Home() {
         <h2 className="deck-title">Everyday <em>frames</em></h2>
         <section className="candid-deck" aria-label="Everyday photographs">
           {[
-            ["library-friend.jpg", "At the library"],
+            ["library-friend.jpg", "At the library, Yale"],
             ["cooking.jpg", "In the kitchen"],
             ["asb-outdoor-setup.jpg", "Outdoor setup"],
             ["ride-trees.jpg", "Along the ride"],

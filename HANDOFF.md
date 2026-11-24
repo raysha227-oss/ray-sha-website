@@ -18,7 +18,7 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/asb-outdoor-setup.jpg` — /
 - `media/asb-vice-president.jpg` — /work
 - `media/audit-building-entrance.jpg` — available
-- `media/biking-night.jpg` — /off-track
+- `media/biking-night.jpg` — available
 - `media/conrad-booth.webp` — /work/kirigami
 - `media/conrad-setup.webp` — available
 - `media/conrad-team.webp` — /work/kirigami
@@ -170,7 +170,7 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/water-river.jpg` — available
 - `media/water-samples.jpg` — /
 - `media/water-sampling.jpg` — /work
-- `media/water-walk.jpg` — available
+- `media/water-walk.jpg` — /off-track
 - `media/welcome-bracelets.jpg` — /
 - `media/welcome-desk.webp` — /work
 - `media/welcome-lights.webp` — available
