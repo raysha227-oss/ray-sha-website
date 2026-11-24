@@ -1,4 +1,4 @@
-import { Signature } from "./signature";
+import { RayMark } from "@/src/components/RayMark";
 import { RollingText } from "./rolling-text";
 export function SiteFooter() {
   return (
@@ -6,7 +6,7 @@ export function SiteFooter() {
       {/* Native navigation participates in the document curtain transition. */}
       {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
       <a className="footer-signature" href="/" aria-label="Ray Sha home">
-        <Signature className="scroll-stroke" /><strong>Keep it <em>simple.</em></strong>
+        <RayMark className="scroll-stroke" /><strong>Keep it <em>simple.</em></strong>
       </a>
       <nav aria-label="Footer navigation"><small>Pages</small>
         {[

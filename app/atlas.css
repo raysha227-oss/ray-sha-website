@@ -1829,3 +1829,7 @@ button.ledger-row{width:100%;text-align:left;cursor:pointer}.motto{background:#1
 @media(prefers-reduced-motion:no-preference){.wipe-in::before{animation-duration:440ms}.footer-signature .signature{animation:signature-ink linear both;animation-timeline:view();animation-range:entry 0% entry 100%}@keyframes signature-ink{from{stroke-dasharray:1200;stroke-dashoffset:1200}to{stroke-dasharray:1200;stroke-dashoffset:0}}}
 @media(max-width:700px){.experience{grid-template-columns:1fr}.hero-peek img{width:100%;object-position:center top}.spec-frame{grid-template-columns:auto 1fr}.spec-frame img{grid-column:2}.closing nav{font-size:12px}.year-strip{gap:8px}}
 @media(prefers-reduced-motion:reduce){.candid-deck{--fan:1!important}.artifact-grid img+img{transition:none}}
+.ray-mark { display: block; height: auto; pointer-events: none; }
+.mast .ray-mark, .menu-top .ray-mark { width: 32px; stroke: none; }
+.footer-signature .ray-mark { width: 56px; margin-inline: auto; }
+.page-curtain .ray-mark { width: clamp(64px, 8vw, 104px); }

@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
-import { Signature } from "./signature";
+import { RayMark } from "@/src/components/RayMark";
 import { AppearanceSelect } from "./appearance-select";
 import { RollingText } from "./rolling-text";
 const links = [
@@ -24,7 +24,7 @@ export function SiteHeader({ active = "Home" }: { active?: string }) {
       <a href="/" className="wordmark" aria-label="Ray Sha home">
         Ray <b>Sha</b>
       </a>
-      <Signature className="mast-signature" />
+      <RayMark className="mast-signature" />
       <div className="mast-tools">
         <AppearanceSelect />
         <button
@@ -45,7 +45,7 @@ export function SiteHeader({ active = "Home" }: { active?: string }) {
           <span className="wordmark">
             Ray <b>Sha</b>
           </span>
-          <Signature className="menu-signature" />
+          <RayMark className="menu-signature" />
           <button className="menu-key" onClick={() => dialog.current?.close()}>
             Close ×
           </button>

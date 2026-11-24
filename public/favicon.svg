@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 210" fill="none" stroke="#6fa38d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path id="handwriting" pathLength="1" d="M66 92 C66 77 167 16 193 31 C224 48 41 167 36 144 C32 125 139 79 159 141 M145 46 Q107 90 14 197 Q35 154 98 88 M307 12 C292 0 206 60 207 70 C210 86 302 68 302 97 C302 119 147 196 136 181 C142 157 267 110 378 94 M400 112 l2 2"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor">
+  <style>svg { color: #0A0B0A } @media (prefers-color-scheme: dark) { svg { color: #F4F3EE } }</style>
+      <path d="M5 14 15 6 19.5 9 5 19Z" />
+      <path d="M19.5 9 19.5 14 14 22.8Z" opacity="0.72" />
+      <path d="M14 22.8 27 13 27 18.2 18.5 26Z" />
+</svg>

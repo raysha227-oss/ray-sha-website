@@ -1,5 +1,5 @@
 "use client";
-import { Signature } from "../layout/signature";
+import { RayMark } from "@/src/components/RayMark";
 import { useRef } from "react";
 
 const photos = [
@@ -65,7 +65,7 @@ export function CursorPhotoTrail() {
         />
       ))}
       <div>
-        <Signature className="trail-signature" />
+        <RayMark className="trail-signature" />
         <h2>
           Everyday <em>frames</em>
         </h2>

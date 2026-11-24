@@ -18,7 +18,6 @@ export const siteMetadata: Metadata = {
     follow: false,
   },
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
+    icon: { url: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
   },
 };

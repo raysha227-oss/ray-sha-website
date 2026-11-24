@@ -1,7 +1,7 @@
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { RollingText } from "@/components/layout/rolling-text";
-import { Signature } from "@/components/layout/signature";
+import { RayMark } from "@/src/components/RayMark";
 import { HeroCoverReveal, DeckMotion } from "@/components/editorial/HeroCoverReveal";
 export default function Home() {
   return (
@@ -102,7 +102,7 @@ export default function Home() {
               <img src={"/media/" + image} alt="" loading="lazy" />
             </a>
           ))}
-          <Signature className="scroll-stroke" />
+          <RayMark className="scroll-stroke" />
         </section>
         <h2 className="deck-title">Everyday <em>frames</em></h2>
         <section className="candid-deck" aria-label="Everyday photographs">
