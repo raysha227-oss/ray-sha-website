@@ -2,7 +2,6 @@
 import { useRef, useState } from "react";
 import { Signature } from "@/components/layout/signature";
 import { RayMark } from "@/src/components/RayMark";
-import { AppearanceSelect } from "./appearance-select";
 import { RollingText } from "./rolling-text";
 const links = [
   ["Home", "/"],
@@ -27,7 +26,6 @@ export function SiteHeader({ active = "Home" }: { active?: string }) {
       </a>
       <RayMark className="mast-signature" />
       <div className="mast-tools">
-        <AppearanceSelect />
         <button
           className="menu-key"
           onClick={() => dialog.current?.showModal()}
