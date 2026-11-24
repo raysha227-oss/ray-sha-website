@@ -117,6 +117,12 @@ export const personalGalleries = {
     ),
     photo("yygs-reading.webp", "Inside the library at Yale.", 1275, 1700),
     photo("yygs-gallery.webp", "A visit to the gallery.", 1275, 1700),
+    photo(
+      "yygs-terry.webp",
+      "With Terry at Yale—who later connected me to Students for a Greener Future.",
+      1200,
+      1600,
+    ),
   ],
   erhu: [
     photo("erhu-music.webp", "Erhu practice at the music stand.", 1275, 1700),

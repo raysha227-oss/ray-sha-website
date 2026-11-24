@@ -188,6 +188,7 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/yygs-reading.webp` — available
 - `media/yygs-shore.jpg` — available
 - `media/yygs-talk.jpg` — available
+- `media/yygs-terry.webp` — /work
 - `media/yygs-tower-friends.jpg` — available
 
 ## Source archive
