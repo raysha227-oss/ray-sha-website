@@ -178,13 +178,14 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/welcome-setup.webp` — /work
 - `media/welcome-team.webp` — /work, global menu
 - `media/yygs-campus.jpg` — available
+- `media/yygs-departure.webp` — /off-track
 - `media/yygs-evening-friends.jpg` — available
 - `media/yygs-friends.jpg` — available
 - `media/yygs-gallery.webp` — available
 - `media/yygs-group-session.webp` — /off-track
 - `media/yygs-group.jpg` — /off-track
 - `media/yygs-lecture-friends.jpg` — available
-- `media/yygs-reading.webp` — /off-track
+- `media/yygs-reading.webp` — available
 - `media/yygs-shore.jpg` — available
 - `media/yygs-talk.jpg` — available
 - `media/yygs-tower-friends.jpg` — available
