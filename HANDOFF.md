@@ -14,9 +14,9 @@ Paths below are relative to public/. Routes cover primary photos including linke
 
 - `media/array-readout.jpg` — /work
 - `media/asb-backstage-team.jpg` — /
-- `media/asb-campaign.jpg` — /work
+- `media/asb-campaign.jpg` — available
 - `media/asb-outdoor-setup.jpg` — /
-- `media/asb-vice-president.jpg` — /work
+- `media/asb-vice-president.jpg` — available
 - `media/audit-building-entrance.jpg` — available
 - `media/biking-night.jpg` — available
 - `media/conrad-booth.webp` — /work/kirigami
@@ -55,6 +55,9 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/go-robot-finished.jpg` — /work/kirigami
 - `media/go-robot-flex.jpg` — /work/kirigami
 - `media/go-robot-sensor.jpg` — /work/kirigami
+- `media/grade9-rover-bench.webp` — /work
+- `media/grade9-rover-build.webp` — /work
+- `media/grade9-rover-track.webp` — /work
 - `media/handwritten-mark.png` — available
 - `media/hosting-backstage.jpg` — /off-track
 - `media/kirigami-bench.webp` — /work/kirigami

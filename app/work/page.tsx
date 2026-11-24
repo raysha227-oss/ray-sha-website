@@ -49,7 +49,7 @@ export default function WorkPage() {
           ["2026","12","ASB presidency and Welcome Party planning.",photos.welcome],
           ["2025","11","Yale Young Global Scholars and the SEMT mock trial.",[photos.yygs[7],photos.mockTrial[0],photos.mockTrial[4]]],
           ["2024","10","HMUN China Best Large Delegation, ILMUN Commendation and WEMUN Honorable Mention.",galleries.mockTrial.slice(0,3)],
-          ["2023","9","ASB Secretariat and WEMUN Honorable Mention.",[photos.people[1],galleries.asb[2],galleries.asb[3]]]
+          ["2023","9","ASB Secretariat, WEMUN Honorable Mention, and early Arduino robotics builds.",photos.grade9]
         ].map(([year,grade,detail,images])=><details key={String(year)}><summary>{String(year)} · Grade {String(grade)}</summary><p>{String(detail)}</p><div className="year-strip">{Array.isArray(images)&&images.map(photo=><JournalPhoto key={photo.src} photo={photo}/>)}</div></details>)}</section>
         <section id="mock-trial" className="community-row">
           <div className="community-frames">

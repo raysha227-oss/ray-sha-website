@@ -184,4 +184,24 @@ export const personalGalleries = {
     ),
     photo("tennis-court-day.webp", "Waiting for the next ball.", 1275, 1700),
   ],
+  grade9: [
+    photo(
+      "grade9-rover-bench.webp",
+      "Debugging the Arduino rover at the bench in Grade 9.",
+      737,
+      627,
+    ),
+    photo(
+      "grade9-rover-track.webp",
+      "Testing the line-following rover on the floor track.",
+      861,
+      634,
+    ),
+    photo(
+      "grade9-rover-build.webp",
+      "Working through the rover chassis assembly.",
+      881,
+      587,
+    ),
+  ],
 } satisfies Record<string, readonly GalleryPhoto[]>;
