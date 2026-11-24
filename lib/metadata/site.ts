@@ -17,7 +17,4 @@ export const siteMetadata: Metadata = {
     index: false,
     follow: false,
   },
-  icons: {
-    icon: { url: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
-  },
 };

@@ -1,5 +1,5 @@
 "use client";
-import { RayMark } from "@/src/components/RayMark";
+import { Signature } from "@/components/layout/signature";
 import {useEffect,useRef} from "react";
 export function CurtainTransition(){
  const ref=useRef<HTMLDivElement>(null);
@@ -9,5 +9,5 @@ export function CurtainTransition(){
  e.preventDefault();if(busy)return;busy=true;await el.animate([{transform:"translateY(100%)"},{transform:"translateY(0)"}],{duration:280,fill:"forwards"}).finished;sessionStorage.setItem("rs-curtain","1");location.assign(a.href)}
  if(sessionStorage.getItem("rs-curtain")){sessionStorage.removeItem("rs-curtain");if(!matchMedia("(prefers-reduced-motion:reduce)").matches)el.animate([{transform:"translateY(0)"},{transform:"translateY(-100%)"}],280)}
  document.addEventListener("click",navigate);addEventListener("pageshow",reset);return ()=>{document.removeEventListener("click",navigate);removeEventListener("pageshow",reset)}},[]);
- return <div ref={ref} className="page-curtain" aria-hidden="true"><RayMark /></div>
+ return <div ref={ref} className="page-curtain" aria-hidden="true"><Signature /></div>
 }

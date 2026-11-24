@@ -1,4 +1,4 @@
-import { RayMark } from "@/src/components/RayMark";
+import { Signature } from "@/components/layout/signature";
 import { RollingText } from "@/components/layout/rolling-text";
 import { SpreadHeading } from "@/components/editorial/spread-heading";
 import type { Metadata } from "next";
@@ -55,7 +55,7 @@ export default function AboutPage() {
               A rabbit, penguin, and seal move between my desk and suitcase.
               They’re my mascots. They come along for the trips, too.
             </p>
-            <RayMark className="scroll-stroke" />
+            <Signature className="scroll-stroke" />
             <div className="about-personal-links">
               <a href="/off-track">
                 Index

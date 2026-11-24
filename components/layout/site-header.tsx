@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
+import { Signature } from "@/components/layout/signature";
 import { RayMark } from "@/src/components/RayMark";
 import { AppearanceSelect } from "./appearance-select";
 import { RollingText } from "./rolling-text";
@@ -11,10 +12,10 @@ const links = [
   ["About", "/about"],
 ];
 const frames = [
-  "econ-travel",
-  "robot-control-board",
-  "cooking-kitchen",
-  "asb-campaign",
+  "econ-travel.jpg",
+  "robot-control-board.jpg",
+  "cooking-kitchen.jpg",
+  "welcome-team.webp",
 ];
 export function SiteHeader({ active = "Home" }: { active?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -45,7 +46,7 @@ export function SiteHeader({ active = "Home" }: { active?: string }) {
           <span className="wordmark">
             Ray <b>Sha</b>
           </span>
-          <RayMark className="menu-signature" />
+          <Signature className="menu-signature" />
           <button className="menu-key" onClick={() => dialog.current?.close()}>
             Close ×
           </button>
@@ -56,7 +57,7 @@ export function SiteHeader({ active = "Home" }: { active?: string }) {
             {frames.map((f, i) => (
               <img
                 key={f}
-                src={"/media/" + f + ".jpg"}
+                src={"/media/" + f}
                 alt=""
                 loading="lazy"
                 className={highlight === i ? "lit" : ""}

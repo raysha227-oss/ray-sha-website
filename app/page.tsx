@@ -1,7 +1,7 @@
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { RollingText } from "@/components/layout/rolling-text";
-import { RayMark } from "@/src/components/RayMark";
+import { Signature } from "@/components/layout/signature";
 import { HeroCoverReveal, DeckMotion } from "@/components/editorial/HeroCoverReveal";
 export default function Home() {
   return (
@@ -91,7 +91,7 @@ export default function Home() {
               "/work/pesticide-dispersion",
               "water-independent-meter.jpg",
             ],
-            ["Hosting & ASB", "/work#asb-events", "welcome-selfie.jpg"],
+            ["Hosting & ASB", "/work#asb-events", "asb-backstage-team.jpg"],
             ["Kirigami & sensors", "/work/kirigami", "robot-control-board.jpg"],
             ["Group chat & notes", "/notes#friends", "school-friends.jpg"],
           ].map(([label, href, image], i) => (
@@ -102,7 +102,7 @@ export default function Home() {
               <img src={"/media/" + image} alt="" loading="lazy" />
             </a>
           ))}
-          <RayMark className="scroll-stroke" />
+          <Signature className="scroll-stroke" />
         </section>
         <h2 className="deck-title">Everyday <em>frames</em></h2>
         <section className="candid-deck" aria-label="Everyday photographs">

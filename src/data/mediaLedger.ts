@@ -4,7 +4,7 @@ export const mediaLedger = {
     "/work"
   ],
   "media/asb-backstage-team.jpg": [
-    "/work"
+    "/"
   ],
   "media/asb-campaign.jpg": [
     "/work"
@@ -389,7 +389,7 @@ export const mediaLedger = {
   ],
   "media/welcome-lights.webp": [],
   "media/welcome-selfie.jpg": [
-    "/"
+    "/work"
   ],
   "media/welcome-setup.webp": [
     "/work"

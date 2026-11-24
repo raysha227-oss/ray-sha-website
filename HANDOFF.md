@@ -13,8 +13,8 @@ For Vercel import the repository with the Next.js preset and repository root. Us
 Paths below are relative to public/. Routes cover primary photos including linked originals. Menu-only previews are labeled separately. Unassigned images are available for reuse.
 
 - `media/array-readout.jpg` — /work
-- `media/asb-backstage-team.jpg` — /work
-- `media/asb-campaign.jpg` — /work, global menu
+- `media/asb-backstage-team.jpg` — /
+- `media/asb-campaign.jpg` — /work
 - `media/asb-outdoor-setup.jpg` — /
 - `media/asb-vice-president.jpg` — /work
 - `media/audit-building-entrance.jpg` — available
@@ -174,9 +174,9 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/welcome-bracelets.jpg` — /
 - `media/welcome-desk.webp` — /work
 - `media/welcome-lights.webp` — available
-- `media/welcome-selfie.jpg` — /
+- `media/welcome-selfie.jpg` — /work
 - `media/welcome-setup.webp` — /work
-- `media/welcome-team.webp` — /work
+- `media/welcome-team.webp` — /work, global menu
 - `media/yygs-campus.jpg` — available
 - `media/yygs-evening-friends.jpg` — available
 - `media/yygs-friends.jpg` — available

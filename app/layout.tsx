@@ -6,7 +6,13 @@ import "./editorial.css";
 import "./atlas.css";
 import { SmoothScroll, CurtainTransition } from "@/components/layout/motion";
 
-export const metadata: Metadata = siteMetadata;
+export const metadata: Metadata = {
+  ...siteMetadata,
+  icons: {
+    icon: [{ url: "/favicon.svg?v=2", type: "image/svg+xml" }],
+    shortcut: "/favicon.svg?v=2",
+  },
+};
 
 export default function RootLayout({
   children,
