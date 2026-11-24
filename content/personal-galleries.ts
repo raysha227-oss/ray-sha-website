@@ -117,7 +117,7 @@ export const personalGalleries = {
     ),
     photo(
       "yygs-departure.webp",
-      "Departure day at Yale—on the verge of crying.",
+      "Departure day at Yale with Andrea—we toured almost every spot, and I was on the verge of crying.",
       1600,
       1200,
     ),
