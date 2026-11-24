@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { ProjectRecord } from "@/components/editorial/project-record";
-import { JournalPhoto } from "@/components/editorial/journal-photo";
 import { galleries } from "@/content/galleries";
-import { personalGalleries } from "@/content/personal-galleries";
 
 export const metadata: Metadata = {
   title: "Pesticide Array",
@@ -21,16 +19,6 @@ export default function ProjectPage() {
         ["Hardware", "CoreS3 · SEN66 · BME688 · Jetson"],
         ["Field tests", "14 · ECUST"],
       ]}
-      after={
-        <section className="competition-plates" id="water-chemistry">
-          <h2>Environmental science lab: COD, BOD &amp; DO</h2>
-          <div>
-            {personalGalleries.waterChemistry.map((photo) => (
-              <JournalPhoto key={photo.src} photo={photo} />
-            ))}
-          </div>
-        </section>
-      }
     >
       <h2 id="sample-graph-title">Active field research &amp; hardware.</h2>
       <p>

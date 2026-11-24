@@ -44,9 +44,9 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/energy-audit-walkthrough.jpg` — available
 - `media/erhu-bow.webp` — /off-track
 - `media/erhu-music.webp` — /off-track
-- `media/es-bod-titration.webp` — /work/pesticide-array
-- `media/es-cod-tubes.webp` — /work/pesticide-array
-- `media/es-do-bottle.webp` — /work/pesticide-array
+- `media/es-bod-titration.webp` — /off-track
+- `media/es-cod-tubes.webp` — /off-track
+- `media/es-do-bottle.webp` — /off-track
 - `media/everyday-26.jpg` — available
 - `media/everyday-28.jpg` — available
 - `media/everyday-30.jpg` — available

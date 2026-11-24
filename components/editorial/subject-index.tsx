@@ -105,6 +105,13 @@ const records = [
     body: "Walking the World Artificial Intelligence Conference floor—from AI compute racks to an articulated pipe robot built for CH4 inspection.",
     images: photos.waic,
   },
+  {
+    id: "ap-es",
+    subject: "School life",
+    title: "AP Environmental Science",
+    body: "Class lab experiments measuring COD, BOD, and dissolved oxygen (DO) across water samples.",
+    images: photos.waterChemistry,
+  },
 ];
 export function SubjectIndex() {
   const [subject, setSubject] = useState("All");
