@@ -425,6 +425,27 @@ export const galleries = {
       height: 1200,
       caption: "The completed environmental sensing device.",
     },
+    {
+      src: "/media/kirigami-newgen-cad.webp",
+      alt: "3D CAD model of the new-generation kirigami drive gear and actuator head.",
+      width: 1024,
+      height: 851,
+      caption: "New-gen CAD: modelling the updated drive gear and head.",
+    },
+    {
+      src: "/media/kirigami-newgen-design.webp",
+      alt: "Designing the new-generation mounting flange in CAD at the workbench.",
+      width: 1024,
+      height: 682,
+      caption: "New-gen iteration: laying out the flange geometry in CAD.",
+    },
+    {
+      src: "/media/kirigami-newgen-assembly.webp",
+      alt: "Assembling the new-generation kirigami robot head and wiring by hand.",
+      width: 682,
+      height: 1024,
+      caption: "New-gen assembly: fitting the updated drive head and electronics.",
+    },
   ],
   homeIndex: [
     {
