@@ -62,6 +62,8 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/hosting-backstage.jpg` — /off-track
 - `media/kirigami-bench.webp` — /work/kirigami
 - `media/kirigami-cut-structure.jpg` — /off-track
+- `media/kirigami-g11-body.webp` — /work/kirigami
+- `media/kirigami-g11-drive.webp` — /work/kirigami
 - `media/kirigami-grade9-cad.webp` — /work/kirigami
 - `media/kirigami-grade9-inspect.webp` — /work/kirigami
 - `media/kirigami-grade9-laser.webp` — /work/kirigami
