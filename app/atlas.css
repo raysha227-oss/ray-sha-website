@@ -1805,7 +1805,8 @@ html:has(dialog[open]) {
 .river-break {width:100%;height:clamp(180px,30vw,480px);object-fit:cover}
 .hero-peek {position:absolute;inset:0;background:transparent;border:0;padding:0;z-index:1;clip-path:inset(0);cursor:pointer}
 .hero-peek img {position:absolute;top:calc(var(--cover-top) + var(--cover-title)*.7225);right:0;width:100%;height:calc(100% - var(--cover-top) - var(--cover-title)*.7225);object-fit:contain;object-position:center top;transform:translateX(var(--shift,0px))}
-.hero-peek>span{position:absolute;inset:0}.hero-peek:not([aria-pressed=true])>span {clip-path:url(#portrait-lens)}
+.hero-peek>span{position:absolute;inset:0}.hero-peek:not([aria-pressed=true])>span {clip-path:url(#portrait-lens);background:#f6f5f0}
+.portrait-cover:has(.hero-peek[aria-pressed=true]) > img {opacity:0;transition:opacity 220ms ease}
 .hero-cue{position:absolute;right:var(--edge);bottom:5%;z-index:3;padding:6px 10px;border:1px solid #24574755;background:#f6f5f0e6;color:#245747;letter-spacing:.08em;pointer-events:none}
 .portrait-cover:has(.hero-peek) {isolation:isolate}
 .portrait-cover .river-hud{pointer-events:none;z-index:3}
