@@ -12,6 +12,9 @@ For Vercel import the repository with the Next.js preset and repository root. Us
 
 Paths below are relative to public/. Routes cover primary photos including linked originals. Menu-only previews are labeled separately. Unassigned images are available for reuse.
 
+- `media/array-anemometer.webp` — /
+- `media/array-field-roof.webp` — /
+- `media/array-field-setup.webp` — /work/pesticide-array
 - `media/array-readout.jpg` — /work
 - `media/asb-backstage-team.jpg` — /
 - `media/asb-campaign.jpg` — available
@@ -196,9 +199,9 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/water-independent-meter.jpg` — /
 - `media/water-independent-river.jpg` — /
 - `media/water-independent-sampling.jpg` — available
-- `media/water-quality-kit.jpg` — /
+- `media/water-quality-kit.jpg` — available
 - `media/water-river.jpg` — available
-- `media/water-samples.jpg` — /
+- `media/water-samples.jpg` — available
 - `media/water-sampling.jpg` — available
 - `media/water-walk.jpg` — /off-track
 - `media/welcome-bracelets.jpg` — /

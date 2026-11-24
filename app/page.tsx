@@ -54,8 +54,8 @@ export default function Home() {
               ],
               [
                 "Pesticide Array",
-                "water-samples.jpg",
-                "water-quality-kit.jpg",
+                "array-field-roof.webp",
+                "array-anemometer.webp",
                 "/work/pesticide-array",
                 "2026",
               ],
