@@ -157,7 +157,7 @@ export const personalGalleries = {
     photo("ppmt-speaker.webp", "Speaking during the round.", 1500, 999),
     photo("ppmt-prep.webp", "Working on my laptop at PPMT.", 1500, 1500),
     photo("ppmt-break.webp", "Between rounds at PPMT.", 1125, 1500),
-    photo("ppmt-gym.webp", "Tony spotting me in the school gym.", 1125, 1500),
+    photo("ppmt-gym.webp", "Tony spotting me in the gym at PPMT.", 1125, 1500),
   ],
   camera: [
     photo("tv-camera-work.jpg", "Filming in the auditorium.", 1800, 1350),

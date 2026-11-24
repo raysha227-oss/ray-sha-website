@@ -109,7 +109,7 @@ const records = [
     id: "ap-es",
     subject: "School life",
     title: "AP Environmental Science",
-    body: "Class lab experiments measuring COD, BOD, and dissolved oxygen (DO) across water samples.",
+    body: "In-school APES lab experiments measuring COD, BOD, and dissolved oxygen (DO) across water samples.",
     images: photos.waterChemistry,
   },
 ];
