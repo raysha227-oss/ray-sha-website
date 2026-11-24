@@ -9,6 +9,49 @@ const photo = (
 ): GalleryPhoto => ({ src: "/media/" + src, alt, width, height, caption });
 
 export const personalGalleries = {
+  welcome: [
+    photo("welcome-team.webp", "The Welcome Party team.", 1440, 960),
+    photo("welcome-setup.webp", "Setting up the gym.", 1440, 1080),
+    photo("welcome-desk.webp", "Wristbands around the table.", 1080, 1440),
+  ],
+  genius: [
+    photo(
+      "genius-poster.webp",
+      "My kirigami environmental inspection poster at GENIUS Olympiad.",
+      1800,
+      2400,
+    ),
+    photo(
+      "genius-stage.webp",
+      "Participants holding national flags at the GENIUS Olympiad science ceremony.",
+      1440,
+      1080,
+    ),
+  ],
+  conrad: [
+    photo("conrad-setup.webp", "Setting up our exhibit.", 778, 556),
+    photo(
+      "conrad-booth.webp",
+      "Discussing the robot at our booth.",
+      1440,
+      1080,
+    ),
+    photo(
+      "conrad-team.webp",
+      "Together at the finalist wall in Shanghai.",
+      1440,
+      1080,
+    ),
+  ],
+  hosting: [
+    photo("school-hosts.webp", "With a co-host onstage.", 1440, 1080),
+    photo(
+      "school-curtain-call.webp",
+      "The group gathers onstage after the show.",
+      1440,
+      1080,
+    ),
+  ],
   cooking: [
     photo(
       "kitchen-pastries.jpg",
@@ -28,6 +71,7 @@ export const personalGalleries = {
     photo("biking-night.jpg", "A ride after dark.", 1800, 1350),
   ],
   people: [
+    photo("asb-backstage-team.jpg", "A group photo onstage.", 1800, 1426),
     photo(
       "welcome-selfie.jpg",
       "A group selfie at the Welcome Party.",
@@ -39,12 +83,6 @@ export const personalGalleries = {
       "Everyone’s wristbands together.",
       1350,
       1800,
-    ),
-    photo(
-      "asb-backstage-team.jpg",
-      "With the team and the cameras.",
-      1800,
-      1426,
     ),
     photo(
       "school-friends.jpg",
@@ -59,15 +97,43 @@ export const personalGalleries = {
     photo("school-friends.jpg", "A photograph together at school.", 1440, 1080),
   ],
   yygs: [
-    photo("yygs-lecture-friends.jpg", "Friends at YYGS.", 1800, 1350),
-    photo("yygs-tower-friends.jpg", "Out together in the evening.", 1800, 1350),
     photo(
-      "library-friend.jpg",
-      "A photograph together in the library.",
+      "yygs-tower-friends.jpg",
+      "With friends on campus at dusk.",
       1800,
       1350,
     ),
-    photo("yygs-shore.jpg", "By the water during the program.", 1350, 1800),
+    photo("yygs-reading.webp", "Inside the library at Yale.", 1275, 1700),
+    photo("yygs-gallery.webp", "A visit to the gallery.", 1275, 1700),
+    photo(
+      "yygs-group-session.webp",
+      "Together during the summer program.",
+      1700,
+      1275,
+    ),
+  ],
+  erhu: [
+    photo("erhu-music.webp", "Erhu practice at the music stand.", 1275, 1700),
+    photo("erhu-bow.webp", "Bow in hand during practice.", 1275, 1700),
+  ],
+  mockTrial: [
+    photo(
+      "semt-speaking.webp",
+      "Speaking for the defense at SEMT.",
+      1500,
+      1000,
+    ),
+    photo("semt-table.webp", "At the defense table.", 1500, 1000),
+    photo("semt-consult.webp", "A quick word with my teammate.", 1500, 999),
+    photo("semt-round.webp", "Listening during the round.", 1500, 1000),
+    photo("semt-medals.webp", "Our SEMT team with our medals.", 1500, 1000),
+    photo("semt-selfie.webp", "One more team selfie.", 1440, 1080),
+    photo("semt-laptop.webp", "Sharing a seat and a laptop.", 1080, 1440),
+    photo("ppmt-argument.webp", "Making my argument at PPMT.", 1500, 1000),
+    photo("ppmt-speaker.webp", "Speaking during the round.", 1500, 999),
+    photo("ppmt-prep.webp", "Working on my laptop at PPMT.", 1500, 1500),
+    photo("ppmt-break.webp", "Between rounds at PPMT.", 1125, 1500),
+    photo("ppmt-gym.webp", "Tony spotting me in the gym at PPMT.", 1125, 1500),
   ],
   camera: [
     photo("tv-camera-work.jpg", "Filming in the auditorium.", 1800, 1350),
@@ -86,7 +152,12 @@ export const personalGalleries = {
   ],
   tennis: [
     photo("tennis-evening-action.jpg", "Playing after dark.", 1800, 1350),
-    photo("tennis.jpg", "An evening on court.", 1800, 1350),
-    photo("tennis-court.jpg", "The outdoor court.", 1600, 1200),
+    photo(
+      "tennis-serve.webp",
+      "Racquet ready on the daytime court.",
+      1700,
+      1275,
+    ),
+    photo("tennis-court-day.webp", "Waiting for the next ball.", 1275, 1700),
   ],
 } satisfies Record<string, readonly GalleryPhoto[]>;

@@ -1,33 +1,84 @@
+"use client";
+import { useRef, useState } from "react";
+import { Signature } from "./signature";
 import { AppearanceSelect } from "./appearance-select";
-
-const navigation = [
-  { label: "Index", href: "/personal-index" },
-  { label: "Work", href: "/work" },
-  { label: "Notes", href: "/notes" },
-  { label: "About", href: "/about" },
-] as const;
-
-export function SiteHeader({ active }: { active?: string }) {
+import { RollingText } from "./rolling-text";
+const links = [
+  ["Home", "/"],
+  ["Off Track", "/off-track"],
+  ["Work", "/work"],
+  ["Notes", "/notes"],
+  ["About", "/about"],
+];
+const frames = [
+  "econ-travel",
+  "robot-control-board",
+  "cooking-kitchen",
+  "asb-campaign",
+];
+export function SiteHeader({ active = "Home" }: { active?: string }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [highlight, setHighlight] = useState(-1);
   return (
-    <header className="site-header">
-      <a className="site-name" href="/" aria-label="Ray Sha home">
-        Ray Sha
+    <header className="mast">
+      <a href="/" className="wordmark" aria-label="Ray Sha home">
+        Ray <b>Sha</b>
       </a>
-      <nav aria-label="Primary navigation">
-        <ul className="site-nav">
-          {navigation.map((item) => (
-            <li key={item.label}>
+      <Signature className="mast-signature" />
+      <div className="mast-tools">
+        <AppearanceSelect />
+        <button
+          className="menu-key"
+          onClick={() => dialog.current?.showModal()}
+          aria-haspopup="dialog"
+        >
+          <RollingText>Menu</RollingText> ☰
+        </button>
+      </div>
+      <dialog
+        className="atlas-menu"
+        ref={dialog}
+        aria-label="Site menu"
+        data-lenis-prevent
+      >
+        <div className="menu-top">
+          <span className="wordmark">
+            Ray <b>Sha</b>
+          </span>
+          <Signature className="menu-signature" />
+          <button className="menu-key" onClick={() => dialog.current?.close()}>
+            Close ×
+          </button>
+        </div>
+        <div className="menu-contours" aria-hidden="true" />
+        <div className="menu-body">
+          <div className="menu-photos" aria-hidden="true">
+            {frames.map((f, i) => (
+              <img
+                key={f}
+                src={"/media/" + f + ".jpg"}
+                alt=""
+                loading="lazy"
+                className={highlight === i ? "lit" : ""}
+              />
+            ))}
+          </div>
+          <nav aria-label="Primary navigation">
+            {links.map(([name, href], i) => (
               <a
-                href={item.href}
-                aria-current={active === item.label ? "page" : undefined}
+                key={name}
+                href={href}
+                aria-current={name === active ? "page" : undefined}
+                onMouseEnter={() => setHighlight(Math.max(0, i - 1))}
+                onFocus={() => setHighlight(Math.max(0, i - 1))}
+                onClick={() => dialog.current?.close()}
               >
-                {item.label}
+                <RollingText>{name}</RollingText>
               </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      <AppearanceSelect />
+            ))}
+          </nav>
+        </div>
+      </dialog>
     </header>
   );
 }

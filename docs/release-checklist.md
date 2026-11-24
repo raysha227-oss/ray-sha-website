@@ -25,3 +25,10 @@ For an approved release:
 4. Publish the verified build without content changes.
 5. Check the live homepage, routes, downloads, error page, metadata, and mobile layout.
 6. Record the release identifier and any follow-up work separately.
+
+## Production security checks
+
+- Run `pnpm audit --prod --audit-level high` against the npm registry. Review the full audit output before release.
+- Start the built Worker with `pnpm start`. Run `node scripts/check-security.mjs http://127.0.0.1:8787` against it. Repeat against the approved HTTPS deployment to verify the edge serves the same policy.
+- Confirm that the hosting provider enforces HTTPS, protects every private preview URL and its assets, and applies any site-specific rate limits. Restrict deployment access to named maintainers with MFA.
+- Review publication approval for text, visible people and locations in media, and metadata in downloads. The build checks allowed public paths and formats. Human review establishes what belongs in those files.

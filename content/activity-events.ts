@@ -32,7 +32,7 @@ export const activityGroups = [
       ],
       [
         "New Year Party (NYP)",
-        "I helped with copywriting, planning, screening, coordination, execution, on-site management, and wrap-up.",
+        "I helped with copywriting, planning, screening, coordination, execution, on-site management, and wrap‑up.",
       ],
       [
         "Charity Fair",
@@ -58,7 +58,7 @@ export const activityGroups = [
       ["AP Review Materials Update", "I volunteered for the presentation."],
       ["Fem Week", "I helped plan the proposal, coordinate, and write copy."],
       [
-        "X Factor",
+        "X Factor",
         "I helped plan the event and edit official-account content.",
       ],
       [

@@ -1,7 +1,10 @@
+import { EditorialMotion } from "@/components/layout/editorial-motion";
 import type { Metadata } from "next";
 import { siteMetadata } from "@/lib/metadata/site";
 import "./globals.css";
 import "./editorial.css";
+import "./atlas.css";
+import { SmoothScroll, CurtainTransition } from "@/components/layout/motion";
 
 export const metadata: Metadata = siteMetadata;
 
@@ -11,18 +14,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Run before paint so the saved appearance applies to the first frame. */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script src="/theme-init.js" />
         <link
           rel="preload"
-          href="/fonts/newsreader-variable.ttf"
-          as="font"
-          type="font/ttf"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preload"
-          href="/fonts/geist-latin.woff2"
+          href="/fonts/inter-latin.woff2"
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"
@@ -32,6 +31,9 @@ export default function RootLayout({
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
+        <SmoothScroll />
+        <EditorialMotion />
+        <CurtainTransition />
         {children}
       </body>
     </html>

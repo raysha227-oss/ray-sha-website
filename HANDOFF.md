@@ -1,0 +1,634 @@
+# Ray Sha portfolio handoff
+
+The repository root contains the Next.js App Router project. Node 22.13+ and pnpm 11.19.0 are specified in package.json. Install with `pnpm install --frozen-lockfile`. Run `pnpm dev` and `pnpm start` for development and production respectively. Build with `pnpm build`, or directly with `node node_modules/next/dist/bin/next build --webpack`. The default build uses native Next.js. Webpack avoids a Turbopack CSS worker failure observed on Windows. The prior Sites/Cloudflare configuration remains available via `pnpm build:cloudflare`.
+
+Home lives at `/`. Work lists projects at `/work`, with process pages for kirigami, pesticide-dispersion and sensor-array. The personal gallery is at `/off-track` with paintings at `/off-track/paintings`. Notes and biography are at `/notes` and `/about`. Native permanent redirects cover `/personal-index` and its paintings route.
+
+HeroCoverReveal and DeckMotion (the fanned deck) live together under components/editorial. Home renders hover-swap cards directly. EditorialMotion in components/layout handles cursor-follower cards and heading reveals. BlockWipeReveal and BuildSpecs are under components/editorial. SiteHeader contains the full-screen menu. CurtainTransition and SiteFooter are under components/layout. Theme and motion styling lives in app/atlas.css. Keep personal captions and gallery ordering in content/.
+
+For Vercel import the repository with the Next.js preset and repository root. Use the default package build command and output settings. Keep the photo archive outside public. Verify both desktop and touch interactions after deployment, including the timed curtain and reduced-motion fallback. Sustained 60fps still requires profiling on representative hardware.
+
+## Runtime image inventory
+
+Paths below are relative to public/. Routes cover primary photos including linked originals. Menu-only previews are labeled separately. Unassigned images are available for reuse.
+
+- `media/array-readout.jpg` — /work
+- `media/asb-backstage-team.jpg` — /work
+- `media/asb-campaign.jpg` — /work, global menu
+- `media/asb-outdoor-setup.jpg` — /
+- `media/asb-vice-president.jpg` — /work
+- `media/audit-building-entrance.jpg` — available
+- `media/biking-night.jpg` — /off-track
+- `media/conrad-booth.webp` — /work/kirigami
+- `media/conrad-setup.webp` — available
+- `media/conrad-team.webp` — /work/kirigami
+- `media/cooking-kitchen.jpg` — global menu
+- `media/cooking-oven.jpg` — available
+- `media/cooking-together.jpg` — /about
+- `media/cooking.jpg` — /
+- `media/cover-ray.webp` — /
+- `media/cycling-portrait.jpg` — /about
+- `media/eclub-field-setup.jpg` — available
+- `media/eclub-field-team.jpg` — available
+- `media/eclub-research-presentation.jpg` — available
+- `media/eclub-team-meeting.jpg` — available
+- `media/econ-on-the-road.jpg` — available
+- `media/econ-outside.jpg` — available
+- `media/econ-team-work.jpg` — available
+- `media/econ-travel.jpg` — global menu
+- `media/energy-audit-corridor.jpg` — available
+- `media/energy-audit-exterior.jpg` — available
+- `media/energy-audit-walkthrough.jpg` — available
+- `media/erhu-bow.webp` — /off-track
+- `media/erhu-music.webp` — /off-track
+- `media/everyday-26.jpg` — available
+- `media/everyday-28.jpg` — available
+- `media/everyday-30.jpg` — available
+- `media/everyday-32.jpg` — available
+- `media/field-monitor.jpg` — /work/pesticide-dispersion
+- `media/field-path.jpg` — /work/pesticide-dispersion
+- `media/field-sampler.jpg` — /work/pesticide-dispersion
+- `media/genius-poster.webp` — /work/kirigami
+- `media/genius-stage.webp` — /work/kirigami
+- `media/go-robot-drain.jpg` — /work/kirigami
+- `media/go-robot-field.jpg` — /work/kirigami
+- `media/go-robot-finished.jpg` — /work/kirigami
+- `media/go-robot-flex.jpg` — /work/kirigami
+- `media/go-robot-sensor.jpg` — /work/kirigami
+- `media/handwritten-mark.png` — available
+- `media/hosting-backstage.jpg` — /off-track
+- `media/kirigami-bench.webp` — /work/kirigami
+- `media/kirigami-cut-structure.jpg` — /off-track
+- `media/kirigami-pet-body.jpg` — /
+- `media/kirigami-pet-cut.jpg` — /work/kirigami
+- `media/kirigami-pet-flex.jpg` — /
+- `media/kirigami-pet-pattern.jpg` — /work/kirigami
+- `media/kirigami-pet-result.jpg` — /work
+- `media/kirigami-prototype.jpg` — /
+- `media/kitchen-pastries.jpg` — /off-track
+- `media/labnotes-18.jpg` — available
+- `media/labnotes-20.jpg` — available
+- `media/labnotes-22.jpg` — available
+- `media/labnotes-25.jpg` — available
+- `media/library-friend.jpg` — /
+- `media/mobile-array.jpg` — available
+- `media/mock-trial-argument.jpg` — available
+- `media/mock-trial-friends.jpg` — available
+- `media/mock-trial-preparation.jpg` — /work
+- `media/mock-trial-speaking.jpg` — /work
+- `media/mock-trial-team.jpg` — /work
+- `media/paintings/ancient-woods-among-verdant-ridges-preview.webp` — /off-track/paintings
+- `media/paintings/ancient-woods-among-verdant-ridges.webp` — /off-track/paintings
+- `media/paintings/beauty-of-spring-preview.webp` — /off-track/paintings
+- `media/paintings/beauty-of-spring.webp` — /off-track/paintings
+- `media/paintings/boating-among-the-autumn-hills-preview.webp` — /off-track/paintings
+- `media/paintings/boating-among-the-autumn-hills.webp` — /off-track/paintings
+- `media/paintings/book-collection-under-the-pine-shade-preview.webp` — /off-track/paintings
+- `media/paintings/book-collection-under-the-pine-shade.webp` — /off-track/paintings
+- `media/paintings/crimson-woods-in-the-autumn-valley-preview.webp` — /off-track/paintings
+- `media/paintings/crimson-woods-in-the-autumn-valley.webp` — /off-track/paintings
+- `media/paintings/doves-resting-by-fragrant-orchids-preview.webp` — /off-track/paintings
+- `media/paintings/doves-resting-by-fragrant-orchids.webp` — /off-track/paintings
+- `media/paintings/golden-chrysanthemums-in-autumn-preview.webp` — /off-track/paintings
+- `media/paintings/golden-chrysanthemums-in-autumn.webp` — /off-track/paintings
+- `media/paintings/harbinger-among-the-persimmon-boughs-preview.webp` — /off-track/paintings
+- `media/paintings/harbinger-among-the-persimmon-boughs.webp` — /off-track/paintings
+- `media/paintings/kingfisher-perched-on-lotus-preview.webp` — /off-track/paintings
+- `media/paintings/kingfisher-perched-on-lotus.webp` — /off-track/paintings
+- `media/paintings/lotus-charm-preview.webp` — /off-track/paintings
+- `media/paintings/lotus-charm.webp` — /off-track/paintings
+- `media/paintings/lotus-in-the-fresh-breeze-preview.webp` — /off-track/paintings
+- `media/paintings/lotus-in-the-fresh-breeze.webp` — /off-track/paintings
+- `media/paintings/peaches-of-longevity-preview.webp` — /off-track/paintings
+- `media/paintings/peaches-of-longevity.webp` — /off-track/paintings
+- `media/paintings/peonies-bloom-in-splendor-preview.webp` — /off-track/paintings
+- `media/paintings/peonies-bloom-in-splendor.webp` — /off-track/paintings
+- `media/paintings/quiet-dwelling-in-mountains-preview.webp` — /off-track/paintings
+- `media/paintings/quiet-dwelling-in-mountains.webp` — /off-track/paintings
+- `media/paintings/secluded-dwelling-among-the-woods-preview.webp` — /off-track/paintings
+- `media/paintings/secluded-dwelling-among-the-woods.webp` — /off-track/paintings
+- `media/paintings/sparrows-and-pomegranate-preview.webp` — /off-track/paintings
+- `media/paintings/sparrows-and-pomegranate.webp` — /off-track/paintings
+- `media/paintings/sun-yat-sen-mausoleum-in-pines-preview.webp` — /off-track/paintings
+- `media/paintings/sun-yat-sen-mausoleum-in-pines.webp` — /off-track/paintings
+- `media/pastry-tray.jpg` — /off-track
+- `media/ppmt-argument.webp` — /work
+- `media/ppmt-break.webp` — /work
+- `media/ppmt-gym.webp` — /work
+- `media/ppmt-prep.webp` — /work
+- `media/ppmt-speaker.webp` — /work
+- `media/ppmt-team.webp` — available
+- `media/ray-portrait.webp` — /
+- `media/rice-fieldwork.jpg` — /work/pesticide-dispersion
+- `media/ride-bridge.jpg` — /off-track
+- `media/ride-trees.jpg` — /
+- `media/ride-water.jpg` — /off-track
+- `media/robot-assembly.jpg` — /work
+- `media/robot-control-board.jpg` — /, global menu
+- `media/robot-pumps.jpg` — available
+- `media/robot-wiring.jpg` — /
+- `media/sample-vials.jpg` — /work/pesticide-dispersion
+- `media/sampler-0.jpg` — available
+- `media/sampler-1.jpg` — available
+- `media/sampler-2.jpg` — available
+- `media/sampler-4.jpg` — available
+- `media/school-curtain-call.webp` — /off-track
+- `media/school-friends.jpg` — /
+- `media/school-hosts.webp` — /about
+- `media/seminar-friends.jpg` — /notes
+- `media/semt-consult.webp` — /work
+- `media/semt-laptop.webp` — /work
+- `media/semt-medals.webp` — /work
+- `media/semt-round.webp` — /work
+- `media/semt-selfie.webp` — /work
+- `media/semt-speaking.webp` — /work
+- `media/semt-table.webp` — /work
+- `media/sensor-component.jpg` — available
+- `media/sensors-11.jpg` — available
+- `media/sensors-12.jpg` — /work/sensor-array
+- `media/sensors-13.jpg` — available
+- `media/sensors-14.jpg` — available
+- `media/sensors-15.jpg` — available
+- `media/sensors-16.jpg` — available
+- `media/sensors-17.jpg` — /work/sensor-array
+- `media/sensors-5.jpg` — /work/sensor-array
+- `media/tennis-court-day.webp` — /off-track
+- `media/tennis-court.jpg` — /
+- `media/tennis-evening-action.jpg` — /off-track
+- `media/tennis-rally.jpg` — available
+- `media/tennis-serve.webp` — available
+- `media/tennis-wide.jpg` — available
+- `media/tennis.jpg` — available
+- `media/tv-camera-work.jpg` — /work
+- `media/tv-filming-close.jpg` — available
+- `media/tv-filming-wide.jpg` — /
+- `media/water-independent-field.jpg` — available
+- `media/water-independent-meter.jpg` — /
+- `media/water-independent-river.jpg` — /
+- `media/water-independent-sampling.jpg` — available
+- `media/water-quality-kit.jpg` — /
+- `media/water-river.jpg` — available
+- `media/water-samples.jpg` — /
+- `media/water-sampling.jpg` — /work
+- `media/water-walk.jpg` — available
+- `media/welcome-bracelets.jpg` — /
+- `media/welcome-desk.webp` — /work
+- `media/welcome-lights.webp` — available
+- `media/welcome-selfie.jpg` — /
+- `media/welcome-setup.webp` — /work
+- `media/welcome-team.webp` — /work
+- `media/yygs-campus.jpg` — available
+- `media/yygs-evening-friends.jpg` — available
+- `media/yygs-friends.jpg` — available
+- `media/yygs-gallery.webp` — /off-track
+- `media/yygs-group-session.webp` — available
+- `media/yygs-group.jpg` — available
+- `media/yygs-lecture-friends.jpg` — available
+- `media/yygs-reading.webp` — /off-track
+- `media/yygs-shore.jpg` — available
+- `media/yygs-talk.jpg` — available
+- `media/yygs-tower-friends.jpg` — /off-track
+
+## Source archive
+
+Identical file contents across source folders are stored once. Paths below are relative to assets/photo-archive/.
+
+- `Allowed info/Chinese Painting photos/Runchen Sha_ Beauty of Spring.jpg`
+- `Allowed info/Chinese Painting photos/Runchen Sha_Ancient Woods among Verdant Ridges.jpg`
+- `Allowed info/Chinese Painting photos/Runchen Sha_Boating Among the Autumn Hills.jpg`
+- `Allowed info/Chinese Painting photos/Runchen Sha_Book Collection Under the Pine Shade.jpg`
+- `Allowed info/Chinese Painting photos/Runchen Sha_Crimson Woods in the Autumn Valley.jpg`
+- `Allowed info/Chinese Painting photos/Runchen Sha_Doves Resting by Fragant Orchids.jpg`
+- `Allowed info/Chinese Painting photos/Runchen Sha_Golden Chrysanthemums in Autumn.jpg`
+- `Allowed info/Chinese Painting photos/Runchen Sha_Harbinger Among the Persimmon Boughs.jpg`
+- `Allowed info/Chinese Painting photos/Runchen Sha_Kingfisher Perched on Lotus.jpg`
+- `Allowed info/Chinese Painting photos/Runchen Sha_Lotus Charm.jpg`
+- `Allowed info/Chinese Painting photos/Runchen Sha_Lotus in the Fresh Breeze.jpg`
+- `Allowed info/Chinese Painting photos/Runchen Sha_Peaches of Longevity.jpg`
+- `Allowed info/Chinese Painting photos/Runchen Sha_Peonies Bloom in Splendor.jpg`
+- `Allowed info/Chinese Painting photos/Runchen Sha_Quiet Dwelling in Mountains.jpg`
+- `Allowed info/Chinese Painting photos/Runchen Sha_Secluded Dwelling Among the Woods.jpg`
+- `Allowed info/Chinese Painting photos/Runchen Sha_Sparrows and Pomegrante.jpg`
+- `Allowed info/Chinese Painting photos/Runchen Sha_Sun Yat-sen Mauseloeum in Pines.jpg`
+- `Allowed info/GPS_PM25_map_2026-08-04_zoomed_lowerleft.png`
+- `Allowed info/GPS_VOC_lowerleft_2026-08-04.png`
+- `Allowed info/PM25_timeseries_2026-08-04.png`
+- `Allowed info/PM25_timeseries_2026-08-05.png`
+- `Allowed info/PM25_timeseries_2026-10-06.png`
+- `Allowed info/PM25_vs_Humidity_scatter.png`
+- `Allowed info/PM25_vs_VOC_scatter.png`
+- `Allowed info/web1/Webbb/268ba800fd1c3096729e25704e5594db.JPG`
+- `Allowed info/web1/Webbb/3e48164591a9545c15e94b040ad96648.JPG`
+- `Allowed info/web1/Webbb/439a60bcb33557bc0ddf7b080912c13b.JPG`
+- `Allowed info/web1/Webbb/f2055e650b6be76cdf267c734a514740.JPG`
+- `Allowed info/web1/Webbb/IMG_4152.JPG`
+- `Allowed info/web1/微信图片_20261123030416_3315_188.jpg`
+- `Allowed info/web1/微信图片_20261123030416_3316_188.jpg`
+- `Allowed info/web1/微信图片_20261123030418_3317_188.jpg`
+- `Allowed info/web1/微信图片_20261123030419_3318_188.jpg`
+- `Allowed info/web1/微信图片_20261123030420_3319_188.jpg`
+- `Allowed info/web1/微信图片_20261123030432_3320_188.jpg`
+- `Allowed info/web1/微信图片_20261123030433_3321_188.jpg`
+- `Allowed info/web1/微信图片_20261123030434_3322_188.jpg`
+- `Allowed info/web1/微信图片_20261123030435_3323_188.jpg`
+- `Allowed info/web1/微信图片_20261123030435_3324_188.jpg`
+- `Allowed info/web1/微信图片_20261123030437_3325_188.jpg`
+- `Allowed info/web1/微信图片_20261123030437_3326_188.jpg`
+- `Allowed info/web1/微信图片_20261123030438_3327_188.jpg`
+- `Allowed info/web1/微信图片_20261123030439_3328_188.png`
+- `Allowed info/web1/微信图片_20261123030440_3329_188.jpg`
+- `Allowed info/web1/微信图片_20261123030441_3330_188.jpg`
+- `Allowed info/web1/微信图片_20261123030442_3331_188.jpg`
+- `Allowed info/web1/微信图片_20261123030442_3332_188.jpg`
+- `Allowed info/web1/微信图片_20261123030443_3333_188.jpg`
+- `Allowed info/web1/微信图片_20261123030446_3334_188.jpg`
+- `Allowed info/web1/微信图片_20261123030447_3335_188.jpg`
+- `Allowed info/web1/微信图片_20261123030448_3336_188.jpg`
+- `Allowed info/web1/微信图片_20261123030449_3337_188.jpg`
+- `Allowed info/web1/微信图片_20261123030450_3338_188.jpg`
+- `Allowed info/web1/微信图片_20261123030452_3339_188.jpg`
+- `Allowed info/web1/微信图片_20261123030453_3340_188.jpg`
+- `Allowed info/web1/微信图片_20261123030454_3341_188.png`
+- `Allowed info/web1/微信图片_20261123030603_3342_188.jpg`
+- `Allowed info/web1/微信图片_20261123030604_3343_188.jpg`
+- `Allowed info/web1/微信图片_20261123030605_3344_188.jpg`
+- `Allowed info/web1/微信图片_20261123030606_3345_188.jpg`
+- `Allowed info/web1/微信图片_20261123030607_3346_188.jpg`
+- `Allowed info/web1/微信图片_20261123030607_3347_188.jpg`
+- `Allowed info/web1/微信图片_20261123030608_3348_188.jpg`
+- `Allowed info/web1/微信图片_20261123030609_3349_188.jpg`
+- `Allowed info/web1/微信图片_20261123030610_3350_188.jpg`
+- `Allowed info/web1/微信图片_20261123030614_3351_188.jpg`
+- `Allowed info/web1/微信图片_20261123030615_3352_188.jpg`
+- `Allowed info/web1/微信图片_20261123030616_3353_188.jpg`
+- `Allowed info/web1/微信图片_20261123030617_3354_188.jpg`
+- `Allowed info/web1/微信图片_20261123030618_3355_188.jpg`
+- `Allowed info/web1/微信图片_20261123030619_3356_188.jpg`
+- `Allowed info/web1/微信图片_20261123030620_3357_188.jpg`
+- `Allowed info/web1/微信图片_20261123030621_3358_188.jpg`
+- `Allowed info/web1/微信图片_20261123030621_3359_188.jpg`
+- `Allowed info/web1/微信图片_20261123030622_3360_188.jpg`
+- `Allowed info/web1/微信图片_20261123030624_3361_188.jpg`
+- `Allowed info/web1/微信图片_20261123030625_3362_188.jpg`
+- `Allowed info/web1/微信图片_20261123030625_3363_188.jpg`
+- `Allowed info/web1/微信图片_20261123030626_3364_188.jpg`
+- `Allowed info/web1/微信图片_20261123030627_3365_188.jpg`
+- `Allowed info/web1/微信图片_20261123030628_3366_188.jpg`
+- `Allowed info/web1/微信图片_20261123030629_3367_188.jpg`
+- `Allowed info/web1/微信图片_20261123030630_3368_188.jpg`
+- `Allowed info/web1/微信图片_20261123030638_3370_188.jpg`
+- `Allowed info/web1/微信图片_20261123030641_3371_188.jpg`
+- `Allowed info/web1/微信图片_20261123030643_3372_188.jpg`
+- `Allowed info/web1/微信图片_20261123030644_3373_188.jpg`
+- `Allowed info/web1/微信图片_20261123030645_3374_188.jpg`
+- `Allowed info/web1/微信图片_20261123030648_3375_188.jpg`
+- `Allowed info/web1/微信图片_20261123030649_3377_188.jpg`
+- `Allowed info/web1/微信图片_20261123030653_3378_188.jpg`
+- `Allowed info/web1/微信图片_20261123030655_3379_188.jpg`
+- `Allowed info/web1/微信图片_20261123030656_3380_188.jpg`
+- `Allowed info/web1/微信图片_20261123030658_3381_188.jpg`
+- `Allowed info/web1/微信图片_20261123030702_3382_188.jpg`
+- `Allowed info/web1/微信图片_20261123030703_3383_188.jpg`
+- `Allowed info/web1/微信图片_20261123030709_3384_188.jpg`
+- `Allowed info/web1/微信图片_20261123030710_3385_188.jpg`
+- `Allowed info/web1/微信图片_20261123030711_3387_188.jpg`
+- `Allowed info/web1/微信图片_20261123030714_3388_188.jpg`
+- `Allowed info/web1/微信图片_20261123030717_3389_188.jpg`
+- `Allowed info/web1/微信图片_20261123030722_3390_188.jpg`
+- `Allowed info/web1/微信图片_20261123030726_3391_188.jpg`
+- `Allowed info/web1/微信图片_20261123030733_3392_188.jpg`
+- `Allowed info/web1/微信图片_20261123030738_3393_188.jpg`
+- `Allowed info/web1/微信图片_20261123031029_3394_188.jpg`
+- `Allowed info/web1/微信图片_20261123031031_3395_188.jpg`
+- `Allowed info/web1/微信图片_20261123031033_3396_188.jpg`
+- `Allowed info/web1/微信图片_20261123031037_3398_188.jpg`
+- `Allowed info/web1/微信图片_20261123031038_3399_188.jpg`
+- `Allowed info/web1/微信图片_20261123031039_3400_188.jpg`
+- `Allowed info/web1/微信图片_20261123031040_3401_188.jpg`
+- `Allowed info/web1/微信图片_20261123031041_3402_188.jpg`
+- `Allowed info/web1/微信图片_20261123031042_3403_188.jpg`
+- `Allowed info/web1/微信图片_20261123031043_3404_188.jpg`
+- `Allowed info/web1/微信图片_20261123031044_3405_188.jpg`
+- `Allowed info/web1/微信图片_20261123031045_3406_188.jpg`
+- `Allowed info/web1/微信图片_20261123031046_3407_188.jpg`
+- `Allowed info/web1/微信图片_20261123031047_3408_188.jpg`
+- `Allowed info/web1/微信图片_20261123031048_3409_188.jpg`
+- `Allowed info/web1/微信图片_20261123031049_3410_188.jpg`
+- `Allowed info/web1/微信图片_20261123031049_3411_188.jpg`
+- `Allowed info/web1/微信图片_20261123031050_3412_188.jpg`
+- `Allowed info/web1/微信图片_20261123031052_3413_188.jpg`
+- `Allowed info/web1/微信图片_20261123031053_3414_188.jpg`
+- `Allowed info/web1/微信图片_20261123031054_3415_188.jpg`
+- `Allowed info/web1/微信图片_20261123031055_3416_188.jpg`
+- `Allowed info/web1/微信图片_20261123031056_3417_188.jpg`
+- `Allowed info/web1/微信图片_20261123031056_3418_188.jpg`
+- `Allowed info/web1/微信图片_20261123031058_3419_188.jpg`
+- `Allowed info/web1/微信图片_20261123031058_3420_188.jpg`
+- `Allowed info/web1/微信图片_20261123031059_3421_188.jpg`
+- `Allowed info/web1/微信图片_20261123031100_3422_188.jpg`
+- `Allowed info/web1/微信图片_20261123031101_3423_188.jpg`
+- `Allowed info/web1/微信图片_20261123031102_3424_188.jpg`
+- `Allowed info/web1/微信图片_20261123031103_3425_188.jpg`
+- `Allowed info/web1/微信图片_20261123031104_3426_188.jpg`
+- `Allowed info/web1/微信图片_20261123031105_3427_188.jpg`
+- `Allowed info/web1/微信图片_20261123031106_3428_188.jpg`
+- `Allowed info/web1/微信图片_20261123031108_3429_188.jpg`
+- `Allowed info/web1/微信图片_20261123031109_3430_188.jpg`
+- `Allowed info/web1/微信图片_20261123031110_3431_188.jpg`
+- `Allowed info/web1/微信图片_20261123031111_3432_188.jpg`
+- `Allowed info/web1/微信图片_20261123031112_3433_188.jpg`
+- `Allowed info/web1/微信图片_20261123031113_3434_188.jpg`
+- `Allowed info/web1/微信图片_20261123031114_3435_188.jpg`
+- `Allowed info/web1/微信图片_20261123031115_3436_188.jpg`
+- `Allowed info/web1/微信图片_20261123031116_3437_188.jpg`
+- `Allowed info/web1/微信图片_20261123031947_3441_188.jpg`
+- `Allowed info/web1/微信图片_20261123031953_3443_188.jpg`
+- `Allowed info/web1/微信图片_20261123031956_3444_188.jpg`
+- `Allowed info/web1/微信图片_20261123031959_3445_188.jpg`
+- `Allowed info/web1/微信图片_20261123032001_3446_188.jpg`
+- `Allowed info/web1/微信图片_20261123032004_3447_188.jpg`
+- `Allowed info/web1/微信图片_20261123032006_3448_188.jpg`
+- `Allowed info/web1/微信图片_20261123032009_3449_188.jpg`
+- `Allowed info/web1/微信图片_20261123032011_3450_188.jpg`
+- `Allowed info/web1/微信图片_20261123032017_3452_188.jpg`
+- `Allowed info/web1/微信图片_20261123032019_3453_188.jpg`
+- `Allowed info/web1/微信图片_20261123032022_3454_188.jpg`
+- `Allowed info/web1/微信图片_20261123032025_3455_188.jpg`
+- `Allowed info/web1/微信图片_20261123032027_3456_188.jpg`
+- `Allowed info/web1/微信图片_20261123032031_3457_188.jpg`
+- `Allowed info/web1/微信图片_20261123032033_3458_188.jpg`
+- `Allowed info/web1/微信图片_20261123032036_3459_188.jpg`
+- `Allowed info/web1/微信图片_20261123032038_3460_188.jpg`
+- `Allowed info/web1/微信图片_20261123032041_3461_188.jpg`
+- `Allowed info/web1/微信图片_20261123032044_3462_188.jpg`
+- `Allowed info/web1/微信图片_20261123032046_3463_188.jpg`
+- `Allowed info/web1/微信图片_20261123032049_3464_188.jpg`
+- `Allowed info/web1/微信图片_20261123032052_3465_188.jpg`
+- `Allowed info/web1/微信图片_20261123032059_3467_188.jpg`
+- `Allowed info/web1/微信图片_20261123032106_3469_188.jpg`
+- `Allowed info/web1/微信图片_20261123032109_3470_188.jpg`
+- `Allowed info/web1/微信图片_20261123032112_3471_188.jpg`
+- `Allowed info/web1/微信图片_20261123032115_3472_188.jpg`
+- `Allowed info/web1/微信图片_20261123032117_3473_188.jpg`
+- `Allowed info/web1/微信图片_20261123032120_3474_188.jpg`
+- `Allowed info/web1/微信图片_20261123032122_3475_188.jpg`
+- `Allowed info/web1/微信图片_20261123032129_3476_188.jpg`
+- `Allowed info/web1/微信图片_20261123032132_3477_188.jpg`
+- `Allowed info/web1/微信图片_20261123032138_3478_188.jpg`
+- `Allowed info/web1/微信图片_20261123032148_3479_188.jpg`
+- `Allowed info/web1/微信图片_20261123032153_3480_188.jpg`
+- `Allowed info/web1/微信图片_20261123032158_3481_188.jpg`
+- `Allowed info/web1/微信图片_20261123032203_3482_188.jpg`
+- `Allowed info/web1/微信图片_20261123032206_3483_188.jpg`
+- `Allowed info/web1/微信图片_20261123032209_3484_188.jpg`
+- `Allowed info/web1/微信图片_20261123032212_3485_188.jpg`
+- `Allowed info/web1/微信图片_20261123032217_3486_188.jpg`
+- `Allowed info/web1/微信图片_20261123032220_3487_188.jpg`
+- `Allowed info/web1/微信图片_20261123032223_3488_188.jpg`
+- `Allowed info/web1/微信图片_20261123032225_3489_188.jpg`
+- `Allowed info/web1/微信图片_20261123032227_3490_188.jpg`
+- `Allowed info/web1/微信图片_20261123032230_3491_188.jpg`
+- `Allowed info/web1/微信图片_20261123032237_3492_188.jpg`
+- `Allowed info/web1/微信图片_20261123032243_3493_188.jpg`
+- `Allowed info/web1/微信图片_20261123032246_3494_188.jpg`
+- `Allowed info/web1/微信图片_20261123032249_3495_188.jpg`
+- `Allowed info/web1/微信图片_20261123032251_3496_188.jpg`
+- `Allowed info/web1/微信图片_20261123032253_3497_188.jpg`
+- `Allowed info/web1/微信图片_20261123032255_3498_188.jpg`
+- `Allowed info/web1/微信图片_20261123032305_3501_188.jpg`
+- `Allowed info/web1/微信图片_20261123032307_3502_188.jpg`
+- `Allowed info/web1/微信图片_20261123032309_3503_188.jpg`
+- `Allowed info/web1/微信图片_20261123032311_3504_188.jpg`
+- `Allowed info/web1/微信图片_20261123032313_3505_188.jpg`
+- `Allowed info/web1/微信图片_20261123034743_1017_201.jpg`
+- `Allowed info/web1/微信图片_20261123034744_1018_201.jpg`
+- `Allowed info/web1/微信图片_20261123034749_1019_201.jpg`
+- `Allowed info/web1/微信图片_20261123034752_1020_201.jpg`
+- `Allowed info/web1/微信图片_20261123034755_1021_201.jpg`
+- `Allowed info/web1/微信图片_20261123034758_1022_201.jpg`
+- `Allowed info/website/IMG_8009.JPG`
+- `Allowed info/website/IMG_8010.JPG`
+- `Allowed info/website/IMG_8042.JPG`
+- `Allowed info/website/IMG_8497.JPG`
+- `Allowed info/website/IMG_8549.JPG`
+- `Allowed info/website/IMG_8550.JPG`
+- `Allowed info/website/IMG_8551.JPG`
+- `Allowed info/websitw/f412a950969e303b5658186edecdff6b.PNG`
+- `Allowed info/websitw/IMG_2583.JPG`
+- `Allowed info/websitw/IMG_2584.JPG`
+- `Allowed info/websitw/IMG_2625.JPG`
+- `Allowed info/websitw/IMG_2626.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/Current Devices+problems/JX4A9593.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/Current Devices+problems/JX4A9594.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/Current Devices+problems/JX4A9595.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/Current Devices+problems/JX4A9596.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/Current Devices+problems/JX4A9597.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/Current Devices+problems/JX4A9598.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/Current Devices+problems/JX4A9599.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/Current Devices+problems/JX4A9600.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/Current Devices+problems/JX4A9601.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/Current Devices+problems/JX4A9613.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/Current Devices+problems/JX4A9614.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/Current Devices+problems/JX4A9623.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/Current Devices+problems/JX4A9624.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/Current Devices+problems/JX4A9625.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/Current Devices+problems/JX4A9627.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/Current Devices+problems/JX4A9650.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/Current Devices+problems/JX4A9651.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/Current Devices+problems/JX4A9652.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/JX4A9626.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/JX4A9628.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/JX4A9629.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/JX4A9630.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/JX4A9631.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/JX4A9632.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/JX4A9633.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/JX4A9634.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/JX4A9635.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/JX4A9636.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/JX4A9637.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/JX4A9638.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/JX4A9639.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/JX4A9640.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/JX4A9641.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/JX4A9642.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/JX4A9643.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/JX4A9644.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/JX4A9645.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/JX4A9646.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/JX4A9647.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/JX4A9648.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/JX4A9649.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/JX4A9737.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/JX4A9738.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/JX4A9739.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/JX4A9740.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/JX4A9741.JPG`
+- `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/JX4A9742.JPG`
+- `PicturesVideosAndOther words/Pic1/Pic1/ASB VP/1dc378ea76d3e2ab67e82843ebf5d044.JPG`
+- `PicturesVideosAndOther words/Pic1/Pic1/ASB VP/80200d4699f0371c56f237ebd11313f7.JPG`
+- `PicturesVideosAndOther words/Pic1/Pic1/ASB VP/bd90871f23e83fe123ba2cccac35cc70.JPG`
+- `PicturesVideosAndOther words/Pic1/Pic1/ASB VP/IMG_0723.JPG`
+- `PicturesVideosAndOther words/Pic1/Pic1/ASB VP/IMG_0724.JPG`
+- `PicturesVideosAndOther words/Pic1/Pic1/Econ competition/IMG_2408.JPG`
+- `PicturesVideosAndOther words/Pic1/Pic1/Kirigami 2nd iteration/IMG_0801.JPG`
+- `PicturesVideosAndOther words/Pic1/Pic1/Kirigami 2nd iteration/IMG_0810.JPG`
+- `PicturesVideosAndOther words/Pic1/Pic1/Tennis/IMG_1675.JPG`
+- `PicturesVideosAndOther words/Pic1/Pic1/TV Station Work/0c209771fc2642c560fee8005a60ea8b.JPG`
+- `PicturesVideosAndOther words/Pic1/Pic1/TV Station Work/1bb994610dcdff58b0f94065a369e072.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/ASB Vice President/04d6928535f5c3d9dac564b2afd5876a.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/ASB Vice President/08b80e3a558897b49a6ef2ca248cd59b.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/ASB Vice President/095f12fb6a1772055497b8fbe4560bbe.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/ASB Vice President/1223fbed3a5ad69bcc09aee06446a892.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/ASB Vice President/1701b19c8372be6b62f8dc22130d205e.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/ASB Vice President/19c2aa915f4238f87fb8b9bec681e7da.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/ASB Vice President/216d160d54a59e9479c8c6f2b9389270.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/ASB Vice President/268b6ab346ed9c8822f65c51f3d27f43.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/ASB Vice President/37543cad2bade60eb92ec85e724c878b.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/ASB Vice President/3d3323ccd23b68aeef8160624c3b3c88.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/ASB Vice President/44661e2b6311553dbbf0e7740dcdccdf.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/ASB Vice President/58afa59b4e190b74a6df4cb893b08345.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/ASB Vice President/5bf32b166ab5571684e0422596cc341d.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/ASB Vice President/5df310f84410909a76fccf0670cb34e1.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/ASB Vice President/75379656a7491de698f3f28626df3a50.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/ASB Vice President/7677073e87effb537e8088688e197e23.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/ASB Vice President/80f1b7432df13758f36a25b7c4f3e5b2.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/ASB Vice President/89041c74bb6f370adb7c9ce9bc322733.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/ASB Vice President/8fb066df892af0c3066eeb1a03860fb4.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/ASB Vice President/8fcd3dc4012cde8901ed8f139160c196.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/ASB Vice President/9e6b3ff9f8a5d2878669072a35e5cd1e.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/ASB Vice President/aef94c237172f013722b9dfa62110670.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/ASB Vice President/b0608600e2ddc04e14b5a3242febb8ea.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/ASB Vice President/b141471ac4af48588863bbab0a2aa04c.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/ASB Vice President/b1b73cf7876823e51fb397b4b8b5d393.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/ASB Vice President/ce0be277f1668b9ff31d500f80591f7f 2.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/ASB Vice President/ce0be277f1668b9ff31d500f80591f7f.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/ASB Vice President/d3878fee8f1051825f4fd430707448cc.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/ASB Vice President/d9dc723632cb8fd8bded2eb227c0b8ad.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/ASB Vice President/da8a9aa1f65c27a35d9b1d61d4b0c82a.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/ASB Vice President/dba21d025312e90639307e297d395e56.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/ASB Vice President/e786f1430243ec18ce6297cbee25b780.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/ASB Vice President/f26acff14d822ab62d7a7265aff9b074.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/ASB Vice President/fbb2848b6af2d71ddb62c5cd363ec808.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/ASB Vice President/fd2136f0f3e3aeaba58806b34882aaee.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial-PPMT/227b9c24c7cce0531142a4a97213d400.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial-PPMT/302a8123f5bd74e672c3fe95f2ed810b.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial-PPMT/4df7358f809b7d12744f2786943e8d2c.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial-PPMT/55c33ecda23c244604fe6bd3cadde2f5.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial-PPMT/689559f279d026f3b92b5b9690c9d0aa.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial-PPMT/6a363f3175e2a2ad7d71b339e3c2a3c4.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial-PPMT/a6a5454ea0dedba15a33a19a21907dc0.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial-PPMT/b2f332aa1c2007126a7ab48daf37e949.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial-PPMT/d51d776689792a034b201bd333326844.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial-PPMT/d5c1f50820d0252fb685bc687ad222af.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial-PPMT/dfbad7d362e1a38f67fff7ea5c82d497.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial-PPMT/fe67a514cb0f1e870dcc627e5312fa70.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial-PPMT/IMG_5040.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial-PPMT/IMG_5041.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial-PPMT/IMG_5042.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial-PPMT/IMG_5043.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial-PPMT/IMG_5044.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial-PPMT/IMG_5045.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial-PPMT/IMG_5046.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial-PPMT/IMG_5047.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial-PPMT/IMG_5048.jpg`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial_SEMT/IMG_3098.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial_SEMT/IMG_3102.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial_SEMT/IMG_3103.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial_SEMT/IMG_3106.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial_SEMT/IMG_3107.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial_SEMT/IMG_3108.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial_SEMT/IMG_3111.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial_SEMT/IMG_3112.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial_SEMT/IMG_3113.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial_SEMT/IMG_3114.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial_SEMT/IMG_3115.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial_SEMT/IMG_3116.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial_SEMT/IMG_3117.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial_SEMT/IMG_3118.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial_SEMT/IMG_3119.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial_SEMT/IMG_3120.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial_SEMT/IMG_3121.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial_SEMT/IMG_3122.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial_SEMT/IMG_3123.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial_SEMT/IMG_3125.PNG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial_SEMT/IMG_3153.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial_SEMT/IMG_3154.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial_SEMT/IMG_3155.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial_SEMT/IMG_3158.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial_SEMT/IMG_3159.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial_SEMT/IMG_3160.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial_SEMT/IMG_3161.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/Mock Trial_SEMT/IMG_3162.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/PreAP Lang + Lit Class in School/0161961bbbc5905f3e87007aaeecbfbd 2.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/PreAP Lang + Lit Class in School/0161961bbbc5905f3e87007aaeecbfbd.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/PreAP Lang + Lit Class in School/0886f050d8ed171392fdf768f271172d.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/PreAP Lang + Lit Class in School/240a026b141dd3acec3bbe44b8ef215d 2.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/PreAP Lang + Lit Class in School/240a026b141dd3acec3bbe44b8ef215d.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/PreAP Lang + Lit Class in School/2ea2ddaba0cc2bc2411e2a7e1e918a40.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/PreAP Lang + Lit Class in School/84c2879c231673252b02636a862635ef.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/PreAP Lang + Lit Class in School/b08eaa10e695c9742f9d6d84d52638e7 2.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/PreAP Lang + Lit Class in School/b08eaa10e695c9742f9d6d84d52638e7.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/PreAP Lang + Lit Class in School/b99437db8a3325d690be46cab76a680b.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/PreAP Lang + Lit Class in School/ed40259a523cb711af4976b92e9e31b8 2.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/PreAP Lang + Lit Class in School/ed40259a523cb711af4976b92e9e31b8.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/PreAP Lang + Lit Class in School/fc885ac69a24f10c5995b5723ea3d90b.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/PreAP Lang + Lit Class in School/IMG_3201.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/PreAP Lang + Lit Class in School/IMG_3206.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/YYGS 2025/181DF20D-8D46-4801-A49F-5D0081371F70.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/YYGS 2025/2796623E-39D4-4F37-8D56-61339556050F.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/YYGS 2025/31571407-B12D-4882-80FA-67A4496F396F.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/YYGS 2025/533E9198-2857-4BBD-A8F3-4471F7463CDD.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/YYGS 2025/55993BF5-3125-4728-8115-66CA573CB87A.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/YYGS 2025/5882C359-E8A7-4700-A25A-9ECAB960DC2B.JPG`
+- `PicturesVideosAndOther words/pict2/pict2/YYGS 2025/9F6D9339-5F33-4726-8F02-4B2059E391E9.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/ASB President/16be2c30deab34d812207b48c68fcd45.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/ASB President/1e6017081133e0fab681d1eb8babf625.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/ASB President/22360f2d0fe21bdf27df19e146ed4ded.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/ASB President/2a940c098174e97b3b850c137266463e.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/ASB President/2ff9a8d756d345fde94e27ccf0757bfa.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/ASB President/4178b3e636ef1e0df198a99dd918e4dd.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/ASB President/4bd1635fed198edda4266f0c5b2aab12.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/ASB President/5f013453964e19bec5485f8dd28665dd.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/ASB President/68b51d4161b030f380b5edff05963147.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/ASB President/91a5ce6b1de01cb724b1a97b7effdea8.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/ASB President/abf0439634aa85f6eb6f61513b8ae90e.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/ASB President/b837b5e8ba1251dc2c61110db1981d85.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/ASB President/d2ee9a9590067e848e9bf524b2b012.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/ASB President/d6863b190c2d721cb7ca8336a12848af.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/ASB President/f6b656c8468a32d671374d74efd50871.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/ASB President/IMG_7474.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/e#club activities-energy audi/IMG_6279.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/e#club activities-energy audi/IMG_6280.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/e#club activities-energy audi/IMG_6281.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/e#club activities-energy audi/IMG_6282.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/e#club activities-energy audi/IMG_6283.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/e#club activities-energy audi/IMG_6284.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/e#club activities-energy audi/IMG_6285.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/e#club activities-energy audi/IMG_6286.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/e#club activities-energy audi/IMG_6287.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/e#club activities-energy audi/IMG_6288.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/e#club activities-energy audi/IMG_6289.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/e#club activities-energy audi/IMG_6290.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/e#club activities-energy audi/IMG_6291.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/e#club activities-energy audi/IMG_6292.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/Hosting/4b86ecd6c959b66db51ec04e89f6ef9e.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/IMG_8190.PNG`
+- `PicturesVideosAndOther words/pict3/pict3/Kirigami Related/ES Iterations for the robot/IMG_6987.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/Kirigami Related/ES Iterations for the robot/IMG_6988.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/Kirigami Related/ES Iterations for the robot/IMG_6990.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/Kirigami Related/ES Iterations for the robot/IMG_7136.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/Kirigami Related/ES Iterations for the robot/IMG_7163.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/Kirigami Related/ES Iterations for the robot/IMG_7739.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/Kirigami Related/ES Iterations for the robot/IMG_7740.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/Kirigami Related/ES Iterations for the robot/IMG_7741.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/Kirigami Related/GO/IMG_7858.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/Kirigami Related/GO/IMG_7860.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/Kirigami Related/GO/IMG_7861.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/Kirigami Related/GO/IMG_7883.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/Kirigami Related/GO/IMG_7976.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/Kirigami Related/GO/IMG_8012.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/Kirigami Related/GO/IMG_8247.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/New sensor research-agri/IMG_8246.JPG`
+- `PicturesVideosAndOther words/pict3/pict3/Random things in school/ea87627ab1a7b09d57413af0f7b110.JPG`
+- `PicturesVideosAndOther words/Tennis/IMG_3485.JPG`

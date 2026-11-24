@@ -1,0 +1,158 @@
+"use client";
+import { useEffect, useState } from "react";
+import { RollingText } from "../layout/rolling-text";
+import { JournalPhoto } from "./journal-photo";
+import { personalGalleries as photos } from "@/content/personal-galleries";
+
+const subjects = [
+  "All",
+  "Rides",
+  "Cooking",
+  "Art & paper",
+  "Music",
+  "School life",
+  "Photography",
+];
+const records = [
+  {
+    id: "cycling",
+    subject: "Rides",
+    title: "By the river",
+    body: "I ride my bike, stop by the water, and sometimes take photographs along the way.",
+    images: photos.cycling.slice(1, 3),
+  },
+  {
+    id: "cooking",
+    subject: "Cooking",
+    title: "In the kitchen",
+    body: "Preparing ingredients, checking the pastries, and making something to eat together.",
+    images: [photos.cooking[1], photos.cooking[0]],
+  },
+  {
+    id: "art",
+    subject: "Art & paper",
+    title: "Chinese paintings",
+    body: "I paint landscapes, flowers, and birds.",
+    images: [],
+    link: ["See the paintings", "/off-track/paintings"],
+  },
+  {
+    id: "paper-craft",
+    subject: "Art & paper",
+    title: "Cut and folded",
+    body: "I make kirigami structures and fold paper planes.",
+    images: [
+      {
+        src: "/media/kirigami-cut-structure.jpg",
+        width: 1012,
+        height: 1800,
+        alt: "Opened kirigami structure",
+        caption: "A cut structure, opened out.",
+      },
+    ],
+    link: ["Kirigami robot", "/work/kirigami"],
+  },
+  {
+    id: "music",
+    subject: "Music",
+    title: "Erhu practice",
+    body: "I’ve played erhu as an amateur for three years. Practising is part of my week.",
+    images: photos.erhu,
+    link: [
+      "Listen to my erhu playlist",
+      "https://youtube.com/playlist?list=PLVKdPHXkK6YQ&si=b44_5LPVlcJklXAB",
+    ],
+  },
+  {
+    id: "photography",
+    subject: "Photography",
+    title: "Behind the camera",
+    body: "Sometimes I film the event. Sometimes I’m in the group photograph afterward.",
+    images: photos.camera.slice(1, 2),
+  },
+  {
+    id: "asb-events",
+    subject: "School life",
+    title: "Onstage",
+    body: "Hosting school events, from sharing a microphone to joining the group photograph.",
+    images: photos.hosting.slice(1),
+  },
+  {
+    id: "club-activities",
+    subject: "School life",
+    title: "On the tennis court",
+    body: "Daytime rallies and practice under the lights.",
+    images: [photos.tennis[2], photos.tennis[0]],
+  },
+  {
+    id: "yygs",
+    subject: "School life",
+    title: "Yale Young Global Scholars",
+    body: "Summer 2025 at Yale, from the reading room to evenings out with friends.",
+    images: photos.yygs.slice(0, 3),
+  },
+];
+export function SubjectIndex() {
+  const [subject, setSubject] = useState("All");
+  useEffect(() => {
+    function reveal() {
+      const id = location.hash.slice(1);
+      if (id) {
+        setSubject("All");
+        requestAnimationFrame(() =>
+          document.getElementById(id)?.scrollIntoView(),
+        );
+      }
+    }
+    window.addEventListener("hashchange", reveal);
+    return () => window.removeEventListener("hashchange", reveal);
+  }, []);
+  return (
+    <>
+      <div className="filters" role="group" aria-label="Filter by subject">
+        {subjects.map((s) => (
+          <button
+            key={s}
+            aria-pressed={subject === s}
+            onClick={() => setSubject(s)}
+          >
+            <RollingText>{s}</RollingText>
+          </button>
+        ))}
+      </div>
+      <div className="subject-list">
+        {records
+          .filter((r) => subject === "All" || subject === r.subject)
+          .map((r) => (
+            <section id={r.id} key={r.id} className="subject">
+              <header>
+                <small>{r.subject}</small>
+                <h2 id={r.id === "art" ? "notes" : undefined}>{r.title}</h2>
+                <p>{r.body}</p>
+                {r.link && <a href={r.link[1]}>{r.link[0]} ↗</a>}
+              </header>
+              <div>
+                {r.images.map((photo) => (
+                  <JournalPhoto
+                    photo={photo}
+                    key={photo.src}
+
+                  />
+                ))}
+              </div>
+            </section>
+          ))}
+      </div>
+      {subject === "All" && (
+        <aside className="index-aside" id="about">
+          <small>In my suitcase</small>
+          <p>
+            A rabbit, a penguin, and a seal. My mascots come along for the
+            trips.
+          </p>
+          <a href="/about">About Ray ↗</a>
+        </aside>
+      )}
+    </>
+  );
+}

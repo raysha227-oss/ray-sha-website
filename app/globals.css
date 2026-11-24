@@ -8,8 +8,6 @@
   --paper: #fbf8f1;
   --muted: #665f55;
   --border: #c9bfaf;
-  --accent: #a83d27;
-  --accent-dark: #762817;
   --focus: #1f5b70;
   --card: var(--paper);
   --card-foreground: var(--foreground);
@@ -66,14 +64,7 @@ html {
 body {
   min-height: 100vh;
   margin: 0;
-  background:
-    linear-gradient(
-      90deg,
-      transparent 0 49.9%,
-      rgba(24, 23, 20, 0.025) 50%,
-      transparent 50.1%
-    ),
-    var(--background);
+  background: var(--background);
   color: var(--foreground);
   font-family: var(--font-reading);
   font-size: 1rem;
@@ -1669,34 +1660,6 @@ h1 {
 .photo-controls button {
   border-radius: 50%;
   background: var(--paper);
-}
-.photo-thumbnails {
-  display: flex;
-  gap: 0.5rem;
-  overflow-x: auto;
-  padding: 0.2rem 0.1rem 0.4rem;
-}
-.photo-thumbnails button {
-  flex: 1 0 44px;
-  min-width: 44px;
-  height: 58px;
-  padding: 2px;
-  border: 2px solid transparent;
-  background: transparent;
-  cursor: pointer;
-  opacity: 0.6;
-}
-.photo-thumbnails button[aria-current="true"] {
-  border-color: var(--accent);
-  opacity: 1;
-}
-.photo-thumbnails button:hover {
-  opacity: 1;
-}
-.photo-thumbnails img {
-  height: 100%;
-  width: 100%;
-  object-fit: cover;
 }
 .photo-window {
   display: grid;

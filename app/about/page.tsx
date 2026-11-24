@@ -1,3 +1,6 @@
+import { Signature } from "@/components/layout/signature";
+import { RollingText } from "@/components/layout/rolling-text";
+import { SpreadHeading } from "@/components/editorial/spread-heading";
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -10,23 +13,33 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="site-shell">
+    <div className="atlas">
       <SiteHeader active="About" />
       <main id="main-content" tabIndex={-1}>
-        <section className="personal-about" aria-labelledby="about-title">
-          <div className="about-portrait">
+        <SpreadHeading first="About" last="Ray" />
+        <section className="bio">
+          <div className="bio-portraits">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/media/cycling-portrait.jpg"
-              alt="Ray wearing a cycling helmet, out on the bike"
-              width={1350}
-              height={1800}
+              src="/media/school-hosts.webp"
+              alt="Hosting a school event with a fellow student"
+              width={1440}
+              height={1080}
               loading="eager"
               fetchPriority="high"
             />
+            <img
+              src="/media/cooking-together.jpg"
+              alt="Making food together"
+              loading="lazy"
+            />
+            <img
+              src="/media/cycling-portrait.jpg"
+              alt="Out for a bike ride"
+              loading="lazy"
+            />
           </div>
           <div className="personal-about-copy">
-            <h1 id="about-title">A little about me.</h1>
             <p>
               I’m Ray. With friends, I’m usually talking, making exaggerated
               faces, finding a meme, or telling a dad joke. Sometimes we end up
@@ -42,10 +55,20 @@ export default function AboutPage() {
               A rabbit, penguin, and seal move between my desk and suitcase.
               They’re my mascots. They come along for the trips, too.
             </p>
+            <Signature className="scroll-stroke" />
             <div className="about-personal-links">
-              <a href="/personal-index">Photographs & everyday life</a>
-              <a href="/notes">Conversations & notes</a>
-              <a href="/work">School work & projects</a>
+              <a href="/off-track">
+                Index
+              </a>
+              <a href="https://raysha1.medium.com/">
+                <RollingText>Medium ↗</RollingText>
+              </a>
+              <a href="/notes">
+                <RollingText>Notes</RollingText>
+              </a>
+              <a href="/work">
+                <RollingText>Work</RollingText>
+              </a>
             </div>
           </div>
         </section>

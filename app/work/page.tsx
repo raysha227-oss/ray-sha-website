@@ -1,124 +1,76 @@
+import {BuildSpecs} from "@/components/editorial/BuildSpecs";
+import {BlockWipeReveal} from "@/components/editorial/BlockWipeReveal";
+
+import { galleries } from "@/content/galleries";
+import { SpreadHeading } from "@/components/editorial/spread-heading";
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { JournalPhoto } from "@/components/editorial/journal-photo";
 import { personalGalleries as photos } from "@/content/personal-galleries";
-import { activityGroups } from "@/content/activity-events";
+
 
 export const metadata: Metadata = {
   title: "Work",
   description:
     "A collected record of Ray Sha’s research, engineering, school media, and community activities.",
 };
-const projects = [
-  {
-    title: "Kirigami robot",
-    body: "A flexible robot, four design iterations, and experiments with water-quality and gas sensors. China International College Students’ Innovation Competition finalist.",
-  },
-  {
-    title: "Pesticide field research",
-    body: "Sampling air, leaves, soil, and mulch with a university research team.",
-  },
-  {
-    title: "Portable sensor array",
-    body: "An ongoing build for air-pollution measurements with location and weather data.",
-  },
-];
 export default function WorkPage() {
   return (
-    <div className="site-shell">
+    <div className="atlas">
       <SiteHeader active="Work" />
-      <main id="main-content" tabIndex={-1} className="journal-work">
-        <header className="journal-page-title">
-          <h1>
-            Some of
-            <br />
-            <span>my work.</span>
-          </h1>
-          <p>
-            Things built, questions followed,
-            <br />
-            and work done with other people.
-          </p>
-        </header>
-        <section
-          id="research"
-          className="work-archive"
-          aria-labelledby="research-title"
-        >
-          <h2 id="research-title">Research & engineering</h2>
-          <div>
-            {projects.map((project) => (
-              <article key={project.title}>
-                <h3>{project.title}</h3>
-                <p>{project.body}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-        <section id="school-media" className="work-media">
-          <JournalPhoto photo={photos.camera[0]} />
-          <div>
-            <h2>
-              School TV
-              <br />& Portrait.
-            </h2>
-            <p>
-              I photograph campus events, write news, and work on our student
-              portrait blog. Over two years, I published 26 articles and
-              co-founded Portrait.
-            </p>
-            <p>Quill & Scroll journalism nominee.</p>
-          </div>
-        </section>
-        <section id="asb-events" className="work-archive">
-          <h2 id="activity-title">School life, together</h2>
-          <div>
-            <p>
-              I’ve been part of the ASB since Grade 9, first in the Secretariat,
-              then as Vice President, and now as President.
-            </p>
-            <p>
-              For the Welcome Party, we made room for different ways of
-              socialising: somewhere quiet to talk, a group game, and food and
-              drinks.
-            </p>
-            <details>
-              <summary>Events & activities</summary>
-              {activityGroups.map((group) => (
-                <div key={group.title}>
-                  <h3>{group.title}</h3>
-                  <dl>
-                    {group.events.map(([name, description]) => (
-                      <div key={name}>
-                        <dt>{name}</dt>
-                        <dd>{description}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
+      <main id="main-content" tabIndex={-1} className="work-book">
+        <SpreadHeading first="Selected" last="work">
+          <img className="index-banner" src="/media/robot-assembly.jpg" alt="The kirigami robot in the field." />
+        </SpreadHeading>
+        <div className="work-stats">
+          {[
+            ["03", "Core builds"],
+            ["14", "Field tests"],
+            ["26", "Published articles"],
+          ].map(([n, label]) => (
+            <div key={label}>
+              <b>{n}</b>
+              <small>{label}</small>
+            </div>
+          ))}
+        </div>
+        <BuildSpecs/>
+        <section className="motto"><BlockWipeReveal><small>Design premise // Systems &amp; friction</small><blockquote>Technology is not a magic wand to fix politics. But by designing correct systems that are cheaper/easier, we lower the economic friction of doing the right thing.</blockquote></BlockWipeReveal></section>
+        <section className="experience"><header><small>2022–2026</small><h2>Experience &amp; development</h2><JournalPhoto photo={photos.camera[0]}/></header><div className="milestones">{[
+          ["asb-events","ASB President","2026 · From Secretariat to Vice President and President."],
+          ["club-activities","E# Environmental Club","Four rivers sampled and 22 classrooms audited."],
+          ["school-media","School TV & Portrait","26 articles over two years. Co-founded Portrait."],
+          ["greener-future","Students for a Greener Future","Shanghai chapter grew to more than 100 students."],
+          ["capstone","YYGS capstone lead","2025 · Four-person science and technology capstone."],
+          ["debate","Debate & mock trial","2023–2025 · WEMUN honors and SEMT champion."]
+        ].map(([id,title,detail])=><article id={id} key={id}><h3>{title}</h3><p>{detail}</p></article>)}</div></section>
+        <section className="seasons">{[
+          ["2026","12","ASB presidency and Welcome Party planning.",photos.welcome],
+          ["2025","11","Yale Young Global Scholars and the SEMT mock trial.",[photos.mockTrial[0],photos.mockTrial[3],photos.mockTrial[4]]],
+          ["2024","10","HMUN China Best Large Delegation, ILMUN Commendation and WEMUN Honorable Mention.",galleries.mockTrial.slice(0,3)],
+          ["2023","9","ASB Secretariat and WEMUN Honorable Mention.",[galleries.asb[1],galleries.asb[2],galleries.asb[3]]]
+        ].map(([year,grade,detail,images])=><details key={String(year)}><summary>{String(year)} · Grade {String(grade)}</summary><p>{String(detail)}</p><div className="year-strip">{Array.isArray(images)&&images.map(photo=><JournalPhoto key={photo.src} photo={photo}/>)}</div></details>)}</section>
+        <section id="mock-trial" className="community-row">
+          <div className="community-frames">
+            <div className="trial-highlights">
+              {[0, 4, 7, 11].map((i) => (
+                <JournalPhoto key={i} photo={photos.mockTrial[i]} />
               ))}
+            </div>
+            <details>
+              <summary>More mock trial photos</summary>
+              <div className="trial-highlights">
+                {photos.mockTrial
+                  .filter((_, i) => ![0, 4, 7, 11].includes(i))
+                  .map((photo) => (
+                    <JournalPhoto key={photo.src} photo={photo} />
+                  ))}
+              </div>
             </details>
           </div>
-        </section>
-        <section id="club-activities" className="work-archive">
-          <h2>E# Environmental Club</h2>
           <div>
-            <p>
-              I founded and lead E#. We’ve sampled four rivers and audited 22
-              classrooms, alongside meetings, drone surveys, and environmental
-              discussions.
-            </p>
-            <p>
-              After YYGS, I continued environmental advocacy as Shanghai Chapter
-              President of Students for a Better Future, expanding the chapter
-              to more than 100 students.
-            </p>
-          </div>
-        </section>
-        <section className="work-archive">
-          <h2>More things I’ve pursued</h2>
-          <div>
+            <h2>More things I’ve pursued</h2>
             <details>
               <summary>Debate, economics & other work</summary>
               <p>
@@ -141,7 +93,7 @@ export default function WorkPage() {
                 on paper craft.
               </p>
             </details>
-            <a className="journal-link" href="/personal-index#art">
+            <a className="journal-link" href="/off-track#art">
               The personal side of making <span aria-hidden="true">↗</span>
             </a>
           </div>

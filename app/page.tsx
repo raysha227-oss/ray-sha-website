@@ -1,125 +1,128 @@
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { JournalPhoto } from "@/components/editorial/journal-photo";
-import { personalGalleries as photos } from "@/content/personal-galleries";
-
+import { RollingText } from "@/components/layout/rolling-text";
+import { Signature } from "@/components/layout/signature";
+import { HeroCoverReveal, DeckMotion } from "@/components/editorial/HeroCoverReveal";
 export default function Home() {
   return (
-    <div className="site-shell">
+    <div className="atlas">
       <SiteHeader />
-      <main id="main-content" tabIndex={-1} className="journal-home">
-        <section className="journal-cover" aria-labelledby="opening-title">
-          <div className="cover-copy">
-            <h1 id="opening-title">
-              Things I notice.
-              <br />
-              <span>Things I make.</span>
-            </h1>
-            <p>
-              I’m Ray. A painter, an amateur erhu player, and someone who stops
-              his bike to take photographs.
-            </p>
-            <a className="journal-link" href="/personal-index">
-              Inside the collection <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-          <JournalPhoto
-            photo={photos.cycling[1]}
-            priority
-            className="cover-landscape"
+      <main id="main-content" tabIndex={-1}>
+        <section className="river portrait-cover">
+          <img
+            src="/media/cover-ray.webp"
+            alt="Ray in glasses and a striped shirt."
+            fetchPriority="high"
           />
-          <JournalPhoto photo={photos.cycling[0]} className="cover-portrait" />
-          <p className="cover-margin-note">
-            A few things from
-            <br />
-            my everyday life.
+          <HeroCoverReveal />
+          <h1>
+            Ray <em>Sha</em>
+          </h1>
+          <div className="river-hud">
+            <small className="hud-index" aria-hidden="true">01 // SH</small>
+            <span>Shanghai　31.23° N</span>
+            <small>Kirigami · Sensors · Erhu</small>
+          </div>
+        </section>
+        <div className="intro-strip">
+          <p>
+            Hi, I’m Ray. I build things, paint, play erhu, and take the long way
+            home.
           </p>
-        </section>
-        <section
-          id="everyday"
-          className="journal-noticing"
-          aria-labelledby="noticing-title"
-        >
-          <div className="section-intro">
-            <h2 id="noticing-title">
-              Taking the
-              <br />
-              <span>long way home.</span>
-            </h2>
-            <p>
-              Water, a bridge, trees overhead. I go out on my bike and sometimes
-              stop for photographs.
-            </p>
-            <a className="journal-link" href="/personal-index#cycling">
-              Along the way <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-          <JournalPhoto photo={photos.cycling[3]} />
-          <JournalPhoto photo={photos.cycling[2]} />
-        </section>
-        <section className="journal-making" aria-labelledby="fragments-title">
-          <div className="making-copy">
-            <h2 id="fragments-title">
-              One more
-              <br />
-              brushstroke?
-            </h2>
-            <p>
-              I spent tens of hours on a landscape scroll, and still wanted to
-              add another rock texture. Then I sat back and left the empty space
-              alone.
-            </p>
-            <a className="journal-link" href="/notes#art">
-              The painting was already finished{" "}
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-          <div className="making-kitchen">
-            <JournalPhoto photo={photos.cooking[0]} />
-            <div>
-              <h3>Back in the kitchen.</h3>
-              <p>
-                Preparing ingredients, checking the oven, making something to
-                eat together.
-              </p>
-              <a className="journal-link" href="/personal-index#cooking">
-                Come in <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
-        </section>
-        <section className="journal-people" aria-labelledby="people-title">
-          <JournalPhoto photo={photos.people[0]} />
           <div>
-            <h2 id="people-title">
-              The people
-              <br />
-              <span>in the pictures.</span>
-            </h2>
-            <p>
-              Rehearsals, conversations backstage, and the group photograph
-              afterward. Then a dad joke, probably.
-            </p>
-            <a className="journal-link" href="/personal-index#asb-events">
-              Life together <span aria-hidden="true">↗</span>
+            <a href="/off-track">
+              <RollingText>Off Track</RollingText>
+            </a>
+            <a href="/work">
+              <RollingText>Work</RollingText>
             </a>
           </div>
-        </section>
-        <aside id="work" className="journal-ending">
+        </div>
+        <img className="river-break" src="/media/water-independent-river.jpg" alt="River survey landscape" />
+        <section className="artifact-band">
           <h2>
-            There’s more
-            <br />
-            between the lines.
+            Things in <em>motion</em>
           </h2>
-          <div>
-            <a className="journal-link" href="/notes">
-              Conversations & notes <span aria-hidden="true">↗</span>
-            </a>
-            <a className="journal-link" href="/work">
-              A little of my work <span aria-hidden="true">↗</span>
-            </a>
+          <div className="artifact-grid">
+            {[
+              [
+                "Kirigami robot",
+                "kirigami-pet-flex.jpg",
+                "robot-wiring.jpg",
+                "/work/kirigami",
+              ],
+              [
+                "Pesticide fieldwork",
+                "water-samples.jpg",
+                "water-quality-kit.jpg",
+                "/work/pesticide-dispersion",
+              ],
+              [
+                "ASB & hosting",
+                "welcome-bracelets.jpg",
+                "tv-filming-wide.jpg",
+                "/work#asb-events",
+              ],
+              [
+                "Ink & paper",
+                "kirigami-prototype.jpg",
+                "kirigami-pet-body.jpg",
+                "/off-track/paintings",
+              ],
+            ].map(([label, still, action, href], index) => (
+              <a key={href} href={href}>
+                <div className="artifact-frame">
+                  <img src={"/media/" + still} alt="" loading="lazy" />
+                  <img src={"/media/" + action} alt="" loading="lazy" />
+                  <small aria-hidden="true">{String(index + 1).padStart(2, "0")}</small>
+                </div>
+                <span>{label} <b>{index === 2 ? "2026" : "2025"}</b></span>
+              </a>
+            ))}
           </div>
-        </aside>
+        </section>
+        <section className="build-preview">
+          <h2>
+            Work &amp; <em>life</em>
+          </h2>
+          {[
+            [
+              "Environmental work",
+              "/work/pesticide-dispersion",
+              "water-independent-meter.jpg",
+            ],
+            ["Hosting & ASB", "/work#asb-events", "welcome-selfie.jpg"],
+            ["Kirigami & sensors", "/work/kirigami", "robot-control-board.jpg"],
+            ["Group chat & notes", "/notes#friends", "school-friends.jpg"],
+          ].map(([label, href, image], i) => (
+            <a className="ledger-row" key={href} href={href}>
+              <small>0{i + 1}</small>
+              {label}
+              <span>↗</span>
+              <img src={"/media/" + image} alt="" loading="lazy" />
+            </a>
+          ))}
+          <Signature className="scroll-stroke" />
+        </section>
+        <h2 className="deck-title">Everyday <em>frames</em></h2>
+        <section className="candid-deck" aria-label="Everyday photographs">
+          {[
+            ["library-friend.jpg", "At the library"],
+            ["cooking.jpg", "In the kitchen"],
+            ["asb-outdoor-setup.jpg", "Outdoor setup"],
+            ["ride-trees.jpg", "Along the ride"],
+            ["tennis-court.jpg", "Evening practice"],
+          ].map(([src, caption], i) => (
+            <figure
+              key={src}
+              style={{ "--card": i - 2 } as React.CSSProperties}
+            >
+              <img src={"/media/" + src} alt={caption} loading="lazy" />
+              <figcaption>{caption}</figcaption>
+            </figure>
+          ))}
+        </section>
+        <DeckMotion />
       </main>
       <SiteFooter />
     </div>
