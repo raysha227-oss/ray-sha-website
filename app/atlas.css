@@ -6,12 +6,12 @@
   --ink-primary: #f4f3ee;
   --ink-secondary: #8a8a85;
   --border-hairline: rgba(244, 243, 238, 0.12);
-  --accent: #6fa38d;
+  --accent: #74b49b;
   --edge: clamp(20px, 3.8vw, 72px);
   --serif: Newsreader, Georgia, serif;
 }
 :root[data-theme="light"] {
-  --bg-canvas: #f7f6f2;
+  --bg-canvas: #f6f5f0;
   --bg-surface: #eceae3;
   --bg-bar: #0a0b0a;
   --ink-primary: #111211;
@@ -26,11 +26,11 @@
 .atlas h1,
 .atlas h2,
 .atlas h3 {
-  letter-spacing: -0.055em;
+  letter-spacing: -0.015em;
 }
 .atlas em {
   font: 400 1.08em/0.93 var(--serif);
-  letter-spacing: -0.045em;
+  letter-spacing: -0.01em;
 }
 .mast,
 .menu-top,
@@ -1773,11 +1773,14 @@ html:has(dialog[open]) {
   margin: clamp(-1.66rem, -1.9125vw, -.574rem) 0 0;
   z-index: 1;
 }
+.off-track .spread-head .index-banner {
+  object-position: 50% 22%;
+}
 .portrait-cover { --cover-title: clamp(4.5rem, 15vw, 13rem); --cover-top: clamp(20px, 3vh, 40px); }
 .portrait-cover h1 { left: 0; right: auto; top: var(--cover-top); bottom: auto; z-index: -1; }
-.portrait-cover > img { top: calc(var(--cover-top) + var(--cover-title) * .7225); right: 0; bottom: 0; height: calc(100% - var(--cover-top) - var(--cover-title) * .7225); width: 82%; object-position: left top; z-index: 0; }
-.portrait-cover .river-hud { bottom: 5%; z-index: 1; padding-left: 30px; background-color: #f6f5f0; }
-.river-hud .hud-index { position: absolute; left: 5px; top: 50%; writing-mode: vertical-rl; transform: translateY(-50%) rotate(180deg); font-size: 9px; }
+.portrait-cover > img { top: calc(var(--cover-top) + var(--cover-title) * .7225); right: 0; bottom: 0; height: calc(100% - var(--cover-top) - var(--cover-title) * .7225); width: 100%; object-position: center top; z-index: 0; }
+.portrait-cover .river-hud { bottom: 5%; z-index: 1; min-height: 76px; align-content: center; padding-left: 34px; background-color: #f6f5f0; }
+.river-hud .hud-index { position: absolute; left: 8px; top: 50%; writing-mode: vertical-rl; transform: translateY(-50%) rotate(180deg); font-size: 9px; line-height: 1; white-space: nowrap; }
 .portrait-cover .river-hud, .project-spec {
   --accent: #74b49b;
   border: 1px solid var(--border-hairline);
@@ -1804,7 +1807,7 @@ html:has(dialog[open]) {
 .atlas small,.work-stats b,.atlas summary {font-feature-settings:"zero" 0;font-variant-numeric:tabular-nums}
 .river-break {width:100%;height:clamp(180px,30vw,480px);object-fit:cover}
 .hero-peek {position:absolute;inset:0;background:transparent;border:0;padding:0;z-index:1;clip-path:inset(0)}
-.hero-peek img {position:absolute;top:calc(var(--cover-top) + var(--cover-title)*.7225);right:0;width:82%;height:calc(100% - var(--cover-top) - var(--cover-title)*.7225);object-fit:contain;object-position:left top;transform:translateX(var(--shift,0px))}
+.hero-peek img {position:absolute;top:calc(var(--cover-top) + var(--cover-title)*.7225);right:0;width:100%;height:calc(100% - var(--cover-top) - var(--cover-title)*.7225);object-fit:contain;object-position:center top;transform:translateX(var(--shift,0px))}
 .hero-peek>span{position:absolute;inset:0}.hero-peek:not([aria-pressed=true])>span {clip-path:url(#portrait-lens)}
 .portrait-cover:has(.hero-peek) {isolation:isolate}
 .portrait-cover .river-hud{pointer-events:none;z-index:3}

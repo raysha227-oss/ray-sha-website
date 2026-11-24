@@ -64,14 +64,22 @@ export function SiteHeader({ active = "Home" }: { active?: string }) {
               />
             ))}
           </div>
-          <nav aria-label="Primary navigation">
+          <nav
+            aria-label="Primary navigation"
+            onMouseLeave={() => setHighlight(-1)}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                setHighlight(-1);
+              }
+            }}
+          >
             {links.map(([name, href], i) => (
               <a
                 key={name}
                 href={href}
                 aria-current={name === active ? "page" : undefined}
-                onMouseEnter={() => setHighlight(Math.max(0, i - 1))}
-                onFocus={() => setHighlight(Math.max(0, i - 1))}
+                onMouseEnter={() => setHighlight(i - 1)}
+                onFocus={() => setHighlight(i - 1)}
                 onClick={() => dialog.current?.close()}
               >
                 <RollingText>{name}</RollingText>
