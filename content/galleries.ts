@@ -384,6 +384,27 @@ export const galleries = {
       caption: "Opening the cuts changes how the sheet bends and stretches.",
     },
     {
+      src: "/media/kirigami-grade9-cad.webp",
+      alt: "Modelling a circular kirigami mounting ring in CAD on a laptop in Grade 9.",
+      width: 1024,
+      height: 682,
+      caption: "Grade 9 CAD: sketching the circular ring geometry in SolidWorks.",
+    },
+    {
+      src: "/media/kirigami-grade9-laser.webp",
+      alt: "Operating the laser cutter from a laptop during Grade 9 kirigami prototyping.",
+      width: 1024,
+      height: 682,
+      caption: "Grade 9 fabrication: setting up cuts at the laser cutter.",
+    },
+    {
+      src: "/media/kirigami-grade9-wiring.webp",
+      alt: "Routing wires through flexible corrugated tubing at the bench in Grade 9.",
+      width: 900,
+      height: 600,
+      caption: "Grade 9 assembly: routing wiring through the flexible conduit.",
+    },
+    {
       src: "/media/kirigami-bench.webp",
       alt: "Soldering at the workbench",
       width: 1280,
