@@ -98,6 +98,12 @@ export const personalGalleries = {
   ],
   yygs: [
     photo(
+      "yygs-pierson.webp",
+      "Pierson College, where I lived during YYGS.",
+      1200,
+      1600,
+    ),
+    photo(
       "yygs-group.jpg",
       "With my YYGS capstone group after presenting.",
       1600,
@@ -109,6 +115,7 @@ export const personalGalleries = {
       1700,
       1275,
     ),
+    photo("yygs-reading.webp", "Inside the library at Yale.", 1275, 1700),
     photo(
       "yygs-last-night-friends.webp",
       "Last night at YYGS with a friend.",
@@ -121,7 +128,6 @@ export const personalGalleries = {
       1600,
       1200,
     ),
-    photo("yygs-reading.webp", "Inside the library at Yale.", 1275, 1700),
     photo("yygs-gallery.webp", "A visit to the gallery.", 1275, 1700),
     photo(
       "yygs-terry.webp",
