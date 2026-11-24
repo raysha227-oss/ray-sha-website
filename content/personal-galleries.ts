@@ -103,14 +103,14 @@ export const personalGalleries = {
       1600,
       900,
     ),
-    photo("yygs-reading.webp", "Inside the library at Yale.", 1275, 1700),
-    photo("yygs-gallery.webp", "A visit to the gallery.", 1275, 1700),
     photo(
       "yygs-group-session.webp",
-      "Together during the summer program.",
+      "With my YYGS family at the gallery.",
       1700,
       1275,
     ),
+    photo("yygs-reading.webp", "Inside the library at Yale.", 1275, 1700),
+    photo("yygs-gallery.webp", "A visit to the gallery.", 1275, 1700),
   ],
   erhu: [
     photo("erhu-music.webp", "Erhu practice at the music stand.", 1275, 1700),
