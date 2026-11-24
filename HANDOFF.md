@@ -2,7 +2,7 @@
 
 The repository root contains the Next.js App Router project. Node 22.13+ and pnpm 11.19.0 are specified in package.json. Install with `pnpm install --frozen-lockfile`. Run `pnpm dev` and `pnpm start` for development and production respectively. Build with `pnpm build`, or directly with `node node_modules/next/dist/bin/next build --webpack`. The default build uses native Next.js. Webpack avoids a Turbopack CSS worker failure observed on Windows. The prior Sites/Cloudflare configuration remains available via `pnpm build:cloudflare`.
 
-Home lives at `/`. Work lists projects at `/work`, with process pages for kirigami, pesticide-dispersion and sensor-array. The personal gallery is at `/off-track` with paintings at `/off-track/paintings`. Notes and biography are at `/notes` and `/about`. Native permanent redirects cover `/personal-index` and its paintings route.
+Home lives at `/`. Work lists projects at `/work`, with process pages for kirigami and pesticide-array (with permanent redirects from pesticide-dispersion and sensor-array). The personal gallery is at `/off-track` with paintings at `/off-track/paintings`. Notes and biography are at `/notes` and `/about`. Native permanent redirects cover `/personal-index` and its paintings route.
 
 HeroCoverReveal and DeckMotion (the fanned deck) live together under components/editorial. Home renders hover-swap cards directly. EditorialMotion in components/layout handles cursor-follower cards and heading reveals. BlockWipeReveal and BuildSpecs are under components/editorial. SiteHeader contains the full-screen menu. CurtainTransition and SiteFooter are under components/layout. Theme and motion styling lives in app/atlas.css. Keep personal captions and gallery ordering in content/.
 
@@ -16,7 +16,7 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/asb-backstage-team.jpg` — /
 - `media/asb-campaign.jpg` — available
 - `media/asb-outdoor-setup.jpg` — /
-- `media/asb-vice-president.jpg` — available
+- `media/asb-vice-president.jpg` — /
 - `media/audit-building-entrance.jpg` — available
 - `media/biking-night.jpg` — available
 - `media/conrad-booth.webp` — /work/kirigami
@@ -41,13 +41,16 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/energy-audit-walkthrough.jpg` — available
 - `media/erhu-bow.webp` — /off-track
 - `media/erhu-music.webp` — /off-track
+- `media/es-bod-titration.webp` — /work/pesticide-array
+- `media/es-cod-tubes.webp` — /work/pesticide-array
+- `media/es-do-bottle.webp` — /work/pesticide-array
 - `media/everyday-26.jpg` — available
 - `media/everyday-28.jpg` — available
 - `media/everyday-30.jpg` — available
 - `media/everyday-32.jpg` — available
-- `media/field-monitor.jpg` — /work/pesticide-dispersion
-- `media/field-path.jpg` — /work/pesticide-dispersion
-- `media/field-sampler.jpg` — /work/pesticide-dispersion
+- `media/field-monitor.jpg` — /work/pesticide-array
+- `media/field-path.jpg` — /work/pesticide-array
+- `media/field-sampler.jpg` — /work/pesticide-array
 - `media/genius-poster.webp` — /work/kirigami
 - `media/genius-stage.webp` — /work/kirigami
 - `media/go-robot-drain.jpg` — /work/kirigami
@@ -55,10 +58,9 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/go-robot-finished.jpg` — /work/kirigami
 - `media/go-robot-flex.jpg` — /work/kirigami
 - `media/go-robot-sensor.jpg` — /work/kirigami
-- `media/grade9-rover-bench.webp` — /work
-- `media/grade9-rover-build.webp` — /work
-- `media/grade9-rover-track.webp` — /work
 - `media/handwritten-mark.png` — available
+- `media/home-ink-lotus.webp` — /
+- `media/home-ink-woods.webp` — /
 - `media/hosting-backstage.jpg` — /off-track
 - `media/kirigami-bench.webp` — /work/kirigami
 - `media/kirigami-cut-structure.jpg` — /off-track
@@ -74,12 +76,12 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/kirigami-newgen-design.webp` — /work/kirigami
 - `media/kirigami-newgen-electronics.webp` — /work/kirigami
 - `media/kirigami-newgen-head.webp` — /work/kirigami
-- `media/kirigami-pet-body.jpg` — /
+- `media/kirigami-pet-body.jpg` — available
 - `media/kirigami-pet-cut.jpg` — /work/kirigami
 - `media/kirigami-pet-flex.jpg` — /
 - `media/kirigami-pet-pattern.jpg` — /work/kirigami
 - `media/kirigami-pet-result.jpg` — /work
-- `media/kirigami-prototype.jpg` — /
+- `media/kirigami-prototype.jpg` — available
 - `media/kitchen-pastries.jpg` — /off-track
 - `media/labnotes-18.jpg` — available
 - `media/labnotes-20.jpg` — available
@@ -127,6 +129,7 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/paintings/sun-yat-sen-mausoleum-in-pines-preview.webp` — /off-track/paintings
 - `media/paintings/sun-yat-sen-mausoleum-in-pines.webp` — /off-track/paintings
 - `media/pastry-tray.jpg` — /off-track
+- `media/pesticide-drone-spray.webp` — /work/pesticide-array
 - `media/ppmt-argument.webp` — /work
 - `media/ppmt-break.webp` — /work
 - `media/ppmt-gym.webp` — /work
@@ -134,7 +137,7 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/ppmt-speaker.webp` — /work
 - `media/ppmt-team.webp` — available
 - `media/ray-portrait.webp` — /
-- `media/rice-fieldwork.jpg` — /work/pesticide-dispersion
+- `media/rice-fieldwork.jpg` — /work/pesticide-array
 - `media/ride-bridge.jpg` — /off-track
 - `media/ride-trees.jpg` — /
 - `media/ride-water.jpg` — /off-track
@@ -142,7 +145,7 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/robot-control-board.jpg` — /, global menu
 - `media/robot-pumps.jpg` — available
 - `media/robot-wiring.jpg` — /
-- `media/sample-vials.jpg` — /work/pesticide-dispersion
+- `media/sample-vials.jpg` — /work/pesticide-array
 - `media/sampler-0.jpg` — available
 - `media/sampler-1.jpg` — available
 - `media/sampler-2.jpg` — available
@@ -159,14 +162,18 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/semt-speaking.webp` — /work
 - `media/semt-table.webp` — /work
 - `media/sensor-component.jpg` — available
+- `media/sensor-jetson-edge.webp` — /work/pesticide-array
+- `media/sensor-verify-closeup.webp` — /work/pesticide-array
+- `media/sensor-verify-field.webp` — /work/pesticide-array
+- `media/sensor-verify-nodes.webp` — /work/pesticide-array
 - `media/sensors-11.jpg` — available
-- `media/sensors-12.jpg` — /work/sensor-array
+- `media/sensors-12.jpg` — /work/pesticide-array
 - `media/sensors-13.jpg` — available
 - `media/sensors-14.jpg` — available
 - `media/sensors-15.jpg` — available
 - `media/sensors-16.jpg` — available
-- `media/sensors-17.jpg` — /work/sensor-array
-- `media/sensors-5.jpg` — /work/sensor-array
+- `media/sensors-17.jpg` — /work/pesticide-array
+- `media/sensors-5.jpg` — /work/pesticide-array
 - `media/tennis-court-day.webp` — /off-track
 - `media/tennis-court.jpg` — /
 - `media/tennis-evening-action.jpg` — /off-track
@@ -174,9 +181,17 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/tennis-serve.webp` — available
 - `media/tennis-wide.jpg` — available
 - `media/tennis.jpg` — available
+- `media/trip-ferry.webp` — /off-track
+- `media/trip-friends.webp` — /off-track
+- `media/trip-headphones.webp` — /off-track
+- `media/trip-street.webp` — /off-track
 - `media/tv-camera-work.jpg` — /work
 - `media/tv-filming-close.jpg` — available
-- `media/tv-filming-wide.jpg` — /
+- `media/tv-filming-wide.jpg` — available
+- `media/waic-hall.webp` — /off-track
+- `media/waic-kuae-booth.webp` — /off-track
+- `media/waic-npu-rack.webp` — /off-track
+- `media/waic-pipe-robot.webp` — /off-track
 - `media/water-independent-field.jpg` — available
 - `media/water-independent-meter.jpg` — /
 - `media/water-independent-river.jpg` — /
@@ -184,7 +199,7 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/water-quality-kit.jpg` — /
 - `media/water-river.jpg` — available
 - `media/water-samples.jpg` — /
-- `media/water-sampling.jpg` — /work
+- `media/water-sampling.jpg` — available
 - `media/water-walk.jpg` — /off-track
 - `media/welcome-bracelets.jpg` — /
 - `media/welcome-desk.webp` — /work

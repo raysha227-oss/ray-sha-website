@@ -24,7 +24,7 @@ export function ProjectRecord({
       <SiteHeader active="Work" />
       <main className="project" id="main-content" tabIndex={-1}>
         <div className="project-spec">
-          <small>{number} {"//"} {{ "01": "Kirigami", "02": "Pesticide", "03": "Sensor" }[number]}</small>
+          <small>{number} {"//"} {{ "01": "Kirigami", "02": "Pesticide Array", "03": "Sensor" }[number]}</small>
           {specs.map(([label, value]) => (
             <div key={label}>
               <small>{label}</small>

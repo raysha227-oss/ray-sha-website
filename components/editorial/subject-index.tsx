@@ -91,6 +91,20 @@ const records = [
     body: "Summer 2025 at Yale—living in Pierson College, my capstone group, YYGS family, our last night, and departure day.",
     images: photos.yygs.slice(0, 6),
   },
+  {
+    id: "trips",
+    subject: "Photography",
+    title: "On trips",
+    body: "Candid stops, ferry crossings, and goofy portraits with friends along the way.",
+    images: photos.trips,
+  },
+  {
+    id: "waic",
+    subject: "Photography",
+    title: "WAIC",
+    body: "Walking the World Artificial Intelligence Conference floor—from AI compute racks to an articulated pipe robot built for CH4 inspection.",
+    images: photos.waic,
+  },
 ];
 export function SubjectIndex() {
   const [subject, setSubject] = useState("All");
