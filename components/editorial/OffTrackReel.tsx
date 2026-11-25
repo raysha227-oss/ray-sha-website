@@ -101,8 +101,8 @@ export function OffTrackHeroMorph() {
     <div ref={ref} className="offtrack-hero-morph">
       <img
         className="index-banner morph-base"
-        src="/media/tennis-serve.webp"
-        alt="Ray on the daytime tennis court."
+        src="/media/offtrack-xpan-hero.webp"
+        alt="Late-afternoon sun through campus trees over the curved amphitheater steps."
       />
       <img
         className="index-banner morph-alt"
