@@ -2158,8 +2158,8 @@ button.ledger-row{width:100%;text-align:left;cursor:pointer}.motto{background:#1
 .closing-card .footer-bust {
   grid-column: 1;
   grid-row: 2;
-  width: clamp(160px, 17vw, 235px);
-  margin-top: 10px;
+  width: clamp(200px, 21vw, 300px);
+  margin-top: 8px;
   overflow: visible;
 }
 .closing-card .footer-bust img {
