@@ -1796,7 +1796,7 @@ html:has(dialog[open]) {
 .artifact-frame small { position: absolute; top: 8px; left: 8px; padding: 2px 5px; color: white; background: #141614; font: 9px/1.3 var(--font-caption); }
 .artifact-grid span { position: static; display: block; padding: 9px 0; background: transparent; font: 12px/1.4 var(--font-caption); }
 .atlas .closing { padding-block: clamp(48px, 7vw, 104px); border-bottom: 1px solid #74b49b; }
-:is(html, body, .atlas, main):has(.bio, .hscroll-section, .ot-reel-section), .bio { overflow-x: clip; overflow-y: visible; }
+:is(html, body, .atlas, main):has(.bio, .hscroll-section, .ot-reel-section, .sig-stage), .bio { overflow-x: clip; overflow-y: visible; }
 .notebook-grid article, .notebook-grid h2 { min-width: 0; height: auto; max-height: none; overflow: visible; }
 .notebook .notebook-grid h2 { line-height: 1.22; padding-block: .12em; }
 .off-track #club-activities .print { align-self: start; display: block; height: auto; overflow: visible; }
@@ -2874,6 +2874,170 @@ button.ledger-row{width:100%;text-align:left;cursor:pointer}.motto{background:#1
     max-width: none;
   }
 }
+
+/* SignatureScrollStage — Lando message stage: shrink photo -> scrolling back letters -> live-signed signature -> outro */
+.sig-stage {
+  --p: 0;
+  --photo-scale: 1.2;
+  --sig: 0;
+  --outro: 0;
+  --mq-a: 0px;
+  --mq-b: 0px;
+  position: relative;
+  height: 280vh;
+  background: #0a0b0a;
+  color: #f4f3ee;
+  border-block: 1px solid var(--border-hairline);
+}
+.sig-sticky {
+  position: sticky;
+  top: 64px;
+  height: calc(100svh - 64px);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  justify-items: center;
+  padding: clamp(24px, 4vh, 48px) var(--edge);
+  overflow: hidden;
+  isolation: isolate;
+}
+.sig-sticky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #74b49b;
+  mask: url("./crease-contours.svg") repeat;
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: -1;
+}
+.sig-kicker {
+  position: relative;
+  z-index: 4;
+  color: #74b49b;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font: 500 10px/1.4 var(--font-caption);
+}
+.sig-marquee {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  gap: 0.06em;
+  pointer-events: none;
+  z-index: 1;
+  opacity: calc(1 - var(--outro) * 0.7);
+}
+.sig-marquee-row {
+  white-space: nowrap;
+  display: flex;
+  justify-content: center;
+  will-change: transform;
+}
+.sig-row-a {
+  font: 400 clamp(2.6rem, 7.2vw, 6.8rem) / 0.94 var(--serif);
+  color: #74b49b;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  transform: translate3d(var(--mq-a), 0, 0);
+}
+.sig-row-a em {
+  font-style: italic;
+}
+.sig-row-b {
+  font: 700 clamp(2.6rem, 7.2vw, 6.8rem) / 0.94 var(--font-display);
+  color: #f4f3ee;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  transform: translate3d(var(--mq-b), 0, 0);
+}
+.sig-center {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  transform: translateY(calc(var(--outro) * -28px));
+  opacity: calc(1 - var(--outro) * 0.45);
+  will-change: transform, opacity;
+}
+.sig-photo-wrap {
+  width: clamp(230px, 28vw, 410px);
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  border: 1px solid rgba(116, 180, 155, 0.28);
+  background: #141614;
+  transform: scale(var(--photo-scale));
+  transform-origin: center center;
+  will-change: transform;
+}
+.sig-photo-wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  opacity: 0.88;
+}
+.sig-live-draw {
+  position: absolute;
+  width: clamp(250px, 34vw, 520px);
+  height: auto;
+  fill: none;
+  stroke: #74b49b;
+  stroke-width: 6.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+  z-index: 3;
+}
+.sig-live-draw path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--sig));
+  will-change: stroke-dashoffset;
+}
+.sig-outro {
+  position: relative;
+  z-index: 4;
+  margin: 0;
+  max-width: 44ch;
+  text-align: center;
+  font: 400 clamp(14px, 1.3vw, 17px) / 1.55 Inter, sans-serif;
+  color: #c8c8c0;
+  opacity: calc(0.25 + var(--outro) * 0.75);
+  transform: translateY(calc((1 - var(--outro)) * 14px));
+  will-change: opacity, transform;
+}
+@media (max-width: 780px) {
+  .sig-stage {
+    height: 220vh;
+  }
+  .sig-photo-wrap {
+    width: clamp(210px, 68vw, 310px);
+  }
+  .sig-live-draw {
+    width: clamp(230px, 78vw, 350px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sig-stage {
+    height: auto;
+  }
+  .sig-sticky {
+    position: static;
+    height: auto;
+    min-height: 520px;
+  }
+  .sig-live-draw path {
+    stroke-dashoffset: 0 !important;
+  }
+  .sig-outro {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 
 
 

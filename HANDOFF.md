@@ -57,6 +57,7 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/go-robot-flex.jpg` — /work/kirigami
 - `media/go-robot-sensor.jpg` — /work/kirigami
 - `media/handwritten-mark.png` — available
+- `media/home-note-ray.webp` — /
 - `media/hosting-backstage.jpg` — /off-track
 - `media/kirigami-bench.webp` — /work/kirigami
 - `media/kirigami-cut-structure.jpg` — /off-track

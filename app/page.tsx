@@ -6,7 +6,7 @@ import {
   HeroCoverReveal,
   DeckMotion,
 } from "@/components/editorial/HeroCoverReveal";
-import { KineticManifesto } from "@/components/editorial/KineticManifesto";
+import { SignatureScrollStage } from "@/components/editorial/SignatureScrollStage";
 
 export default function Home() {
   return (
@@ -43,23 +43,7 @@ export default function Home() {
             </a>
           </div>
         </div>
-        <KineticManifesto
-          kicker="Shanghai · 31.23° N // On & off the workbench"
-          lines={[
-            <span key="l1">
-              Building <em>correct systems</em>,
-            </span>,
-            <span key="l2">
-              painting <em>landscapes</em>,
-            </span>,
-            <span key="l3">
-              playing <em>erhu</em>, and taking
-            </span>,
-            <span key="l4">
-              the <em>long way</em> home.
-            </span>,
-          ]}
-        />
+        <SignatureScrollStage />
         <img className="river-break" src="/media/water-independent-river.jpg" alt="River survey landscape" />
         <section className="artifact-band">
           <h2>
