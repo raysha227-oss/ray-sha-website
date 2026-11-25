@@ -71,6 +71,8 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/home-ink-lotus.webp` — /
 - `media/home-ink-woods.webp` — /
 - `media/hosting-backstage.jpg` — /off-track
+- `media/ioniq-drivetrain.jpg` — /off-track
+- `media/ioniq-suspension.jpg` — /off-track
 - `media/kirigami-bench.webp` — /work/kirigami
 - `media/kirigami-cut-structure.jpg` — /off-track
 - `media/kirigami-g11-body.webp` — /work/kirigami
@@ -476,6 +478,8 @@ Identical file contents across source folders are stored once. Paths below are r
 - `ASB Summer Bash/IMG_6692.HEIC`
 - `ASB Summer Bash/IMG_6701.HEIC`
 - `ASB Summer Bash/IMG_6706.HEIC`
+- `Cars/IMG_7020.HEIC`
+- `Cars/IMG_7036.HEIC`
 - `Everyday/IMG_6815.HEIC`
 - `Everyday/IMG_6816.HEIC`
 - `Pesticide fieldwork/IMG_2513.HEIC`

@@ -112,6 +112,13 @@ const records = [
     body: "In-school APES lab experiments measuring COD, BOD, and dissolved oxygen (DO) across water samples.",
     images: photos.waterChemistry,
   },
+  {
+    id: "cars",
+    subject: "Rides",
+    title: "IONIQ 5 N & car engineering",
+    body: "I love cars—not just how they run, but how their drivetrains, cooling, and suspension are engineered to hold up reliably.",
+    images: photos.cars,
+  },
 ];
 export function SubjectIndex() {
   const [subject, setSubject] = useState("All");

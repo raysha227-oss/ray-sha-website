@@ -280,4 +280,18 @@ export const personalGalleries = {
       1050,
     ),
   ],
+  cars: [
+    photo(
+      "ioniq-drivetrain.jpg",
+      "Looking over the IONIQ 5 N electric drive unit and inverter cutaway.",
+      1600,
+      1200,
+    ),
+    photo(
+      "ioniq-suspension.jpg",
+      "Inspecting the electronic controlled suspension and brake assembly.",
+      1200,
+      1600,
+    ),
+  ],
 } satisfies Record<string, readonly GalleryPhoto[]>;

@@ -107,6 +107,12 @@ export const mediaLedger = {
   "media/hosting-backstage.jpg": [
     "/off-track"
   ],
+  "media/ioniq-drivetrain.jpg": [
+    "/off-track"
+  ],
+  "media/ioniq-suspension.jpg": [
+    "/off-track"
+  ],
   "media/kirigami-bench.webp": [
     "/work/kirigami"
   ],
