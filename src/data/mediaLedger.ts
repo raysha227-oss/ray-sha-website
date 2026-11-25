@@ -1,26 +1,20 @@
 // Primary media ownership, audited from the rendered routes.
 export const mediaLedger = {
-  "media/array-readout.jpg": [],
+  "media/array-readout.jpg": [
+    "/work"
+  ],
   "media/asb-backstage-team.jpg": [
     "/"
   ],
   "media/asb-campaign.jpg": [
     "/work"
   ],
-  "media/asb-gym-hosting.jpg": [
+  "media/asb-outdoor-setup.jpg": [
     "/"
   ],
-  "media/asb-outdoor-setup.jpg": [],
-  "media/asb-summer-bash-1.jpg": [
+  "media/asb-vice-president.jpg": [
     "/work"
   ],
-  "media/asb-summer-bash-2.jpg": [
-    "/work"
-  ],
-  "media/asb-summer-bash-3.jpg": [
-    "/work"
-  ],
-  "media/asb-vice-president.jpg": [],
   "media/audit-building-entrance.jpg": [],
   "media/biking-night.jpg": [
     "/off-track"
@@ -40,12 +34,6 @@ export const mediaLedger = {
   "media/cooking.jpg": [
     "/"
   ],
-  "media/costco-plushie-lift.jpg": [
-    "/off-track"
-  ],
-  "media/costco-plushie.jpg": [
-    "/"
-  ],
   "media/cover-ray.webp": [
     "/"
   ],
@@ -60,12 +48,6 @@ export const mediaLedger = {
   "media/econ-outside.jpg": [],
   "media/econ-team-work.jpg": [],
   "media/econ-travel.jpg": [],
-  "media/ecosoc-mic-prep.jpg": [
-    "/work"
-  ],
-  "media/ecosoc-presentation.jpg": [
-    "/work"
-  ],
   "media/energy-audit-corridor.jpg": [],
   "media/energy-audit-exterior.jpg": [],
   "media/energy-audit-walkthrough.jpg": [],
@@ -113,29 +95,11 @@ export const mediaLedger = {
   "media/hosting-backstage.jpg": [
     "/off-track"
   ],
-  "media/ioniq-drivetrain.jpg": [
-    "/off-track"
-  ],
-  "media/ioniq-sim-driving.jpg": [
-    "/off-track"
-  ],
-  "media/ioniq-suspension.jpg": [
-    "/off-track"
-  ],
   "media/kirigami-bench.webp": [
     "/work/kirigami"
   ],
   "media/kirigami-cut-structure.jpg": [
     "/off-track"
-  ],
-  "media/kirigami-go-photoshoot.jpg": [
-    "/off-track"
-  ],
-  "media/kirigami-head-probe.jpg": [
-    "/work"
-  ],
-  "media/kirigami-natural-test.jpg": [
-    "/work/kirigami"
   ],
   "media/kirigami-pet-body.jpg": [
     "/"
@@ -149,7 +113,9 @@ export const mediaLedger = {
   "media/kirigami-pet-pattern.jpg": [
     "/work/kirigami"
   ],
-  "media/kirigami-pet-result.jpg": [],
+  "media/kirigami-pet-result.jpg": [
+    "/work"
+  ],
   "media/kirigami-prototype.jpg": [
     "/"
   ],
@@ -174,9 +140,6 @@ export const mediaLedger = {
   ],
   "media/mock-trial-team.jpg": [
     "/work"
-  ],
-  "media/notes-ancient-woods.webp": [
-    "/notes"
   ],
   "media/paintings/ancient-woods-among-verdant-ridges-preview.webp": [
     "/off-track/paintings"
@@ -286,28 +249,15 @@ export const mediaLedger = {
   "media/pesticide-air-samplers.jpg": [
     "/"
   ],
-  "media/pesticide-array-roof-ray.jpg": [
-    "/work"
-  ],
   "media/pesticide-drone-flight.jpg": [
     "/"
-  ],
-  "media/pesticide-rs485-anemometer.jpg": [
-    "/work/pesticide-array"
-  ],
-  "media/pesticide-rs485-bench.jpg": [
-    "/work/pesticide-array"
   ],
   "media/pesticide-sampler-check.jpg": [
     "/"
   ],
-  "media/pesticide-spring-field.jpg": [
-    "/work/pesticide-array"
+  "media/pesticide-tripod-samplers.jpg": [
+    "/work"
   ],
-  "media/pesticide-spring-mulch.jpg": [
-    "/work/pesticide-array"
-  ],
-  "media/pesticide-tripod-samplers.jpg": [],
   "media/ppmt-argument.webp": [
     "/work"
   ],

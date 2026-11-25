@@ -24,9 +24,8 @@ export function ActivityRecord() {
             event to clean up.
           </p>
           <p>
-            I’ve been part of the ASB since Grade 9—Secretariat in 9th,
-            behind-the-scenes Vice President in 10th, President in 11th, and
-            documentation and handoff in 12th.
+            I’ve been part of the ASB since Grade 9, first in the Secretariat,
+            then as Vice President, and now as President.
           </p>
         </div>
         <PhotoSlider

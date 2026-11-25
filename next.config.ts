@@ -12,16 +12,6 @@ const nextConfig: NextConfig = {
         destination: "/off-track",
         permanent: true,
       },
-      {
-        source: "/work/pesticide-dispersion",
-        destination: "/work/pesticide-array",
-        permanent: true,
-      },
-      {
-        source: "/work/sensor-array",
-        destination: "/work/pesticide-array",
-        permanent: true,
-      },
     ];
   },
 };

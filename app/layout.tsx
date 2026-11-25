@@ -22,6 +22,9 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Run before paint so the saved appearance applies to the first frame. */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script src="/theme-init.js" />
         <link
           rel="preload"
           href="/fonts/inter-latin.woff2"

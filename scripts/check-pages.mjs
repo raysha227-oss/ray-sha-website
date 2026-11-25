@@ -8,7 +8,8 @@ const pages = [
   "/about",
   "/off-track/paintings",
   "/work/kirigami",
-  "/work/pesticide-array",
+  "/work/sensor-array",
+  "/work/pesticide-dispersion",
 ];
 for (const old of ["/personal-index","/personal-index/paintings"]) {
   const response=await fetch(new URL(old,base),{redirect:"manual"});

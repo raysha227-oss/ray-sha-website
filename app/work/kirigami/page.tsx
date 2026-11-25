@@ -43,8 +43,7 @@ export default function ProjectPage() {
       </p>
       <p>
         The robot uses stretchable kirigami patterns inspired by paper-cutting.
-        I worked as lead designer and hardware engineer, and I’m now building
-        a new-generation drive head and mounting assembly from custom CAD parts.
+        I worked as lead designer and hardware engineer.
       </p>
 
       <aside className="research-short-note">

@@ -50,25 +50,25 @@ const ARTIFACTS: ArtifactItem[] = [
     ],
     summary:
       "Multi-day paddy fieldwork measuring spray drift dispersion with tripod air samplers and filter prep.",
-    href: "/work/pesticide-array",
+    href: "/work/pesticide-dispersion",
     cta: "Open full process",
   },
   {
     id: "sensor",
     index: "03",
     title: "Mobile sensor array",
-    year: "2026",
+    year: "2025",
     subtitle: "CoreS3 PM2.5, VOC & GPS logger",
     image: "/media/array-readout.jpg",
     alt: "Portable CoreS3 environmental sensor array readout",
     specs: [
       ["Hardware", "CoreS3"],
       ["Role", "Builder"],
-      ["Status", "Active"],
+      ["Status", "Deployed"],
     ],
     summary:
       "A portable roof-mounted sensor array logging synchronized PM2.5, VOC, humidity, and GPS tracks.",
-    href: "/work/pesticide-array",
+    href: "/work/sensor-array",
     cta: "Open full process",
   },
   {
