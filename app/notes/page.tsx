@@ -21,16 +21,27 @@ export default function NotesPage() {
         </SpreadHeading>
         <div className="notebook-grid">
           <article id="art" className="first-note">
-            <h2>The painting was already finished.</h2>
+            <h2>An introverted hobby.</h2>
             <div>
               <p className="note-lead">
-                A landscape scroll, a metre and a half long. Tens of hours of
-                painting. And still, I wanted to add something.
+                Chinese painting is my introverted hobby—the quiet place where I
+                find joy in improvising, creating, and relaxing without a
+                checklist.
               </p>
               <p>
-                Another rock texture. Another brushstroke. I sat back, looked at
-                the whole thing, and left the empty space alone.
+                On a meter-and-a-half landscape scroll, I spend hours layering
+                ink, trying brushstrokes I didn’t plan, and figuring out when to
+                step back and leave the paper alone.
               </p>
+              <JournalPhoto
+                photo={{
+                  src: "/media/notes-ancient-woods.webp",
+                  alt: "Ancient Woods among Verdant Ridges, a Chinese ink-and-color landscape painting.",
+                  width: 1600,
+                  height: 813,
+                  caption: "Ancient Woods among Verdant Ridges — ink and color on paper.",
+                }}
+              />
               <a className="journal-link" href="/off-track/paintings">
                 Chinese paintings
               </a>

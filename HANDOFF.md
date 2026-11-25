@@ -99,6 +99,7 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/mock-trial-preparation.jpg` — /work
 - `media/mock-trial-speaking.jpg` — /work
 - `media/mock-trial-team.jpg` — /work
+- `media/notes-ancient-woods.webp` — /notes
 - `media/paintings/ancient-woods-among-verdant-ridges-preview.webp` — /off-track/paintings
 - `media/paintings/ancient-woods-among-verdant-ridges.webp` — /off-track/paintings
 - `media/paintings/beauty-of-spring-preview.webp` — /off-track/paintings

@@ -143,6 +143,9 @@ export const mediaLedger = {
   "media/mock-trial-team.jpg": [
     "/work"
   ],
+  "media/notes-ancient-woods.webp": [
+    "/notes"
+  ],
   "media/paintings/ancient-woods-among-verdant-ridges-preview.webp": [
     "/off-track/paintings"
   ],
