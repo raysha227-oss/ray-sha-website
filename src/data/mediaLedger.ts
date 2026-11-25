@@ -1,8 +1,6 @@
 // Primary media ownership, audited from the rendered routes.
 export const mediaLedger = {
-  "media/array-readout.jpg": [
-    "/work"
-  ],
+  "media/array-readout.jpg": [],
   "media/asb-backstage-team.jpg": [
     "/"
   ],
@@ -266,6 +264,9 @@ export const mediaLedger = {
   ],
   "media/pesticide-air-samplers.jpg": [
     "/"
+  ],
+  "media/pesticide-array-roof-ray.jpg": [
+    "/work"
   ],
   "media/pesticide-drone-flight.jpg": [
     "/"

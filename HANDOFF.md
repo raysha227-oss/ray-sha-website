@@ -15,7 +15,7 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/array-anemometer.webp` — available
 - `media/array-field-roof.webp` — available
 - `media/array-field-setup.webp` — /work/pesticide-array
-- `media/array-readout.jpg` — /work
+- `media/array-readout.jpg` — available
 - `media/asb-backstage-team.jpg` — /
 - `media/asb-campaign.jpg` — available
 - `media/asb-gym-hosting.jpg` — /
@@ -141,6 +141,7 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/paintings/sun-yat-sen-mausoleum-in-pines.webp` — /off-track/paintings
 - `media/pastry-tray.jpg` — /off-track
 - `media/pesticide-air-samplers.jpg` — /
+- `media/pesticide-array-roof-ray.jpg` — /work
 - `media/pesticide-drone-flight.jpg` — /
 - `media/pesticide-drone-spray.webp` — /work/pesticide-array
 - `media/pesticide-rs485-anemometer.jpg` — /work/pesticide-array

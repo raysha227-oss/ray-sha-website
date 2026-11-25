@@ -15,7 +15,7 @@ const projects = [
     "/work/pesticide-array",
     "ECUST fieldwork · CoreS3 · SEN66 · BME688 · Jetson",
     "ACTIVE · 2026",
-    "array-readout",
+    "pesticide-array-roof-ray",
   ],
 ];
 export function BuildSpecs(){
