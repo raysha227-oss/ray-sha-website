@@ -384,6 +384,13 @@ export const galleries = {
       caption: "Opening the cuts changes how the sheet bends and stretches.",
     },
     {
+      src: "/media/kirigami-shell-assembly.webp",
+      alt: "Ray Sha folding and pinning the translucent kirigami PET shell at the workbench.",
+      width: 1024,
+      height: 576,
+      caption: "Folding and pinning the translucent kirigami PET shell at the workbench.",
+    },
+    {
       src: "/media/kirigami-shell-trim.webp",
       alt: "Ray Sha trimming blue filament pins beside the translucent kirigami PET sheet at the workbench.",
       width: 576,
@@ -640,6 +647,7 @@ export const galleryBySource: Record<string, keyof typeof galleries> = {
   "/media/field-path.jpg": "fieldwork",
   "/media/kirigami-pet-cut.jpg": "kirigami",
   "/media/kirigami-pet-pattern.jpg": "kirigami",
+  "/media/kirigami-shell-assembly.webp": "kirigami",
   "/media/kirigami-shell-trim.webp": "kirigami",
   "/media/kirigami-bench.webp": "kirigami",
   "/media/go-robot-field.jpg": "kirigami",

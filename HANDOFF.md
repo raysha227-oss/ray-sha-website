@@ -57,6 +57,7 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/go-robot-flex.jpg` — /work/kirigami
 - `media/go-robot-sensor.jpg` — /work/kirigami
 - `media/handwritten-mark.png` — available
+- `media/home-field-break.webp` — /
 - `media/home-note-ray.webp` — /
 - `media/hosting-backstage.jpg` — /off-track
 - `media/kirigami-bench.webp` — /work/kirigami
@@ -67,7 +68,7 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/kirigami-pet-pattern.jpg` — /work/kirigami
 - `media/kirigami-pet-result.jpg` — /work
 - `media/kirigami-prototype.jpg` — /
-- `media/kirigami-shell-assembly.webp` — /work
+- `media/kirigami-shell-assembly.webp` — /work/kirigami
 - `media/kirigami-shell-trim.webp` — /work/kirigami
 - `media/kitchen-pastries.jpg` — /off-track
 - `media/labnotes-18.jpg` — available
@@ -172,7 +173,7 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/tv-filming-wide.jpg` — /
 - `media/water-independent-field.jpg` — available
 - `media/water-independent-meter.jpg` — available
-- `media/water-independent-river.jpg` — /
+- `media/water-independent-river.jpg` — available
 - `media/water-independent-sampling.jpg` — available
 - `media/water-quality-kit.jpg` — available
 - `media/water-river.jpg` — available
@@ -185,6 +186,7 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/welcome-selfie.jpg` — /work
 - `media/welcome-setup.webp` — /work
 - `media/welcome-team.webp` — /work, global menu
+- `media/work-field-banner.webp` — /work
 - `media/yygs-campus.jpg` — available
 - `media/yygs-evening-friends.jpg` — available
 - `media/yygs-friends.jpg` — available

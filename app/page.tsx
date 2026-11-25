@@ -44,7 +44,7 @@ export default function Home() {
           </div>
         </div>
         <SignatureScrollStage />
-        <img className="river-break" src="/media/water-independent-river.jpg" alt="River survey landscape" />
+        <img className="river-break" src="/media/home-field-break.webp" alt="Golden-green rice fields lined by pine trees under a clear sky." />
         <section className="artifact-band">
           <h2>
             Things in <em>motion</em>
