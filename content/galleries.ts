@@ -572,6 +572,20 @@ export const galleries = {
       height: 1050,
     },
     {
+      src: "/media/pesticide-spring-field.jpg",
+      alt: "Ray standing beside flooded spring rice paddies on his first field visit in spring 2025.",
+      caption: "Spring 2025—my first time out in the rice fields.",
+      width: 1200,
+      height: 1600,
+    },
+    {
+      src: "/media/pesticide-spring-mulch.jpg",
+      alt: "Black plastic mulch stretched along a muddy rice-field ridge in spring 2025.",
+      caption: "The plastic mulch strips across the wet ridges that stuck with me.",
+      width: 1200,
+      height: 1600,
+    },
+    {
       src: "/media/rice-fieldwork.jpg",
       alt: "Across the experimental rice plots.",
       caption: "Across the experimental rice plots.",

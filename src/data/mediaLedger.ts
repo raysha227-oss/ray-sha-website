@@ -273,6 +273,12 @@ export const mediaLedger = {
   "media/pesticide-sampler-check.jpg": [
     "/"
   ],
+  "media/pesticide-spring-field.jpg": [
+    "/work/pesticide-array"
+  ],
+  "media/pesticide-spring-mulch.jpg": [
+    "/work/pesticide-array"
+  ],
   "media/pesticide-tripod-samplers.jpg": [],
   "media/ppmt-argument.webp": [
     "/work"

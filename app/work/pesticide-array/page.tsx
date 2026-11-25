@@ -22,11 +22,17 @@ export default function ProjectPage() {
     >
       <h2 id="sample-graph-title">Active field research &amp; hardware.</h2>
       <p>
-        I worked with researchers under Prof. Zhou at ECUST on agricultural-drone
-        pesticide deposition, persistence, and where residues collect. Across 14
-        field tests, I helped collect samples from leaves, soil, plastic mulch,
-        and the air, then worked on sample extraction and analysis as second
-        author.
+        It started in spring 2025, my first time out in the rice fields. Seeing
+        strips of plastic mulch laid across the wet ridges stuck with me—and
+        because I fly drones, I already knew agricultural spraying drones were
+        part of the same system. Curious about where those pesticides actually
+        end up, I joined Prof. Zhou’s team at ECUST.
+      </p>
+      <p>
+        Across 14 field tests with the ECUST researchers, I studied
+        agricultural-drone pesticide deposition, persistence, and where residues
+        collect—collecting samples from leaves, soil, plastic mulch, and the
+        air, then working on sample extraction and analysis as second author.
       </p>
       <p>
         Building on that fieldwork, I’m developing the portable Pesticide Array
