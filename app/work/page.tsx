@@ -38,7 +38,7 @@ export default function WorkPage() {
         <BuildSpecs/>
         <section className="motto"><BlockWipeReveal><small>Design premise // Systems &amp; friction</small><blockquote>Technology is not a magic wand to fix politics. But by designing correct systems that are cheaper/easier, we lower the economic friction of doing the right thing.</blockquote></BlockWipeReveal></section>
         <section className="experience"><header><small>2022–2026</small><h2>Experience &amp; development</h2><JournalPhoto photo={{src:"/media/work-experience-ray.webp",alt:"Ray looking back with a smile along a Shanghai street.",caption:"Out in Shanghai.",width:1024,height:768}}/></header><div className="milestones">{[
-          ["asb-events","ASB President","2026 · From Secretariat to Vice President and President—Welcome Party, Summer Bash, and campus-wide events."],
+          ["asb-events","ASB President","Grade 9 Secretariat · Grade 10 Vice President (behind-the-scenes: NYP, SSBS Portrait, Fem Week, Charity Fair) · Grade 11 President (Welcome Party, Summer Bash, Club Fair, Fem Week, Charity Fair) · Grade 12 documentation & handoff."],
           ["club-activities","E# Environmental Club","Four rivers sampled and 22 classrooms audited."],
           ["school-media","School TV & Portrait","26 articles over two years. Co-founded Portrait."],
           ["greener-future","Students for a Greener Future","Chapter President (connected through Terry from YYGS). Shanghai chapter grew to more than 100 students; advocated for Plastic Free July, energy-saving initiatives, and river-cleaning advocacy."],
@@ -46,9 +46,9 @@ export default function WorkPage() {
           ["debate","Debate & mock trial","2023–2025 · WEMUN honors and SEMT champion."]
         ].map(([id,title,detail])=><article id={id} key={id}><h3>{title}</h3><p>{detail}</p></article>)}</div></section>
         <section className="seasons">{[
-          ["2026","12","ASB presidency, Welcome Party and Summer Bash planning, and active Pesticide Array verification and Jetson edge inference.",photos.welcome],
-          ["2025","11","Yale Young Global Scholars and the SEMT mock trial.",[photos.yygs[7],photos.mockTrial[0],photos.mockTrial[4]]],
-          ["2024","10","HMUN China Best Large Delegation, ILMUN Commendation and WEMUN Honorable Mention.",galleries.mockTrial.slice(0,3)],
+          ["2026","12","ASB documentation and handoff, active Pesticide Array verification, and Jetson edge inference.",[]],
+          ["2025","11","ASB President (Welcome Party, Summer Bash, Club Fair, Fem Week, and Charity Fair), Yale Young Global Scholars, and SEMT mock trial.",[...photos.welcome,photos.yygs[7],photos.mockTrial[0],photos.mockTrial[4]]],
+          ["2024","10","ASB Vice President (behind-the-scenes work on New Year Party, organizing SSBS Portrait, Fem Week, and Charity Fair), HMUN China Best Large Delegation, ILMUN Commendation, and WEMUN Honorable Mention.",galleries.mockTrial.slice(0,3)],
           ["2023","9","ASB Secretariat and WEMUN Honorable Mention.",[]]
         ].map(([year,grade,detail,images])=><details key={String(year)}><summary>{String(year)} · Grade {String(grade)}</summary><p>{String(detail)}</p>{Array.isArray(images)&&images.length>0&&<div className="year-strip">{images.map(photo=><JournalPhoto key={photo.src} photo={photo}/>)}</div>}</details>)}</section>
         <section id="mock-trial" className="community-row">

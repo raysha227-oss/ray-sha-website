@@ -65,7 +65,7 @@ export default function Home() {
                 "welcome-bracelets.jpg",
                 "asb-gym-hosting.jpg",
                 "/work#asb-events",
-                "2026",
+                "2025",
               ],
               [
                 "Ink & paper",
