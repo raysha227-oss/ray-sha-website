@@ -9,12 +9,13 @@ export const mediaLedger = {
   "media/asb-campaign.jpg": [
     "/work"
   ],
+  "media/asb-gym-hosting.jpg": [
+    "/"
+  ],
   "media/asb-outdoor-setup.jpg": [
     "/"
   ],
-  "media/asb-vice-president.jpg": [
-    "/work"
-  ],
+  "media/asb-vice-president.jpg": [],
   "media/audit-building-entrance.jpg": [],
   "media/biking-night.jpg": [
     "/off-track"

@@ -18,8 +18,9 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/array-readout.jpg` — /work
 - `media/asb-backstage-team.jpg` — /
 - `media/asb-campaign.jpg` — available
+- `media/asb-gym-hosting.jpg` — /
 - `media/asb-outdoor-setup.jpg` — /
-- `media/asb-vice-president.jpg` — /
+- `media/asb-vice-president.jpg` — available
 - `media/audit-building-entrance.jpg` — available
 - `media/biking-night.jpg` — available
 - `media/conrad-booth.webp` — /work/kirigami

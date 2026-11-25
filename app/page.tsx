@@ -62,7 +62,7 @@ export default function Home() {
               [
                 "ASB & hosting",
                 "welcome-bracelets.jpg",
-                "asb-vice-president.jpg",
+                "asb-gym-hosting.jpg",
                 "/work#asb-events",
                 "2026",
               ],
