@@ -13,6 +13,15 @@ export const mediaLedger = {
     "/"
   ],
   "media/asb-outdoor-setup.jpg": [],
+  "media/asb-summer-bash-1.jpg": [
+    "/work"
+  ],
+  "media/asb-summer-bash-2.jpg": [
+    "/work"
+  ],
+  "media/asb-summer-bash-3.jpg": [
+    "/work"
+  ],
   "media/asb-vice-president.jpg": [],
   "media/audit-building-entrance.jpg": [],
   "media/biking-night.jpg": [

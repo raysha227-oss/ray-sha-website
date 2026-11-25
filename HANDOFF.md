@@ -20,6 +20,9 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/asb-campaign.jpg` — available
 - `media/asb-gym-hosting.jpg` — /
 - `media/asb-outdoor-setup.jpg` — available
+- `media/asb-summer-bash-1.jpg` — /work
+- `media/asb-summer-bash-2.jpg` — /work
+- `media/asb-summer-bash-3.jpg` — /work
 - `media/asb-vice-president.jpg` — available
 - `media/audit-building-entrance.jpg` — available
 - `media/biking-night.jpg` — available
@@ -465,6 +468,9 @@ Identical file contents across source folders are stored once. Paths below are r
 - `Allowed info/websitw/IMG_2584.JPG`
 - `Allowed info/websitw/IMG_2625.JPG`
 - `Allowed info/websitw/IMG_2626.JPG`
+- `ASB Summer Bash/IMG_6692.HEIC`
+- `ASB Summer Bash/IMG_6701.HEIC`
+- `ASB Summer Bash/IMG_6706.HEIC`
 - `Everyday/IMG_6815.HEIC`
 - `Everyday/IMG_6816.HEIC`
 - `Pesticide fieldwork/IMG_9158.HEIC`

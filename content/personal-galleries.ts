@@ -13,6 +13,24 @@ export const personalGalleries = {
     photo("welcome-team.webp", "The Welcome Party team.", 1440, 960),
     photo("welcome-setup.webp", "Setting up the gym.", 1440, 1080),
     photo("welcome-desk.webp", "Wristbands around the table.", 1080, 1440),
+    photo(
+      "asb-summer-bash-1.jpg",
+      "ASB Summer Bash water fight by the track.",
+      1600,
+      1200,
+    ),
+    photo(
+      "asb-summer-bash-2.jpg",
+      "Mid-splash during the ASB Summer Bash.",
+      1600,
+      1200,
+    ),
+    photo(
+      "asb-summer-bash-3.jpg",
+      "Refilling blasters and shields between rounds at Summer Bash.",
+      1600,
+      1200,
+    ),
   ],
   genius: [
     photo(

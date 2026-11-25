@@ -38,7 +38,7 @@ export default function WorkPage() {
         <BuildSpecs/>
         <section className="motto"><BlockWipeReveal><small>Design premise // Systems &amp; friction</small><blockquote>Technology is not a magic wand to fix politics. But by designing correct systems that are cheaper/easier, we lower the economic friction of doing the right thing.</blockquote></BlockWipeReveal></section>
         <section className="experience"><header><small>2022–2026</small><h2>Experience &amp; development</h2><JournalPhoto photo={{src:"/media/work-experience-ray.webp",alt:"Ray looking back with a smile along a Shanghai street.",caption:"Out in Shanghai.",width:1024,height:768}}/></header><div className="milestones">{[
-          ["asb-events","ASB President","2026 · From Secretariat to Vice President and President."],
+          ["asb-events","ASB President","2026 · From Secretariat to Vice President and President—Welcome Party, Summer Bash, and campus-wide events."],
           ["club-activities","E# Environmental Club","Four rivers sampled and 22 classrooms audited."],
           ["school-media","School TV & Portrait","26 articles over two years. Co-founded Portrait."],
           ["greener-future","Students for a Greener Future","Chapter President (connected through Terry from YYGS). Shanghai chapter grew to more than 100 students; advocated for Plastic Free July, energy-saving initiatives, and river-cleaning advocacy."],
@@ -46,7 +46,7 @@ export default function WorkPage() {
           ["debate","Debate & mock trial","2023–2025 · WEMUN honors and SEMT champion."]
         ].map(([id,title,detail])=><article id={id} key={id}><h3>{title}</h3><p>{detail}</p></article>)}</div></section>
         <section className="seasons">{[
-          ["2026","12","ASB presidency, Welcome Party planning, and active Pesticide Array verification and Jetson edge inference.",photos.welcome],
+          ["2026","12","ASB presidency, Welcome Party and Summer Bash planning, and active Pesticide Array verification and Jetson edge inference.",photos.welcome],
           ["2025","11","Yale Young Global Scholars and the SEMT mock trial.",[photos.yygs[7],photos.mockTrial[0],photos.mockTrial[4]]],
           ["2024","10","HMUN China Best Large Delegation, ILMUN Commendation and WEMUN Honorable Mention.",galleries.mockTrial.slice(0,3)],
           ["2023","9","ASB Secretariat and WEMUN Honorable Mention.",[]]
