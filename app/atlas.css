@@ -2802,6 +2802,80 @@ button.ledger-row{width:100%;text-align:left;cursor:pointer}.motto{background:#1
   }
 }
 
+/* Lando-inspired restrained editorial photo proportions (more gallery whitespace, less viewport bloat) */
+.river-break {
+  display: block;
+  width: min(1120px, calc(100% - 2 * var(--edge)));
+  height: clamp(160px, 21vw, 310px);
+  margin: clamp(28px, 4vw, 56px) auto;
+  object-fit: cover;
+}
+.artifact-grid {
+  max-width: 1080px;
+  margin-inline: auto;
+  gap: clamp(18px, 2.2vw, 28px);
+}
+.artifact-frame {
+  aspect-ratio: 4/5;
+  max-height: 330px;
+}
+.candid-deck {
+  min-height: clamp(200px, 28vw, 380px);
+}
+.candid-deck figure {
+  width: clamp(120px, 13.5vw, 200px);
+}
+:is(.work-book, .off-track) .spread-head .index-banner {
+  height: clamp(150px, 19vw, 280px);
+}
+.stat-trail-plate {
+  width: clamp(135px, 12.5vw, 190px);
+}
+.hscroll-card {
+  flex: 0 0 clamp(220px, 23vw, 330px);
+}
+.hall-grid {
+  max-width: 1180px;
+}
+.hall-card-img {
+  max-height: 190px;
+}
+.spec-frame img {
+  height: clamp(130px, 16vw, 240px);
+}
+.experience header img {
+  max-height: 260px;
+  width: 100%;
+  object-fit: cover;
+}
+.ot-size-large {
+  width: clamp(240px, 24vw, 350px);
+}
+.ot-size-compact {
+  width: clamp(180px, 16vw, 240px);
+}
+.ot-size-tall {
+  width: clamp(190px, 17vw, 255px);
+}
+.off-track .subject .print > a img {
+  height: clamp(130px, 17vw, 250px);
+}
+.bio .bio-portraits {
+  max-width: 460px;
+}
+@media (max-width: 780px) {
+  .hscroll-card {
+    flex: 0 0 72vw;
+  }
+  .ot-reel-stop {
+    width: 70vw;
+  }
+  .bio .bio-portraits {
+    max-width: none;
+  }
+}
+
+
 
 
 
