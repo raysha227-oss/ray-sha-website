@@ -1,4 +1,9 @@
+import { ArtifactsHall } from "@/components/editorial/ArtifactsHall";
 import { BuildSpecs } from "@/components/editorial/BuildSpecs";
+import {
+  HorizontalScrollGallery,
+  type HorizontalReelItem,
+} from "@/components/editorial/HorizontalScrollGallery";
 import { KineticManifesto } from "@/components/editorial/KineticManifesto";
 import { WorkStatStage } from "@/components/editorial/WorkStatStage";
 
@@ -10,82 +15,151 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { JournalPhoto } from "@/components/editorial/journal-photo";
 import { personalGalleries as photos } from "@/content/personal-galleries";
 
-
 export const metadata: Metadata = {
   title: "Work",
   description:
     "A collected record of Ray Sha’s research, engineering, school media, and community activities.",
 };
+
+const SEASONS_LEDGER = [
+  [
+    "2026",
+    "Grade 12",
+    "ASB President",
+    "School-wide Welcome Party & student leadership",
+  ],
+  [
+    "2025",
+    "Grade 11",
+    "YYGS & SEMT Champion",
+    "Innovations in Science & Tech capstone; Mock Trial",
+  ],
+  [
+    "2024",
+    "Grade 10",
+    "HMUN · ILMUN · WEMUN",
+    "Best Large Delegation, Commendation & Honorable Mention",
+  ],
+  [
+    "2023",
+    "Grade 09",
+    "ASB Secretariat",
+    "School TV reporting & WEMUN Honorable Mention",
+  ],
+] as const;
+
+const REEL_ITEMS: HorizontalReelItem[] = [
+  { year: "2026", tag: "Welcome Party", photo: photos.welcome[0] },
+  { year: "2026", tag: "ASB Planning", photo: photos.welcome[1] },
+  { year: "2025", tag: "SEMT Finals", photo: photos.mockTrial[0] },
+  { year: "2025", tag: "Cross-Exam", photo: photos.mockTrial[4] },
+  { year: "2025", tag: "PPMT Round", photo: photos.mockTrial[7] },
+  { year: "2025", tag: "Team Brief", photo: photos.mockTrial[11] },
+  { year: "2024", tag: "Mock Trial", photo: galleries.mockTrial[0] },
+  { year: "2024", tag: "Preparation", photo: galleries.mockTrial[1] },
+  { year: "2023", tag: "ASB Campaign", photo: galleries.asb[2] },
+];
+
 export default function WorkPage() {
   return (
     <div className="atlas">
       <SiteHeader active="Work" />
       <main id="main-content" tabIndex={-1} className="work-book">
         <SpreadHeading first="Selected" last="work">
-          <img className="index-banner" src="/media/robot-assembly.jpg" alt="The kirigami robot in the field." />
+          <img
+            className="index-banner"
+            src="/media/robot-assembly.jpg"
+            alt="The kirigami robot in the field."
+          />
         </SpreadHeading>
+
         <WorkStatStage />
-        <BuildSpecs />
-        <KineticManifesto />
-        <section className="experience"><header><small>2022–2026</small><h2>Experience &amp; development</h2><JournalPhoto photo={photos.camera[0]}/></header><div className="milestones">{[
-          ["asb-events","ASB President","2026 · From Secretariat to Vice President and President."],
-          ["club-activities","E# Environmental Club","Four rivers sampled and 22 classrooms audited."],
-          ["school-media","School TV & Portrait","26 articles over two years. Co-founded Portrait."],
-          ["greener-future","Students for a Greener Future","Shanghai chapter grew to more than 100 students."],
-          ["capstone","YYGS capstone lead","2025 · Four-person science and technology capstone."],
-          ["debate","Debate & mock trial","2023–2025 · WEMUN honors and SEMT champion."]
-        ].map(([id,title,detail])=><article id={id} key={id}><h3>{title}</h3><p>{detail}</p></article>)}</div></section>
-        <section className="seasons">{[
-          ["2026","12","ASB presidency and Welcome Party planning.",photos.welcome],
-          ["2025","11","Yale Young Global Scholars and the SEMT mock trial.",[photos.mockTrial[0],photos.mockTrial[3],photos.mockTrial[4]]],
-          ["2024","10","HMUN China Best Large Delegation, ILMUN Commendation and WEMUN Honorable Mention.",galleries.mockTrial.slice(0,3)],
-          ["2023","9","ASB Secretariat and WEMUN Honorable Mention.",[photos.people[1],galleries.asb[2],galleries.asb[3]]]
-        ].map(([year,grade,detail,images])=><details key={String(year)}><summary>{String(year)} · Grade {String(grade)}</summary><p>{String(detail)}</p><div className="year-strip">{Array.isArray(images)&&images.map(photo=><JournalPhoto key={photo.src} photo={photo}/>)}</div></details>)}</section>
-        <section id="mock-trial" className="community-row">
-          <div className="community-frames">
-            <div className="trial-highlights">
-              {[0, 4, 7, 11].map((i) => (
-                <JournalPhoto key={i} photo={photos.mockTrial[i]} />
-              ))}
-            </div>
-            <details>
-              <summary>More mock trial photos</summary>
-              <div className="trial-highlights">
-                {photos.mockTrial
-                  .filter((_, i) => ![0, 4, 7, 11].includes(i))
-                  .map((photo) => (
-                    <JournalPhoto key={photo.src} photo={photo} />
-                  ))}
-              </div>
-            </details>
+
+        <section className="seasons-plain" aria-label="Seasons and milestones">
+          <div className="seasons-plain-head">
+            <small>2023–2026{" // "}Record</small>
+            <h2>
+              Seasons &amp; <em>milestones</em>
+            </h2>
           </div>
-          <div>
-            <h2>More things I’ve pursued</h2>
-            <details>
-              <summary>Debate, economics & other work</summary>
-              <p>
-                I take part in Model UN, British Parliamentary debate, and mock
-                trial. I also coach cross-examination, objections, and briefs.
-              </p>
-              <p>
-                HMUN China 2024 Best Large Delegation; ILMUN 2024 Commendation;
-                WEMUN 2023 and 2024 Honorable Mention; Oxford BP 4th Speaker;
-                SEMT Champion.
-              </p>
-              <p>
-                Independent work on environmental discounting and climate
-                economics. At YYGS Innovations in Science & Technology, a
-                four-member capstone on a fungal gene-editing strategy for
-                plastic degradation.
-              </p>
-              <p>
-                Level 10 Chinese painting certification and more than 200 hours
-                on paper craft.
-              </p>
-            </details>
-            <a className="journal-link" href="/off-track#art">
-              The personal side of making <span aria-hidden="true">↗</span>
-            </a>
+          <div className="seasons-table" role="table">
+            <div className="seasons-row seasons-th" role="row">
+              <span role="columnheader">Year</span>
+              <span role="columnheader">Grade</span>
+              <span role="columnheader">Role / Honors</span>
+              <span role="columnheader">Focus</span>
+            </div>
+            {SEASONS_LEDGER.map(([year, grade, role, focus]) => (
+              <div key={year} className="seasons-row" role="row">
+                <strong role="cell">{year}</strong>
+                <span role="cell">{grade}</span>
+                <span role="cell" className="seasons-role">
+                  {role}
+                </span>
+                <span role="cell" className="seasons-focus">
+                  {focus}
+                </span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <HorizontalScrollGallery
+          kicker="Scroll to pan // 2023–2026"
+          heading="Field & competition highlights"
+          items={REEL_ITEMS}
+        />
+
+        <ArtifactsHall />
+
+        <BuildSpecs />
+
+        <KineticManifesto />
+
+        <section className="experience">
+          <header>
+            <small>2022–2026</small>
+            <h2>Experience &amp; development</h2>
+            <JournalPhoto photo={photos.camera[0]} />
+          </header>
+          <div className="milestones">
+            {[
+              [
+                "asb-events",
+                "ASB President",
+                "2026 · From Secretariat to Vice President and President.",
+              ],
+              [
+                "club-activities",
+                "E# Environmental Club",
+                "Four rivers sampled and 22 classrooms audited.",
+              ],
+              [
+                "school-media",
+                "School TV & Portrait",
+                "26 articles over two years. Co-founded Portrait.",
+              ],
+              [
+                "greener-future",
+                "Students for a Greener Future",
+                "Shanghai chapter grew to more than 100 students.",
+              ],
+              [
+                "capstone",
+                "YYGS capstone lead",
+                "2025 · Four-person science and technology capstone.",
+              ],
+              [
+                "debate",
+                "Debate & mock trial",
+                "2023–2025 · HMUN Best Large Delegation, Oxford BP 4th Speaker, SEMT Champion.",
+              ],
+            ].map(([id, title, detail]) => (
+              <article id={id} key={id}>
+                <h3>{title}</h3>
+                <p>{detail}</p>
+              </article>
+            ))}
           </div>
         </section>
       </main>

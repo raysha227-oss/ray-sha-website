@@ -48,6 +48,7 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/field-monitor.jpg` — /work/pesticide-dispersion
 - `media/field-path.jpg` — /work/pesticide-dispersion
 - `media/field-sampler.jpg` — /work/pesticide-dispersion
+- `media/footer-ray.webp` — global footer
 - `media/genius-poster.webp` — /work/kirigami
 - `media/genius-stage.webp` — /work/kirigami
 - `media/go-robot-drain.jpg` — /work/kirigami

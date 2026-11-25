@@ -7,21 +7,18 @@ const STATS = [
     pad: 2,
     label: "Core builds",
     detail: "Kirigami robot · Sensor array · Pesticide study",
-    photo: "sensors-11.jpg",
   },
   {
     value: 14,
     pad: 2,
     label: "Field tests",
     detail: "River sampling, air monitoring & classroom audits",
-    photo: "eclub-field-setup.jpg",
   },
   {
     value: 26,
     pad: 2,
     label: "Published articles",
     detail: "School TV, Portrait & public reporting",
-    photo: "tv-filming-close.jpg",
   },
 ] as const;
 
@@ -44,7 +41,6 @@ export function WorkStatStage() {
   const distRef = useRef(0);
   const nextIdx = useRef(0);
   const [counts, setCounts] = useState<number[]>(STATS.map((s) => s.value));
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const hasCounted = useRef(false);
 
   useEffect(() => {
@@ -85,7 +81,7 @@ export function WorkStatStage() {
     const last = prevPos.current;
     prevPos.current = { x, y };
     if (last) distRef.current += Math.hypot(x - last.x, y - last.y);
-    if (last && distRef.current < 85) return;
+    if (last && distRef.current < 80) return;
     distRef.current = 0;
 
     const idx = nextIdx.current++;
@@ -97,7 +93,7 @@ export function WorkStatStage() {
     const bounds = e.currentTarget.getBoundingClientRect();
     const rx = x - bounds.left;
     const ry = y - bounds.top;
-    const angle = ((idx % 5) - 2) * 3.2;
+    const angle = ((idx % 5) - 2) * 3.4;
     const base = `translate(${rx}px, ${ry}px) translate(-50%, -50%) rotate(${angle}deg)`;
 
     plate.style.zIndex = String(10 + (idx % 20));
@@ -106,7 +102,7 @@ export function WorkStatStage() {
       [
         { opacity: 0, transform: `${base} scale(0.84)` },
         { opacity: 1, transform: `${base} scale(1)`, offset: 0.16 },
-        { opacity: 1, transform: `${base} scale(1)`, offset: 0.68 },
+        { opacity: 1, transform: `${base} scale(1)`, offset: 0.7 },
         { opacity: 0, transform: `${base} scale(0.94)` },
       ],
       { duration: 820, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
@@ -138,37 +134,13 @@ export function WorkStatStage() {
 
       <div className="stat-stage-grid">
         {STATS.map((stat, i) => (
-          <button
-            key={stat.label}
-            type="button"
-            className="stat-stage-cell"
-            aria-pressed={activeIndex === i}
-            onClick={() => setActiveIndex((prev) => (prev === i ? null : i))}
-          >
+          <div key={stat.label} className="stat-stage-cell">
             <b>{String(counts[i]).padStart(stat.pad, "0")}</b>
             <small>{stat.label}</small>
             <span>{stat.detail}</span>
-          </button>
+          </div>
         ))}
       </div>
-
-      <p className="stat-stage-hint" aria-hidden="true">
-        Move cursor across numbers or tap a metric to preview field frames
-      </p>
-
-      {activeIndex !== null && (
-        <div className="stat-stage-preview" aria-live="polite">
-          <img
-            src={`/media/${STATS[activeIndex].photo}`}
-            alt={STATS[activeIndex].detail}
-          />
-          <small>
-            {String(STATS[activeIndex].value).padStart(2, "0")}
-            {" // "}
-            {STATS[activeIndex].label}
-          </small>
-        </div>
-      )}
     </section>
   );
 }

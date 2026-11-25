@@ -20,14 +20,19 @@ export function SiteFooter() {
           ))}
         </nav>
 
-        {/* Native navigation participates in the document curtain transition. */}
-        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-        <a className="footer-signature" href="/" aria-label="Ray Sha home">
-          <Signature className="scroll-stroke" />
-          <strong>
-            Keep it <em>simple.</em>
-          </strong>
-        </a>
+        <div className="footer-centerpiece">
+          {/* Native navigation participates in the document curtain transition. */}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+          <a className="footer-signature" href="/" aria-label="Ray Sha home">
+            <Signature className="scroll-stroke footer-sig-overlap" />
+            <strong>
+              Keep it <em>simple.</em>
+            </strong>
+          </a>
+          <div className="footer-bust" aria-hidden="true">
+            <img src="/media/footer-ray.webp" alt="" loading="lazy" />
+          </div>
+        </div>
 
         <nav aria-label="External links">
           <small>Archive</small>
