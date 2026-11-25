@@ -116,7 +116,7 @@ const records = [
     id: "cars",
     subject: "Rides",
     title: "IONIQ 5 N & car engineering",
-    body: "I love cars—not just how they run, but how their drivetrains, cooling, and suspension are engineered to hold up reliably.",
+    body: "I love cars—not just how they run, but how their drivetrains, cooling, and suspension are engineered to hold up reliably. As for actually “driving” on the sim rig, I mostly crash out—which I guess is its own kind of fun.",
     images: photos.cars,
   },
 ];

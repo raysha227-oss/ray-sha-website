@@ -110,6 +110,9 @@ export const mediaLedger = {
   "media/ioniq-drivetrain.jpg": [
     "/off-track"
   ],
+  "media/ioniq-sim-driving.jpg": [
+    "/off-track"
+  ],
   "media/ioniq-suspension.jpg": [
     "/off-track"
   ],

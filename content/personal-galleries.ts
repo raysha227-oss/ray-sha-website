@@ -293,5 +293,11 @@ export const personalGalleries = {
       1200,
       1600,
     ),
+    photo(
+      "ioniq-sim-driving.jpg",
+      "First time “driving” on the IONIQ sim rig—crashing out is half the fun.",
+      1600,
+      1200,
+    ),
   ],
 } satisfies Record<string, readonly GalleryPhoto[]>;
