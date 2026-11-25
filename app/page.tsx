@@ -3,6 +3,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { RollingText } from "@/components/layout/rolling-text";
 import { Signature } from "@/components/layout/signature";
 import { HeroCoverReveal, DeckMotion } from "@/components/editorial/HeroCoverReveal";
+import { ShanghaiTemp } from "@/components/editorial/ShanghaiTemp";
 export default function Home() {
   return (
     <div className="atlas">
@@ -20,14 +21,14 @@ export default function Home() {
           </h1>
           <div className="river-hud">
             <small className="hud-index" aria-hidden="true">01 // SH</small>
-            <span>Shanghai　31.23° N</span>
-            <small>Kirigami · Sensors · Erhu</small>
+            <span>Shanghai　31.23° N<ShanghaiTemp /></span>
+            <small>Builder · Art · Warm-hearted</small>
           </div>
         </section>
         <div className="intro-strip">
           <p>
-            Hi, I’m Ray. I build things, paint, play erhu, and take the long way
-            home.
+            Hi, I’m Ray. I build things, paint, keep the room warm, and take the
+            long way home.
           </p>
           <div>
             <a href="/off-track">

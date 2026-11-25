@@ -1833,3 +1833,31 @@ button.ledger-row{width:100%;text-align:left;cursor:pointer}.motto{background:#1
 @media(prefers-reduced-motion:reduce){.candid-deck{--fan:1!important}.artifact-grid img+img{transition:none}}
 .ray-mark { display: block; height: auto; pointer-events: none; }
 .mast .ray-mark { width: 32px; stroke: none; }
+.menu-top { height: 80px; }
+.menu-top .menu-signature { width: clamp(104px, 10vw, 148px); stroke-width: 5; }
+.menu-body { min-height: calc(100dvh - 80px); }
+.menu-body nav { gap: 4px; }
+.menu-body nav a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 18px;
+  font: 400 clamp(44px, 6.4vw, 108px) / 1.04 var(--serif);
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+.menu-body nav a small {
+  font: 500 11px/1 var(--font-caption);
+  letter-spacing: 0.08em;
+  color: var(--pine);
+}
+.menu-body nav a:is([aria-current], :hover, :focus-visible) {
+  font-style: italic;
+  color: var(--pine);
+}
+.menu-body a:is([aria-current], :hover, :focus-visible)::after {
+  display: none;
+}
+@media (max-width: 700px) {
+  .menu-top .menu-signature { width: 92px; }
+  .menu-body nav a { font-size: clamp(42px, 12vw, 72px); gap: 12px; }
+}

@@ -80,6 +80,7 @@ export function SiteHeader({ active = "Home" }: { active?: string }) {
                 onFocus={() => setHighlight(i - 1)}
                 onClick={() => dialog.current?.close()}
               >
+                <small aria-hidden="true">0{i + 1}</small>
                 <RollingText>{name}</RollingText>
               </a>
             ))}
