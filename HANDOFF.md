@@ -75,6 +75,7 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/kirigami-grade9-laser.webp` — /work/kirigami
 - `media/kirigami-grade9-manifold.webp` — /work/kirigami
 - `media/kirigami-grade9-sleeve.webp` — /work/kirigami
+- `media/kirigami-head-probe.jpg` — /work
 - `media/kirigami-newgen-assembly.webp` — /work/kirigami
 - `media/kirigami-newgen-cad.webp` — /work/kirigami
 - `media/kirigami-newgen-design.webp` — /work/kirigami
@@ -84,7 +85,7 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/kirigami-pet-cut.jpg` — /work/kirigami
 - `media/kirigami-pet-flex.jpg` — /
 - `media/kirigami-pet-pattern.jpg` — /work/kirigami
-- `media/kirigami-pet-result.jpg` — /work
+- `media/kirigami-pet-result.jpg` — available
 - `media/kirigami-prototype.jpg` — available
 - `media/kitchen-pastries.jpg` — /off-track
 - `media/labnotes-18.jpg` — available

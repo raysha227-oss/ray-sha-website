@@ -102,6 +102,9 @@ export const mediaLedger = {
   "media/kirigami-cut-structure.jpg": [
     "/off-track"
   ],
+  "media/kirigami-head-probe.jpg": [
+    "/work"
+  ],
   "media/kirigami-pet-body.jpg": [
     "/"
   ],
@@ -114,9 +117,7 @@ export const mediaLedger = {
   "media/kirigami-pet-pattern.jpg": [
     "/work/kirigami"
   ],
-  "media/kirigami-pet-result.jpg": [
-    "/work"
-  ],
+  "media/kirigami-pet-result.jpg": [],
   "media/kirigami-prototype.jpg": [
     "/"
   ],

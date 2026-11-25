@@ -8,7 +8,7 @@ const projects = [
     "/work/kirigami",
     "Flexible PET · Water and gas sensors",
     "Finalist",
-    "kirigami-pet-result",
+    "kirigami-head-probe",
   ],
   [
     "Pesticide Array",
