@@ -37,9 +37,12 @@ export default function ProjectPage() {
       <p>
         Building on that fieldwork, I’m developing the portable Pesticide Array
         combining particulate and gas sensors (CoreS3, SEN66, BME688) with GPS,
-        weather data, and wireless telemetry. I run outdoor dual-node
-        verification tests and use an NVIDIA Jetson developer kit for edge
-        inference alongside QGIS spatial mapping.
+        an RS-485 wind vane and anemometer, and wireless telemetry. Learning the
+        industrial RS-485 protocol and adapting the wind-speed and direction
+        sensors onto my own platform lets me pair air-quality logs with live
+        drift context. I run outdoor dual-node verification tests and use an
+        NVIDIA Jetson developer kit for edge inference alongside QGIS spatial
+        mapping.
       </p>
       <p>
         The hardware build is ongoing. Its current air-quality signals measure

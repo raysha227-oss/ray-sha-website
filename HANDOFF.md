@@ -143,6 +143,8 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/pesticide-air-samplers.jpg` — /
 - `media/pesticide-drone-flight.jpg` — /
 - `media/pesticide-drone-spray.webp` — /work/pesticide-array
+- `media/pesticide-rs485-anemometer.jpg` — /work/pesticide-array
+- `media/pesticide-rs485-bench.jpg` — /work/pesticide-array
 - `media/pesticide-sampler-check.jpg` — /
 - `media/pesticide-spring-field.jpg` — /work/pesticide-array
 - `media/pesticide-spring-mulch.jpg` — /work/pesticide-array
@@ -475,6 +477,8 @@ Identical file contents across source folders are stored once. Paths below are r
 - `ASB Summer Bash/IMG_6706.HEIC`
 - `Everyday/IMG_6815.HEIC`
 - `Everyday/IMG_6816.HEIC`
+- `Pesticide fieldwork/IMG_2513.HEIC`
+- `Pesticide fieldwork/IMG_2533.HEIC`
 - `Pesticide fieldwork/IMG_5744.HEIC`
 - `Pesticide fieldwork/IMG_5756.HEIC`
 - `Pesticide fieldwork/IMG_9158.HEIC`

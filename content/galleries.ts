@@ -649,6 +649,20 @@ export const galleries = {
       height: 1200,
     },
     {
+      src: "/media/pesticide-rs485-anemometer.jpg",
+      alt: "Assembled RS-485 three-cup anemometer and wind vane held at the desk.",
+      caption: "RS-485 wind-speed anemometer and direction vane adapted for the array.",
+      width: 1200,
+      height: 1600,
+    },
+    {
+      src: "/media/pesticide-rs485-bench.jpg",
+      alt: "Ray testing the RS-485 wind vane and anemometer assembly on his desk.",
+      caption: "Bench-testing the RS-485 wind vane and anemometer before mounting.",
+      width: 1600,
+      height: 1200,
+    },
+    {
       src: "/media/sensor-verify-field.webp",
       alt: "Preparing portable wireless sensor nodes beside the water for outdoor verification.",
       caption: "2026 verification: setting up portable wireless nodes outdoors.",

@@ -270,6 +270,12 @@ export const mediaLedger = {
   "media/pesticide-drone-flight.jpg": [
     "/"
   ],
+  "media/pesticide-rs485-anemometer.jpg": [
+    "/work/pesticide-array"
+  ],
+  "media/pesticide-rs485-bench.jpg": [
+    "/work/pesticide-array"
+  ],
   "media/pesticide-sampler-check.jpg": [
     "/"
   ],
