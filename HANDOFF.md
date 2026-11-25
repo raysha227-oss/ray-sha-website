@@ -112,6 +112,8 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/paintings/sun-yat-sen-mausoleum-in-pines-preview.webp` — /off-track/paintings
 - `media/paintings/sun-yat-sen-mausoleum-in-pines.webp` — /off-track/paintings
 - `media/pastry-tray.jpg` — /off-track
+- `media/pesticide-field-paddy.jpg` — /
+- `media/pesticide-filter-prep.jpg` — /
 - `media/ppmt-argument.webp` — /work
 - `media/ppmt-break.webp` — /work
 - `media/ppmt-gym.webp` — /work
@@ -166,9 +168,9 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/water-independent-meter.jpg` — /
 - `media/water-independent-river.jpg` — /
 - `media/water-independent-sampling.jpg` — available
-- `media/water-quality-kit.jpg` — /
+- `media/water-quality-kit.jpg` — available
 - `media/water-river.jpg` — available
-- `media/water-samples.jpg` — /
+- `media/water-samples.jpg` — available
 - `media/water-sampling.jpg` — /work
 - `media/water-walk.jpg` — available
 - `media/welcome-bracelets.jpg` — /
@@ -418,6 +420,8 @@ Identical file contents across source folders are stored once. Paths below are r
 - `Allowed info/websitw/IMG_2584.JPG`
 - `Allowed info/websitw/IMG_2625.JPG`
 - `Allowed info/websitw/IMG_2626.JPG`
+- `Pesticide fieldwork/IMG_1948.HEIC`
+- `Pesticide fieldwork/IMG_8515.HEIC`
 - `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/Current Devices+problems/JX4A9593.JPG`
 - `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/Current Devices+problems/JX4A9594.JPG`
 - `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/Current Devices+problems/JX4A9595.JPG`

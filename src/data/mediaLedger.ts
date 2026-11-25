@@ -246,6 +246,12 @@ export const mediaLedger = {
   "media/pastry-tray.jpg": [
     "/off-track"
   ],
+  "media/pesticide-field-paddy.jpg": [
+    "/"
+  ],
+  "media/pesticide-filter-prep.jpg": [
+    "/"
+  ],
   "media/ppmt-argument.webp": [
     "/work"
   ],
@@ -370,13 +376,9 @@ export const mediaLedger = {
     "/"
   ],
   "media/water-independent-sampling.jpg": [],
-  "media/water-quality-kit.jpg": [
-    "/"
-  ],
+  "media/water-quality-kit.jpg": [],
   "media/water-river.jpg": [],
-  "media/water-samples.jpg": [
-    "/"
-  ],
+  "media/water-samples.jpg": [],
   "media/water-sampling.jpg": [
     "/work"
   ],

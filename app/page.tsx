@@ -53,8 +53,8 @@ export default function Home() {
               ],
               [
                 "Pesticide fieldwork",
-                "water-samples.jpg",
-                "water-quality-kit.jpg",
+                "pesticide-field-paddy.jpg",
+                "pesticide-filter-prep.jpg",
                 "/work/pesticide-dispersion",
               ],
               [
