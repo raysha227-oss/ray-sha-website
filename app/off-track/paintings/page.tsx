@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { HorizontalScrollStage } from "@/components/editorial/HorizontalScrollStage";
 import { JournalPhoto } from "@/components/editorial/journal-photo";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -30,23 +31,32 @@ export default function PaintingsPage() {
           </nav>
         </header>
         {paintingCollection.map((group, groupIndex) => (
-          <section className="painting-section" id={group.id} key={group.id}>
-            <h2>{group.title}</h2>
-            <div className="painting-grid">
-              {group.photos.map((photo, photoIndex) => {
-                const lead = groupIndex === 0 && photoIndex === 0;
-                return (
+          <HorizontalScrollStage
+            key={group.id}
+            id={group.id}
+            kicker={`Scroll to pan // 0${groupIndex + 1} · ${String(group.photos.length).padStart(2, "0")} works`}
+            heading={group.title}
+            className="painting-hstage"
+          >
+            {group.photos.map((photo, photoIndex) => {
+              const lead = groupIndex === 0 && photoIndex === 0;
+              return (
+                <div
+                  key={photo.src}
+                  className={`hstage-card hstage-painting-card ${photoIndex % 2 === 1 ? "hstage-offset" : ""}`}
+                >
+                  <small className="hstage-index">
+                    {String(photoIndex + 1).padStart(2, "0")}
+                  </small>
                   <JournalPhoto
-                    key={photo.src}
                     photo={photo}
                     previewSrc={photo.src.replace(".webp", "-preview.webp")}
                     priority={lead}
-                    className={lead ? "painting-lead" : undefined}
                   />
-                );
-              })}
-            </div>
-          </section>
+                </div>
+              );
+            })}
+          </HorizontalScrollStage>
         ))}
         <nav
           className="painting-return"

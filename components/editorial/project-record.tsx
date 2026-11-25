@@ -1,7 +1,7 @@
 import { SiteHeader } from "../layout/site-header";
 import { SiteFooter } from "../layout/site-footer";
 import { RollingText } from "../layout/rolling-text";
-import { ProcessSteps } from "./process-steps";
+import { HorizontalScrollStage } from "./HorizontalScrollStage";
 import { JournalPhoto } from "./journal-photo";
 import type { GalleryPhoto } from "./photo-slider";
 export function ProjectRecord({
@@ -32,26 +32,32 @@ export function ProjectRecord({
             </div>
           ))}
         </div>
-        <div className="project-split">
-          <article>
-            <a className="return" href="/work#research">
-              <RollingText>← Back to work</RollingText>
-            </a>
-            <h1>{title}</h1>
-            {children}
-            <ProcessSteps
-              labels={photos.map((photo) => photo.caption || photo.alt)}
-            />
-          </article>
-          <div className="project-plates">
-            {photos.map((p, i) => (
-              <div id={"step-" + (i + 1)} key={p.src}>
-                <small>Step {String(i + 1).padStart(2, "0")}</small>
-                <JournalPhoto photo={p} priority={i === 0} />
-              </div>
-            ))}
-          </div>
-        </div>
+        <article className="project-intro">
+          <a className="return" href="/work#research">
+            <RollingText>← Back to work</RollingText>
+          </a>
+          <h1>{title}</h1>
+          {children}
+        </article>
+        <HorizontalScrollStage
+          kicker={`Scroll to pan // ${String(photos.length).padStart(2, "0")} process plates`}
+          heading="Build"
+          accentHeading="process"
+          className="project-hstage"
+        >
+          {photos.map((p, i) => (
+            <div
+              id={"step-" + (i + 1)}
+              key={p.src}
+              className={`hstage-card hstage-project-card ${i % 2 === 1 ? "hstage-offset" : ""}`}
+            >
+              <small className="hstage-index">
+                Step {String(i + 1).padStart(2, "0")}
+              </small>
+              <JournalPhoto photo={p} priority={i === 0} />
+            </div>
+          ))}
+        </HorizontalScrollStage>
         {after}
       </main>
       <SiteFooter />

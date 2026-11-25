@@ -29,37 +29,79 @@ export function HorizontalScrollGallery({
     const track = trackRef.current;
     if (!outer || !track) return;
 
-    if (
-      matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      matchMedia("(max-width: 780px)").matches
-    ) {
-      track.style.transform = "none";
+    const cards = Array.from(
+      track.querySelectorAll<HTMLElement>(".hscroll-card"),
+    );
+
+    const mqReduce = matchMedia("(prefers-reduced-motion: reduce)");
+    const mqMobile = matchMedia("(max-width: 780px)");
+
+    function resetStatic() {
+      outer!.style.height = "";
+      track!.style.transform = "none";
+      cards.forEach((c) => c.style.setProperty("--focus", "1"));
+      if (barRef.current) barRef.current.style.transform = "scaleX(1)";
+    }
+
+    if (mqReduce.matches || mqMobile.matches) {
+      resetStatic();
       return;
     }
 
     let frame = 0;
     function update() {
       frame = 0;
+      if (mqReduce.matches || mqMobile.matches) {
+        resetStatic();
+        return;
+      }
+
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const trackWidth = track!.scrollWidth;
+
+      const startX = Math.round(vw * 0.16);
+      const endMargin = Math.max(48, Math.round(vw * 0.06));
+      const endX = Math.min(0, vw - trackWidth - endMargin);
+      const totalShift = Math.max(0, startX - endX);
+
+      const desiredHeight = Math.round(vh + Math.max(vh * 0.6, totalShift * 0.85));
+      if (Math.abs(outer!.offsetHeight - desiredHeight) > 4) {
+        outer!.style.height = `${desiredHeight}px`;
+      }
+
       const rect = outer!.getBoundingClientRect();
-      const scrollSpan = outer!.offsetHeight - window.innerHeight;
-      if (scrollSpan <= 0) return;
+      const scrollSpan = Math.max(1, desiredHeight - vh);
       const progress = Math.max(0, Math.min(1, -rect.top / scrollSpan));
-      const maxShift = Math.max(0, track!.scrollWidth - window.innerWidth + 144);
-      track!.style.transform = `translate3d(${(-progress * maxShift).toFixed(1)}px, 0, 0)`;
+      const currentX = startX - progress * totalShift;
+
+      track!.style.transform = `translate3d(${currentX.toFixed(1)}px, 0, 0)`;
       if (barRef.current) {
         barRef.current.style.transform = `scaleX(${progress.toFixed(4)})`;
       }
+
+      const vwCenter = vw * 0.5;
+      cards.forEach((card) => {
+        const cr = card.getBoundingClientRect();
+        const cardCenter = cr.left + cr.width * 0.5;
+        const dist = Math.abs(cardCenter - vwCenter) / (vw * 0.65);
+        const focus = Math.max(0, Math.min(1, 1 - dist));
+        card.style.setProperty("--focus", focus.toFixed(3));
+      });
     }
 
     function queue() {
       if (!frame) frame = requestAnimationFrame(update);
     }
 
+    const ro = new ResizeObserver(queue);
+    ro.observe(track);
     update();
     addEventListener("scroll", queue, { passive: true });
     addEventListener("resize", queue);
     return () => {
       cancelAnimationFrame(frame);
+      ro.disconnect();
       removeEventListener("scroll", queue);
       removeEventListener("resize", queue);
     };
