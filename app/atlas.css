@@ -1806,7 +1806,7 @@ html:has(dialog[open]) {
 .atlas {--pine:#74b49b;font-variant-numeric:tabular-nums;font-feature-settings:"zero" 0}
 .atlas small,.work-stats b,.atlas summary {font-feature-settings:"zero" 0;font-variant-numeric:tabular-nums}
 .river-break {width:100%;height:clamp(180px,30vw,480px);object-fit:cover}
-.hero-peek {position:absolute;inset:0;background:transparent;border:0;padding:0;z-index:1;cursor:default}
+.hero-peek {position:absolute;inset:0;background:transparent;border:0;padding:0;z-index:1;cursor:default;touch-action:pan-y}
 .hero-peek img {position:absolute;top:calc(var(--cover-top) + var(--cover-title)*.56);left:0;right:0;bottom:0;width:100%;height:calc(100% - var(--cover-top) - var(--cover-title)*.56);object-fit:contain;object-position:center bottom;transform:translateY(calc(var(--hero-p,0) * 24px)) scale(calc(1 + var(--hero-p,0) * 0.035));transform-origin:center bottom;will-change:transform}
 .hero-peek>span{position:absolute;inset:0;opacity:0;transition:opacity 240ms ease}
 .portrait-cover:has(.hero-peek) {isolation:isolate}

@@ -65,10 +65,7 @@ export function HeroCoverReveal() {
     }
 
     function move(e: PointerEvent) {
-      if (
-        e.pointerType !== "mouse" ||
-        matchMedia("(prefers-reduced-motion: reduce)").matches
-      ) {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
         return;
       }
       const box = el!.getBoundingClientRect();
@@ -85,7 +82,7 @@ export function HeroCoverReveal() {
         frame = requestAnimationFrame(draw);
       }
       clearTimeout(timer);
-      timer = window.setTimeout(hide, 950);
+      timer = window.setTimeout(hide, e.pointerType === "touch" ? 700 : 950);
     }
 
     const section = el.closest<HTMLElement>(".portrait-cover");
@@ -110,11 +107,17 @@ export function HeroCoverReveal() {
     }
     updateScroll();
 
+    el.addEventListener("pointerdown", move);
     el.addEventListener("pointermove", move);
+    el.addEventListener("pointerup", hide);
+    el.addEventListener("pointercancel", hide);
     el.addEventListener("pointerleave", hide);
     addEventListener("scroll", queueScroll, { passive: true });
     return () => {
+      el.removeEventListener("pointerdown", move);
       el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerup", hide);
+      el.removeEventListener("pointercancel", hide);
       el.removeEventListener("pointerleave", hide);
       removeEventListener("scroll", queueScroll);
       clearTimeout(timer);
