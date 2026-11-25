@@ -18,7 +18,7 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/asb-outdoor-setup.jpg` — /
 - `media/asb-vice-president.jpg` — /work
 - `media/audit-building-entrance.jpg` — available
-- `media/biking-night.jpg` — /off-track
+- `media/biking-night.jpg` — available
 - `media/conrad-booth.webp` — /work/kirigami
 - `media/conrad-setup.webp` — available
 - `media/conrad-team.webp` — /work/kirigami
@@ -160,7 +160,7 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/tennis-court.jpg` — /
 - `media/tennis-evening-action.jpg` — /off-track
 - `media/tennis-rally.jpg` — available
-- `media/tennis-serve.webp` — available
+- `media/tennis-serve.webp` — /off-track
 - `media/tennis-wide.jpg` — available
 - `media/tennis.jpg` — available
 - `media/tv-camera-work.jpg` — /work

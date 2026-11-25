@@ -1,24 +1,100 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
-export function HeroCoverReveal(){
- const ref=useRef<HTMLButtonElement>(null),[peek,setPeek]=useState(false);
- useEffect(()=>{const el=ref.current;if(!el)return;
- const circles=Array.from(el.querySelectorAll("circle"));
- let x=0,y=0,scale=0,target=0,frame=0,timer=0;
- const points=circles.map(()=>({x:0,y:0}));
- function draw(){scale+=(target-scale)*.16;
- points.forEach((p,i)=>{const goal=i?points[i-1]:{x,y};p.x+=(goal.x-p.x)*.16;p.y+=(goal.y-p.y)*.16;
- circles[i].setAttribute("cx",String(p.x));circles[i].setAttribute("cy",String(p.y));circles[i].setAttribute("r",String([68,48,30][i]*scale))});
- if(target||scale>.005)frame=requestAnimationFrame(draw);else frame=0}
- function hide(){target=0}
- function move(e:PointerEvent){if(e.pointerType!=="mouse"||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
- const box=el!.getBoundingClientRect();x=e.clientX-box.left;y=e.clientY-box.top;
- if(!frame){points.forEach(p=>{p.x=x;p.y=y})}target=1;if(!frame)frame=requestAnimationFrame(draw);clearTimeout(timer);timer=window.setTimeout(hide,750);
- el!.style.setProperty("--shift",((x/box.width-.5)*8)+"px")}
- el.addEventListener("pointermove",move);el.addEventListener("pointerleave",hide);
- return ()=>{el.removeEventListener("pointermove",move);el.removeEventListener("pointerleave",hide);clearTimeout(timer);cancelAnimationFrame(frame)}
- },[]);
- return <button ref={ref} className="hero-peek" aria-label="Peek at alternate portrait" aria-pressed={peek} onClick={()=>setPeek(!peek)}><svg width="0" height="0" aria-hidden="true"><defs><clipPath id="portrait-lens">{[1,2,3].map(i=><circle key={i} r="0"/>)}</clipPath></defs></svg><span><img src="/media/ray-portrait.webp" alt="Alternate portrait of Ray"/></span></button>
+export function HeroCoverReveal() {
+  const ref = useRef<HTMLButtonElement>(null);
+  const [peek, setPeek] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    let tx = 0;
+    let ty = 0;
+    let cx = 0;
+    let cy = 0;
+    let scale = 0;
+    let target = 0;
+    let frame = 0;
+    let timer = 0;
+
+    function applyVars() {
+      const radius = Math.round(300 * scale);
+      el!.style.setProperty("--mx", `${cx.toFixed(1)}px`);
+      el!.style.setProperty("--my", `${cy.toFixed(1)}px`);
+      el!.style.setProperty("--mr", `${radius}px`);
+      el!.style.setProperty("--mo", scale.toFixed(3));
+    }
+
+    function draw() {
+      scale += (target - scale) * 0.14;
+      cx += (tx - cx) * 0.2;
+      cy += (ty - cy) * 0.2;
+      applyVars();
+      if (target || scale > 0.008) {
+        frame = requestAnimationFrame(draw);
+      } else {
+        scale = 0;
+        applyVars();
+        frame = 0;
+      }
+    }
+
+    function hide() {
+      target = 0;
+      if (!frame && scale > 0.008) {
+        frame = requestAnimationFrame(draw);
+      }
+    }
+
+    function move(e: PointerEvent) {
+      if (
+        e.pointerType !== "mouse" ||
+        matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        return;
+      }
+      const box = el!.getBoundingClientRect();
+      tx = e.clientX - box.left;
+      ty = e.clientY - box.top;
+      if (!frame && scale < 0.01) {
+        cx = tx;
+        cy = ty;
+      }
+      target = 1;
+      if (!frame) {
+        frame = requestAnimationFrame(draw);
+      }
+      clearTimeout(timer);
+      timer = window.setTimeout(hide, 900);
+    }
+
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerleave", hide);
+    return () => {
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerleave", hide);
+      clearTimeout(timer);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return (
+    <button
+      ref={ref}
+      type="button"
+      className="hero-peek"
+      aria-label="Peek at alternate portrait"
+      aria-pressed={peek}
+      onClick={() => setPeek((prev) => !prev)}
+    >
+      <span>
+        <img
+          src="/media/ray-portrait.webp"
+          alt="Alternate smiling portrait of Ray"
+        />
+      </span>
+    </button>
+  );
 }
 export function DeckMotion(){
  useEffect(()=>{const deck=document.querySelector<HTMLElement>(".candid-deck");if(!deck)return;

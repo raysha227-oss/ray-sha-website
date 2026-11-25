@@ -11,8 +11,8 @@ export default function IndexPage() {
         <SpreadHeading first="Off" last="track">
           <img
             className="index-banner"
-            src="/media/biking-night.jpg"
-            alt="Cycling after dark."
+            src="/media/tennis-serve.webp"
+            alt="Ray on the daytime tennis court."
           />
         </SpreadHeading>
         <SubjectIndex />
