@@ -306,4 +306,18 @@ export const personalGalleries = {
       1200,
     ),
   ],
+  ecosoc: [
+    photo(
+      "ecosoc-presentation.jpg",
+      "Presenting the decentralized edge-computing water monitoring framework for ECOSOC Youth Forum 2026.",
+      1600,
+      1200,
+    ),
+    photo(
+      "ecosoc-mic-prep.jpg",
+      "Getting mic’d up before the ECOSOC Youth Forum 2026 presentation.",
+      1600,
+      1200,
+    ),
+  ],
 } satisfies Record<string, readonly GalleryPhoto[]>;

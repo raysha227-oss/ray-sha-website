@@ -45,6 +45,8 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/econ-outside.jpg` — available
 - `media/econ-team-work.jpg` — available
 - `media/econ-travel.jpg` — global menu
+- `media/ecosoc-mic-prep.jpg` — /work
+- `media/ecosoc-presentation.jpg` — /work
 - `media/energy-audit-corridor.jpg` — available
 - `media/energy-audit-exterior.jpg` — available
 - `media/energy-audit-walkthrough.jpg` — available
@@ -484,6 +486,8 @@ Identical file contents across source folders are stored once. Paths below are r
 - `Cars/IMG_7020.HEIC`
 - `Cars/IMG_7036.HEIC`
 - `Cars/IMG_7052.HEIC`
+- `ECOSOC 2026/IMG_2540.HEIC`
+- `ECOSOC 2026/IMG_2549.HEIC`
 - `Everyday/IMG_6815.HEIC`
 - `Everyday/IMG_6816.HEIC`
 - `Kirigami GO Photoshoot/IMG_5476.HEIC`

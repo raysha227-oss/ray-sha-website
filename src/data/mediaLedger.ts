@@ -60,6 +60,12 @@ export const mediaLedger = {
   "media/econ-outside.jpg": [],
   "media/econ-team-work.jpg": [],
   "media/econ-travel.jpg": [],
+  "media/ecosoc-mic-prep.jpg": [
+    "/work"
+  ],
+  "media/ecosoc-presentation.jpg": [
+    "/work"
+  ],
   "media/energy-audit-corridor.jpg": [],
   "media/energy-audit-exterior.jpg": [],
   "media/energy-audit-walkthrough.jpg": [],
