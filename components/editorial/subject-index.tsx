@@ -67,8 +67,8 @@ const records = [
     id: "photography",
     subject: "Photography",
     title: "Behind the camera",
-    body: "Sometimes I film the event. Sometimes I’m in the group photograph afterward.",
-    images: photos.camera.slice(1, 2),
+    body: "I also do photography—from filming school events to shooting outdoor field sessions for my kirigami robot ahead of GENIUS Olympiad.",
+    images: [photos.camera[1], photos.camera[3]],
   },
   {
     id: "asb-events",

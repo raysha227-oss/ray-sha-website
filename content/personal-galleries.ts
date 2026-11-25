@@ -191,6 +191,12 @@ export const personalGalleries = {
       1800,
       1426,
     ),
+    photo(
+      "kirigami-go-photoshoot.jpg",
+      "Photographing the kirigami robot outdoors by the water for GENIUS Olympiad.",
+      594,
+      468,
+    ),
   ],
   tennis: [
     photo("tennis-evening-action.jpg", "Playing after dark.", 1800, 1350),

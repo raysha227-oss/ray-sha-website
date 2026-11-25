@@ -78,12 +78,14 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/kirigami-cut-structure.jpg` — /off-track
 - `media/kirigami-g11-body.webp` — /work/kirigami
 - `media/kirigami-g11-drive.webp` — /work/kirigami
+- `media/kirigami-go-photoshoot.jpg` — /off-track
 - `media/kirigami-grade9-cad.webp` — /work/kirigami
 - `media/kirigami-grade9-inspect.webp` — /work/kirigami
 - `media/kirigami-grade9-laser.webp` — /work/kirigami
 - `media/kirigami-grade9-manifold.webp` — /work/kirigami
 - `media/kirigami-grade9-sleeve.webp` — /work/kirigami
 - `media/kirigami-head-probe.jpg` — /work
+- `media/kirigami-natural-test.jpg` — /work/kirigami
 - `media/kirigami-newgen-assembly.webp` — /work/kirigami
 - `media/kirigami-newgen-cad.webp` — /work/kirigami
 - `media/kirigami-newgen-design.webp` — /work/kirigami
@@ -484,6 +486,8 @@ Identical file contents across source folders are stored once. Paths below are r
 - `Cars/IMG_7052.HEIC`
 - `Everyday/IMG_6815.HEIC`
 - `Everyday/IMG_6816.HEIC`
+- `Kirigami GO Photoshoot/IMG_5476.HEIC`
+- `Kirigami GO Photoshoot/kirigami-go-photoshoot.png`
 - `Pesticide fieldwork/IMG_2513.HEIC`
 - `Pesticide fieldwork/IMG_2533.HEIC`
 - `Pesticide fieldwork/IMG_5744.HEIC`

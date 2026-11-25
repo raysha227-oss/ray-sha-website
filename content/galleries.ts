@@ -433,6 +433,13 @@ export const galleries = {
       caption: "The sensing head and moving body outdoors.",
     },
     {
+      src: "/media/kirigami-natural-test.jpg",
+      alt: "Ray adjusting the kirigami robot head among boulders beside a stream during outdoor testing.",
+      width: 1200,
+      height: 1600,
+      caption: "Natural outdoor testing and photo session for GENIUS Olympiad.",
+    },
+    {
       src: "/media/go-robot-sensor.jpg",
       alt: "A hand holding the robot with a water-quality probe attached.",
       width: 1800,
