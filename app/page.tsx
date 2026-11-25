@@ -54,8 +54,8 @@ export default function Home() {
               ],
               [
                 "Pesticide Array",
-                "array-field-roof.webp",
-                "array-anemometer.webp",
+                "pesticide-drone-flight.jpg",
+                "pesticide-air-samplers.jpg",
                 "/work/pesticide-array",
                 "2026",
               ],
@@ -93,7 +93,7 @@ export default function Home() {
             [
               "Pesticide Array · Active 2026",
               "/work/pesticide-array",
-              "water-independent-meter.jpg",
+              "pesticide-sampler-check.jpg",
             ],
             ["Hosting & ASB", "/work#asb-events", "asb-backstage-team.jpg"],
             ["Kirigami robot", "/work/kirigami", "robot-control-board.jpg"],

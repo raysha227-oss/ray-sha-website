@@ -246,6 +246,16 @@ export const mediaLedger = {
   "media/pastry-tray.jpg": [
     "/off-track"
   ],
+  "media/pesticide-air-samplers.jpg": [
+    "/"
+  ],
+  "media/pesticide-drone-flight.jpg": [
+    "/"
+  ],
+  "media/pesticide-sampler-check.jpg": [
+    "/"
+  ],
+  "media/pesticide-tripod-samplers.jpg": [],
   "media/ppmt-argument.webp": [
     "/work"
   ],
@@ -363,23 +373,15 @@ export const mediaLedger = {
     "/"
   ],
   "media/water-independent-field.jpg": [],
-  "media/water-independent-meter.jpg": [
-    "/"
-  ],
+  "media/water-independent-meter.jpg": [],
   "media/water-independent-river.jpg": [
     "/"
   ],
   "media/water-independent-sampling.jpg": [],
-  "media/water-quality-kit.jpg": [
-    "/"
-  ],
+  "media/water-quality-kit.jpg": [],
   "media/water-river.jpg": [],
-  "media/water-samples.jpg": [
-    "/"
-  ],
-  "media/water-sampling.jpg": [
-    "/work"
-  ],
+  "media/water-samples.jpg": [],
+  "media/water-sampling.jpg": [],
   "media/water-walk.jpg": [],
   "media/welcome-bracelets.jpg": [
     "/"
