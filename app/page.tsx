@@ -6,6 +6,7 @@ import {
   HeroCoverReveal,
   DeckMotion,
 } from "@/components/editorial/HeroCoverReveal";
+import { ShanghaiTemp } from "@/components/editorial/ShanghaiTemp";
 import { SignatureScrollStage } from "@/components/editorial/SignatureScrollStage";
 
 export default function Home() {
@@ -25,14 +26,14 @@ export default function Home() {
           </h1>
           <div className="river-hud">
             <small className="hud-index" aria-hidden="true">01 // SH</small>
-            <span>Shanghai　31.23° N</span>
-            <small>Kirigami · Sensors · Erhu</small>
+            <span>Shanghai　31.23° N<ShanghaiTemp /></span>
+            <small>Builder · Art · Warm-hearted</small>
           </div>
         </section>
         <div className="intro-strip">
           <p>
-            Hi, I’m Ray. I build things, paint, play erhu, and take the long way
-            home.
+            Hi, I’m Ray. I build things, paint, keep the room warm, and take the
+            long way home.
           </p>
           <div>
             <a href="/off-track">
@@ -56,33 +57,37 @@ export default function Home() {
                 "kirigami-pet-flex.jpg",
                 "robot-wiring.jpg",
                 "/work/kirigami",
+                "2025",
               ],
               [
-                "Pesticide fieldwork",
+                "Pesticide Array",
                 "pesticide-drone-flight.jpg",
                 "pesticide-air-samplers.jpg",
-                "/work/pesticide-dispersion",
+                "/work/pesticide-array",
+                "2026",
               ],
               [
                 "ASB & hosting",
                 "welcome-bracelets.jpg",
-                "tv-filming-wide.jpg",
+                "asb-gym-hosting.jpg",
                 "/work#asb-events",
+                "2025",
               ],
               [
                 "Ink & paper",
-                "kirigami-prototype.jpg",
-                "kirigami-pet-body.jpg",
+                "home-ink-lotus.webp",
+                "home-ink-woods.webp",
                 "/off-track/paintings",
+                "2025",
               ],
-            ].map(([label, still, action, href], index) => (
+            ].map(([label, still, action, href, year], index) => (
               <a key={href} href={href}>
                 <div className="artifact-frame">
                   <img src={"/media/" + still} alt="" loading="lazy" />
                   <img src={"/media/" + action} alt="" loading="lazy" />
                   <small aria-hidden="true">{String(index + 1).padStart(2, "0")}</small>
                 </div>
-                <span>{label} <b>{index === 2 ? "2026" : "2025"}</b></span>
+                <span>{label} <b>{year}</b></span>
               </a>
             ))}
           </div>
@@ -93,12 +98,12 @@ export default function Home() {
           </h2>
           {[
             [
-              "Environmental work",
-              "/work/pesticide-dispersion",
+              "Pesticide Array · Active 2026",
+              "/work/pesticide-array",
               "pesticide-sampler-check.jpg",
             ],
             ["Hosting & ASB", "/work#asb-events", "asb-backstage-team.jpg"],
-            ["Kirigami & sensors", "/work/kirigami", "robot-control-board.jpg"],
+            ["Kirigami robot", "/work/kirigami", "robot-control-board.jpg"],
             ["Group chat & notes", "/notes#friends", "school-friends.jpg"],
           ].map(([label, href, image], i) => (
             <a className="ledger-row" key={href} href={href}>
@@ -118,9 +123,9 @@ export default function Home() {
         <h2 className="deck-title">Everyday <em>frames</em></h2>
         <section className="candid-deck" aria-label="Everyday photographs">
           {[
-            ["library-friend.jpg", "At the library"],
+            ["library-friend.jpg", "With Andrea at Yale’s library"],
             ["cooking.jpg", "In the kitchen"],
-            ["asb-outdoor-setup.jpg", "Outdoor setup"],
+            ["costco-plushie.jpg", "Costco find (didn’t buy it)"],
             ["ride-trees.jpg", "Along the ride"],
             ["tennis-court.jpg", "Evening practice"],
           ].map(([src, caption], i) => (

@@ -72,7 +72,6 @@ export default function WorkPage() {
             alt="Flooded rice paddies reflecting clouds beneath power lines along the field-study horizon."
           />
         </SpreadHeading>
-
         <WorkStatStage />
 
         <section className="seasons-plain" aria-label="Seasons and milestones">
@@ -120,14 +119,27 @@ export default function WorkPage() {
           <header>
             <small>2022–2026</small>
             <h2>Experience &amp; development</h2>
-            <JournalPhoto photo={photos.camera[0]} />
+            <JournalPhoto
+              photo={{
+                src: "/media/work-experience-ray.webp",
+                alt: "Ray looking back with a smile along a Shanghai street.",
+                caption: "Out in Shanghai.",
+                width: 1024,
+                height: 768,
+              }}
+            />
           </header>
           <div className="milestones">
             {[
               [
+                "ecosoc",
+                "ECOSOC Youth Forum 2026",
+                "Presented on water data equality, interoperability, and decentralized sensing—connecting my kirigami robot, low-cost drones, and edge computing to three governance proposals: a UNEP Global Decentralized Monitoring Standard (2030), an ISO/ITU Open Water Quality Data Protocol (2027), and a UNECE transboundary data-sharing compact.",
+              ],
+              [
                 "asb-events",
                 "ASB President",
-                "2026 · From Secretariat to Vice President and President.",
+                "Grade 9 Secretariat · Grade 10 Vice President (behind-the-scenes: NYP, SSBS Portrait, Fem Week, Charity Fair) · Grade 11 President (Welcome Party, Summer Bash, Club Fair, Fem Week, Charity Fair) · Grade 12 documentation & handoff.",
               ],
               [
                 "club-activities",
@@ -142,7 +154,7 @@ export default function WorkPage() {
               [
                 "greener-future",
                 "Students for a Greener Future",
-                "Shanghai chapter grew to more than 100 students.",
+                "Chapter President (connected through Terry from YYGS). Shanghai chapter grew to more than 100 students; advocated for Plastic Free July, energy-saving initiatives, and river-cleaning advocacy.",
               ],
               [
                 "capstone",

@@ -13,6 +13,24 @@ export const personalGalleries = {
     photo("welcome-team.webp", "The Welcome Party team.", 1440, 960),
     photo("welcome-setup.webp", "Setting up the gym.", 1440, 1080),
     photo("welcome-desk.webp", "Wristbands around the table.", 1080, 1440),
+    photo(
+      "asb-summer-bash-1.jpg",
+      "ASB Summer Bash water fight by the track.",
+      1600,
+      1200,
+    ),
+    photo(
+      "asb-summer-bash-2.jpg",
+      "Mid-splash during the ASB Summer Bash.",
+      1600,
+      1200,
+    ),
+    photo(
+      "asb-summer-bash-3.jpg",
+      "Refilling blasters and shields between rounds at Summer Bash.",
+      1600,
+      1200,
+    ),
   ],
   genius: [
     photo(
@@ -98,18 +116,42 @@ export const personalGalleries = {
   ],
   yygs: [
     photo(
-      "yygs-tower-friends.jpg",
-      "With friends on campus at dusk.",
-      1800,
-      1350,
+      "yygs-pierson.webp",
+      "Pierson College, where I lived during YYGS.",
+      1200,
+      1600,
     ),
-    photo("yygs-reading.webp", "Inside the library at Yale.", 1275, 1700),
-    photo("yygs-gallery.webp", "A visit to the gallery.", 1275, 1700),
+    photo(
+      "yygs-group.jpg",
+      "With my YYGS capstone group after presenting.",
+      1600,
+      900,
+    ),
     photo(
       "yygs-group-session.webp",
-      "Together during the summer program.",
+      "With my YYGS family at the gallery.",
       1700,
       1275,
+    ),
+    photo("yygs-reading.webp", "Inside the library at Yale.", 1275, 1700),
+    photo(
+      "yygs-last-night-friends.webp",
+      "Last night at YYGS with a friend.",
+      1600,
+      1200,
+    ),
+    photo(
+      "yygs-departure.webp",
+      "Departure day at Yale with Andrea—we toured almost every spot, and I was on the verge of crying.",
+      1600,
+      1200,
+    ),
+    photo("yygs-gallery.webp", "A visit to the gallery.", 1275, 1700),
+    photo(
+      "yygs-terry.webp",
+      "With Terry at Yale—who later connected me to Students for a Greener Future.",
+      1200,
+      1600,
     ),
   ],
   erhu: [
@@ -149,6 +191,12 @@ export const personalGalleries = {
       1800,
       1426,
     ),
+    photo(
+      "kirigami-go-photoshoot.jpg",
+      "Photographing the kirigami robot outdoors by the water for GENIUS Olympiad.",
+      594,
+      468,
+    ),
   ],
   tennis: [
     photo("tennis-evening-action.jpg", "Playing after dark.", 1800, 1350),
@@ -159,5 +207,117 @@ export const personalGalleries = {
       1275,
     ),
     photo("tennis-court-day.webp", "Waiting for the next ball.", 1275, 1700),
+  ],
+  waterChemistry: [
+    photo(
+      "es-cod-tubes.webp",
+      "Colorimetric test tubes from the COD, BOD, and DO lab experiment.",
+      1400,
+      1050,
+    ),
+    photo(
+      "es-do-bottle.webp",
+      "Dissolved oxygen (DO) reagent sample in the environmental science lab.",
+      1050,
+      1400,
+    ),
+    photo(
+      "es-bod-titration.webp",
+      "Titration flask during water-quality analysis for COD, BOD, and DO.",
+      1050,
+      1400,
+    ),
+  ],
+  trips: [
+    photo(
+      "trip-street.webp",
+      "Looking back along a brick street on a trip.",
+      768,
+      1024,
+    ),
+    photo(
+      "trip-ferry.webp",
+      "Looking out the ferry window over the water.",
+      767,
+      1024,
+    ),
+    photo(
+      "trip-friends.webp",
+      "Out exploring with friends.",
+      1024,
+      768,
+    ),
+    photo(
+      "trip-headphones.webp",
+      "Headphones perched on top between stops.",
+      768,
+      1024,
+    ),
+    photo(
+      "costco-plushie-lift.jpg",
+      "Found a giant dinosaur at Costco—didn’t buy it, still love them.",
+      1200,
+      1600,
+    ),
+  ],
+  waic: [
+    photo(
+      "waic-pipe-robot.webp",
+      "An articulated pipe-inspection robot for CH4 leak detection at WAIC.",
+      1400,
+      1306,
+    ),
+    photo(
+      "waic-npu-rack.webp",
+      "Liquid-cooled NPU compute rack on display at WAIC.",
+      1050,
+      1400,
+    ),
+    photo(
+      "waic-kuae-booth.webp",
+      "AI compute cluster booth on the WAIC floor.",
+      1400,
+      1050,
+    ),
+    photo(
+      "waic-hall.webp",
+      "Looking across the main WAIC exhibition hall.",
+      1400,
+      1050,
+    ),
+  ],
+  cars: [
+    photo(
+      "ioniq-drivetrain.jpg",
+      "Looking over the IONIQ 5 N electric drive unit and inverter cutaway.",
+      1600,
+      1200,
+    ),
+    photo(
+      "ioniq-suspension.jpg",
+      "Inspecting the electronic controlled suspension and brake assembly.",
+      1200,
+      1600,
+    ),
+    photo(
+      "ioniq-sim-driving.jpg",
+      "First time “driving” on the IONIQ sim rig—crashing out is half the fun.",
+      1600,
+      1200,
+    ),
+  ],
+  ecosoc: [
+    photo(
+      "ecosoc-presentation.jpg",
+      "Presenting the decentralized edge-computing water monitoring framework for ECOSOC Youth Forum 2026.",
+      1600,
+      1200,
+    ),
+    photo(
+      "ecosoc-mic-prep.jpg",
+      "Getting mic’d up before the ECOSOC Youth Forum 2026 presentation.",
+      1600,
+      1200,
+    ),
   ],
 } satisfies Record<string, readonly GalleryPhoto[]>;
