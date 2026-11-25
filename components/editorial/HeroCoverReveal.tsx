@@ -1,14 +1,13 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 const NODES = 6;
 const SPEEDS = [0.28, 0.21, 0.16, 0.12, 0.09, 0.07];
 const RADII = [250, 215, 180, 150, 120, 95];
 
 export function HeroCoverReveal() {
-  const ref = useRef<HTMLButtonElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const spanRef = useRef<HTMLSpanElement>(null);
-  const [peek, setPeek] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -89,7 +88,6 @@ export function HeroCoverReveal() {
       timer = window.setTimeout(hide, 950);
     }
 
-    // Subtle scroll-linked hero parallax
     const section = el.closest<HTMLElement>(".portrait-cover");
     let scrollFrame = 0;
     function updateScroll() {
@@ -126,21 +124,11 @@ export function HeroCoverReveal() {
   }, []);
 
   return (
-    <button
-      ref={ref}
-      type="button"
-      className="hero-peek"
-      aria-label="Peek at alternate portrait"
-      aria-pressed={peek}
-      onClick={() => setPeek((prev) => !prev)}
-    >
+    <div ref={ref} className="hero-peek" aria-hidden="true">
       <span ref={spanRef}>
-        <img
-          src="/media/ray-portrait.webp"
-          alt="Alternate smiling portrait of Ray"
-        />
+        <img src="/media/ray-portrait.webp" alt="" />
       </span>
-    </button>
+    </div>
   );
 }
 

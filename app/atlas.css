@@ -1806,10 +1806,9 @@ html:has(dialog[open]) {
 .atlas {--pine:#74b49b;font-variant-numeric:tabular-nums;font-feature-settings:"zero" 0}
 .atlas small,.work-stats b,.atlas summary {font-feature-settings:"zero" 0;font-variant-numeric:tabular-nums}
 .river-break {width:100%;height:clamp(180px,30vw,480px);object-fit:cover}
-.hero-peek {position:absolute;inset:0;background:transparent;border:0;padding:0;z-index:1;cursor:pointer}
+.hero-peek {position:absolute;inset:0;background:transparent;border:0;padding:0;z-index:1;cursor:default}
 .hero-peek img {position:absolute;top:calc(var(--cover-top) + var(--cover-title)*.56);left:0;right:0;bottom:0;width:100%;height:calc(100% - var(--cover-top) - var(--cover-title)*.56);object-fit:contain;object-position:center bottom;transform:translateY(calc(var(--hero-p,0) * 24px)) scale(calc(1 + var(--hero-p,0) * 0.035));transform-origin:center bottom;will-change:transform}
 .hero-peek>span{position:absolute;inset:0;opacity:0;transition:opacity 240ms ease}
-.hero-peek[aria-pressed=true]>span {opacity:1 !important;-webkit-mask-image:none !important;mask-image:none !important}
 .portrait-cover:has(.hero-peek) {isolation:isolate}
 .portrait-cover .river-hud{pointer-events:none;z-index:3}
 .artifact-frame{border:1px solid #f4f3ee1f;border-radius:12px}
@@ -2137,17 +2136,18 @@ button.ledger-row{width:100%;text-align:left;cursor:pointer}.motto{background:#1
   text-align: center;
   color: #f4f3ee;
   text-decoration: none;
-  z-index: 2;
+  margin-bottom: -36px;
+  z-index: 3;
 }
 .closing-card .footer-sig-overlap {
-  width: clamp(120px, 14vw, 190px);
-  margin-bottom: -24px;
+  width: clamp(128px, 15vw, 200px);
+  margin-bottom: -26px;
   position: relative;
-  z-index: 3;
+  z-index: 4;
 }
 .closing-card .footer-signature strong {
   display: block;
-  font: 700 clamp(2.1rem, 4.8vw, 4.4rem) / 0.92 var(--font-display);
+  font: 700 clamp(2.2rem, 5vw, 4.6rem) / 0.92 var(--font-display);
   letter-spacing: -0.03em;
   text-transform: uppercase;
 }
@@ -2158,8 +2158,10 @@ button.ledger-row{width:100%;text-align:left;cursor:pointer}.motto{background:#1
 .closing-card .footer-bust {
   grid-column: 1;
   grid-row: 2;
-  width: clamp(200px, 21vw, 300px);
-  margin-top: 8px;
+  position: relative;
+  z-index: 2;
+  width: clamp(220px, 23vw, 320px);
+  margin-top: 0;
   overflow: visible;
 }
 .closing-card .footer-bust img {
