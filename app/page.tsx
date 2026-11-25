@@ -2,11 +2,16 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { RollingText } from "@/components/layout/rolling-text";
 import { Signature } from "@/components/layout/signature";
-import { HeroCoverReveal, DeckMotion } from "@/components/editorial/HeroCoverReveal";
+import {
+  HeroCoverReveal,
+  DeckMotion,
+} from "@/components/editorial/HeroCoverReveal";
 import { ShanghaiTemp } from "@/components/editorial/ShanghaiTemp";
+import { SignatureScrollStage } from "@/components/editorial/SignatureScrollStage";
+
 export default function Home() {
   return (
-    <div className="atlas">
+    <div className="atlas home-canvas">
       <SiteHeader />
       <main id="main-content" tabIndex={-1}>
         <section className="river portrait-cover">
@@ -32,14 +37,15 @@ export default function Home() {
           </p>
           <div>
             <a href="/off-track">
-              <RollingText>Off Track</RollingText>
+              <RollingText>After Hours</RollingText>
             </a>
-            <a href="/work">
-              <RollingText>Work</RollingText>
+            <a href="/work" className="pine-pill">
+              <RollingText>Field Work ↗</RollingText>
             </a>
           </div>
         </div>
-        <img className="river-break" src="/media/water-independent-river.jpg" alt="River survey landscape" />
+        <SignatureScrollStage />
+        <img className="river-break" src="/media/home-field-break.webp" alt="Golden-green rice fields lined by pine trees under a clear sky." />
         <section className="artifact-band">
           <h2>
             Things in <em>motion</em>
@@ -107,7 +113,12 @@ export default function Home() {
               <img src={"/media/" + image} alt="" loading="lazy" />
             </a>
           ))}
-          <Signature className="scroll-stroke" />
+          <div className="build-preview-foot">
+            <Signature className="scroll-stroke" />
+            <a className="pine-pill" href="/work">
+              <RollingText>View Field Work ↗</RollingText>
+            </a>
+          </div>
         </section>
         <h2 className="deck-title">Everyday <em>frames</em></h2>
         <section className="candid-deck" aria-label="Everyday photographs">

@@ -1,29 +1,165 @@
 "use client";
-import {useEffect,useRef,useState} from "react";
-export function HeroCoverReveal(){
- const ref=useRef<HTMLButtonElement>(null),[peek,setPeek]=useState(false);
- useEffect(()=>{const el=ref.current;if(!el)return;
- const circles=Array.from(el.querySelectorAll("circle"));
- const radii=[150,112,78,52];
- let x=0,y=0,scale=0,target=0,frame=0,timer=0;
- const points=circles.map(()=>({x:0,y:0}));
- function draw(){scale+=(target-scale)*.14;
- points.forEach((p,i)=>{const goal=i?points[i-1]:{x,y};const ease=i===0?.24:.18;p.x+=(goal.x-p.x)*ease;p.y+=(goal.y-p.y)*ease;
- circles[i].setAttribute("cx",String(p.x));circles[i].setAttribute("cy",String(p.y));circles[i].setAttribute("r",String(radii[i]*scale))});
- if(target||scale>.005)frame=requestAnimationFrame(draw);else frame=0}
- function hide(){target=0}
- function move(e:PointerEvent){if(e.pointerType!=="mouse"||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
- const box=el!.getBoundingClientRect();x=e.clientX-box.left;y=e.clientY-box.top;
- if(!frame){points.forEach(p=>{p.x=x;p.y=y})}target=1;if(!frame)frame=requestAnimationFrame(draw);clearTimeout(timer);timer=window.setTimeout(hide,900);
- el!.style.setProperty("--shift",((x/box.width-.5)*6)+"px")}
- el.addEventListener("pointermove",move);el.addEventListener("pointerleave",hide);
- return ()=>{el.removeEventListener("pointermove",move);el.removeEventListener("pointerleave",hide);clearTimeout(timer);cancelAnimationFrame(frame)}
- },[]);
- return <button ref={ref} type="button" className="hero-peek" aria-label={peek?"Show casual portrait of Ray":"Reveal formal portrait of Ray"} aria-pressed={peek} onClick={()=>setPeek(!peek)}><svg width="0" height="0" aria-hidden="true"><defs><clipPath id="portrait-lens">{[1,2,3,4].map(i=><circle key={i} r="0"/>)}</clipPath></defs></svg><span><img src="/media/ray-portrait.webp" alt="Formal portrait of Ray in a black suit and patterned tie holding an iPad"/></span><small className="hero-cue" aria-hidden="true">{peek?"Formal · Tap to reset":"Hover or tap · Formal"}</small></button>
+import { useEffect, useRef } from "react";
+
+const NODES = 6;
+const SPEEDS = [0.28, 0.21, 0.16, 0.12, 0.09, 0.07];
+const RADII = [250, 215, 180, 150, 120, 95];
+
+export function HeroCoverReveal() {
+  const ref = useRef<HTMLDivElement>(null);
+  const spanRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    const span = spanRef.current;
+    if (!el || !span) return;
+
+    let tx = 0;
+    let ty = 0;
+    let scale = 0;
+    let target = 0;
+    let frame = 0;
+    let timer = 0;
+    const pts = Array.from({ length: NODES }, () => ({ x: 0, y: 0 }));
+
+    function renderMask() {
+      if (scale <= 0.008) {
+        span!.style.opacity = "0";
+        span!.style.webkitMaskImage = "none";
+        span!.style.maskImage = "none";
+        return;
+      }
+      const layers = pts
+        .map((p, i) => {
+          const r = Math.round(RADII[i] * scale);
+          return `radial-gradient(circle ${r}px at ${p.x.toFixed(1)}px ${p.y.toFixed(1)}px, #000 0%, #000 54%, transparent 100%)`;
+        })
+        .join(", ");
+      span!.style.opacity = Math.min(1, scale * 1.15).toFixed(3);
+      span!.style.webkitMaskImage = layers;
+      span!.style.maskImage = layers;
+    }
+
+    function draw() {
+      scale += (target - scale) * 0.13;
+      for (let i = 0; i < NODES; i++) {
+        const goal = i === 0 ? { x: tx, y: ty } : pts[i - 1];
+        pts[i].x += (goal.x - pts[i].x) * SPEEDS[i];
+        pts[i].y += (goal.y - pts[i].y) * SPEEDS[i];
+      }
+      renderMask();
+      if (target || scale > 0.008) {
+        frame = requestAnimationFrame(draw);
+      } else {
+        scale = 0;
+        renderMask();
+        frame = 0;
+      }
+    }
+
+    function hide() {
+      target = 0;
+      if (!frame && scale > 0.008) {
+        frame = requestAnimationFrame(draw);
+      }
+    }
+
+    function move(e: PointerEvent) {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+      }
+      const box = el!.getBoundingClientRect();
+      tx = e.clientX - box.left;
+      ty = e.clientY - box.top;
+      if (!frame && scale < 0.01) {
+        pts.forEach((p) => {
+          p.x = tx;
+          p.y = ty;
+        });
+      }
+      target = 1;
+      if (!frame) {
+        frame = requestAnimationFrame(draw);
+      }
+      clearTimeout(timer);
+      timer = window.setTimeout(hide, e.pointerType === "touch" ? 700 : 950);
+    }
+
+    const section = el.closest<HTMLElement>(".portrait-cover");
+    let scrollFrame = 0;
+    function updateScroll() {
+      scrollFrame = 0;
+      if (
+        !section ||
+        matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        return;
+      }
+      const rect = section.getBoundingClientRect();
+      const progress = Math.max(
+        0,
+        Math.min(1, -rect.top / Math.max(1, rect.height)),
+      );
+      section.style.setProperty("--hero-p", progress.toFixed(4));
+    }
+    function queueScroll() {
+      if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScroll);
+    }
+    updateScroll();
+
+    el.addEventListener("pointerdown", move);
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerup", hide);
+    el.addEventListener("pointercancel", hide);
+    el.addEventListener("pointerleave", hide);
+    addEventListener("scroll", queueScroll, { passive: true });
+    return () => {
+      el.removeEventListener("pointerdown", move);
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerup", hide);
+      el.removeEventListener("pointercancel", hide);
+      el.removeEventListener("pointerleave", hide);
+      removeEventListener("scroll", queueScroll);
+      clearTimeout(timer);
+      cancelAnimationFrame(frame);
+      cancelAnimationFrame(scrollFrame);
+    };
+  }, []);
+
+  return (
+    <div ref={ref} className="hero-peek" aria-hidden="true">
+      <span ref={spanRef}>
+        <img src="/media/ray-portrait.webp" alt="" />
+      </span>
+    </div>
+  );
 }
-export function DeckMotion(){
- useEffect(()=>{const deck=document.querySelector<HTMLElement>(".candid-deck");if(!deck)return;
- let frame=0;function draw(){frame=0;const box=deck!.getBoundingClientRect();const p=Math.max(0,Math.min(1,(innerHeight-box.top)/(innerHeight*.75)));deck!.style.setProperty("--fan",String(p))}
- function queue(){if(!frame)frame=requestAnimationFrame(draw)}draw();addEventListener("scroll",queue,{passive:true});addEventListener("resize",queue);
- return ()=>{cancelAnimationFrame(frame);removeEventListener("scroll",queue);removeEventListener("resize",queue)}},[]);return null
+
+export function DeckMotion() {
+  useEffect(() => {
+    const deck = document.querySelector<HTMLElement>(".candid-deck");
+    if (!deck) return;
+    let frame = 0;
+    function draw() {
+      frame = 0;
+      const box = deck!.getBoundingClientRect();
+      const p = Math.max(
+        0,
+        Math.min(1, (innerHeight - box.top) / (innerHeight * 0.75)),
+      );
+      deck!.style.setProperty("--fan", String(p));
+    }
+    function queue() {
+      if (!frame) frame = requestAnimationFrame(draw);
+    }
+    draw();
+    addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", queue);
+    return () => {
+      cancelAnimationFrame(frame);
+      removeEventListener("scroll", queue);
+      removeEventListener("resize", queue);
+    };
+  }, []);
+  return null;
 }
