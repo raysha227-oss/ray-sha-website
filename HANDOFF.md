@@ -112,8 +112,8 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/paintings/sun-yat-sen-mausoleum-in-pines-preview.webp` — /off-track/paintings
 - `media/paintings/sun-yat-sen-mausoleum-in-pines.webp` — /off-track/paintings
 - `media/pastry-tray.jpg` — /off-track
-- `media/pesticide-field-paddy.jpg` — /
-- `media/pesticide-filter-prep.jpg` — /
+- `media/pesticide-air-samplers.jpg` — /
+- `media/pesticide-drone-flight.jpg` — /
 - `media/ppmt-argument.webp` — /work
 - `media/ppmt-break.webp` — /work
 - `media/ppmt-gym.webp` — /work
@@ -420,8 +420,8 @@ Identical file contents across source folders are stored once. Paths below are r
 - `Allowed info/websitw/IMG_2584.JPG`
 - `Allowed info/websitw/IMG_2625.JPG`
 - `Allowed info/websitw/IMG_2626.JPG`
-- `Pesticide fieldwork/IMG_1948.HEIC`
-- `Pesticide fieldwork/IMG_8515.HEIC`
+- `Pesticide fieldwork/IMG_9158.HEIC`
+- `Pesticide fieldwork/IMG_9183.HEIC`
 - `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/Current Devices+problems/JX4A9593.JPG`
 - `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/Current Devices+problems/JX4A9594.JPG`
 - `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/Current Devices+problems/JX4A9595.JPG`

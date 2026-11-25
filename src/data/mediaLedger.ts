@@ -246,10 +246,10 @@ export const mediaLedger = {
   "media/pastry-tray.jpg": [
     "/off-track"
   ],
-  "media/pesticide-field-paddy.jpg": [
+  "media/pesticide-air-samplers.jpg": [
     "/"
   ],
-  "media/pesticide-filter-prep.jpg": [
+  "media/pesticide-drone-flight.jpg": [
     "/"
   ],
   "media/ppmt-argument.webp": [
