@@ -1,5 +1,6 @@
-import {BuildSpecs} from "@/components/editorial/BuildSpecs";
-import {BlockWipeReveal} from "@/components/editorial/BlockWipeReveal";
+import { BuildSpecs } from "@/components/editorial/BuildSpecs";
+import { KineticManifesto } from "@/components/editorial/KineticManifesto";
+import { WorkStatStage } from "@/components/editorial/WorkStatStage";
 
 import { galleries } from "@/content/galleries";
 import { SpreadHeading } from "@/components/editorial/spread-heading";
@@ -23,20 +24,9 @@ export default function WorkPage() {
         <SpreadHeading first="Selected" last="work">
           <img className="index-banner" src="/media/robot-assembly.jpg" alt="The kirigami robot in the field." />
         </SpreadHeading>
-        <div className="work-stats">
-          {[
-            ["03", "Core builds"],
-            ["14", "Field tests"],
-            ["26", "Published articles"],
-          ].map(([n, label]) => (
-            <div key={label}>
-              <b>{n}</b>
-              <small>{label}</small>
-            </div>
-          ))}
-        </div>
-        <BuildSpecs/>
-        <section className="motto"><BlockWipeReveal><small>Design premise // Systems &amp; friction</small><blockquote>Technology is not a magic wand to fix politics. But by designing correct systems that are cheaper/easier, we lower the economic friction of doing the right thing.</blockquote></BlockWipeReveal></section>
+        <WorkStatStage />
+        <BuildSpecs />
+        <KineticManifesto />
         <section className="experience"><header><small>2022–2026</small><h2>Experience &amp; development</h2><JournalPhoto photo={photos.camera[0]}/></header><div className="milestones">{[
           ["asb-events","ASB President","2026 · From Secretariat to Vice President and President."],
           ["club-activities","E# Environmental Club","Four rivers sampled and 22 classrooms audited."],

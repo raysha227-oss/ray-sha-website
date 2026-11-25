@@ -28,9 +28,9 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/cooking.jpg` — /
 - `media/cover-ray.webp` — /
 - `media/cycling-portrait.jpg` — /about
-- `media/eclub-field-setup.jpg` — available
+- `media/eclub-field-setup.jpg` — /work
 - `media/eclub-field-team.jpg` — available
-- `media/eclub-research-presentation.jpg` — available
+- `media/eclub-research-presentation.jpg` — /work
 - `media/eclub-team-meeting.jpg` — available
 - `media/econ-on-the-road.jpg` — available
 - `media/econ-outside.jpg` — available
@@ -72,7 +72,7 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/labnotes-25.jpg` — available
 - `media/library-friend.jpg` — /
 - `media/mobile-array.jpg` — available
-- `media/mock-trial-argument.jpg` — available
+- `media/mock-trial-argument.jpg` — /work
 - `media/mock-trial-friends.jpg` — available
 - `media/mock-trial-preparation.jpg` — /work
 - `media/mock-trial-speaking.jpg` — /work
@@ -121,7 +121,7 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/ppmt-gym.webp` — /work
 - `media/ppmt-prep.webp` — /work
 - `media/ppmt-speaker.webp` — /work
-- `media/ppmt-team.webp` — available
+- `media/ppmt-team.webp` — /work
 - `media/ray-portrait.webp` — /
 - `media/rice-fieldwork.jpg` — /work/pesticide-dispersion
 - `media/ride-bridge.jpg` — /off-track
@@ -132,10 +132,10 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/robot-pumps.jpg` — available
 - `media/robot-wiring.jpg` — /
 - `media/sample-vials.jpg` — /work/pesticide-dispersion
-- `media/sampler-0.jpg` — available
+- `media/sampler-0.jpg` — /work
 - `media/sampler-1.jpg` — available
 - `media/sampler-2.jpg` — available
-- `media/sampler-4.jpg` — available
+- `media/sampler-4.jpg` — /work
 - `media/school-curtain-call.webp` — /off-track
 - `media/school-friends.jpg` — /
 - `media/school-hosts.webp` — /about
@@ -148,9 +148,9 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/semt-speaking.webp` — /work
 - `media/semt-table.webp` — /work
 - `media/sensor-component.jpg` — available
-- `media/sensors-11.jpg` — available
+- `media/sensors-11.jpg` — /work
 - `media/sensors-12.jpg` — /work/sensor-array
-- `media/sensors-13.jpg` — available
+- `media/sensors-13.jpg` — /work
 - `media/sensors-14.jpg` — available
 - `media/sensors-15.jpg` — available
 - `media/sensors-16.jpg` — available
@@ -164,7 +164,7 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/tennis-wide.jpg` — available
 - `media/tennis.jpg` — available
 - `media/tv-camera-work.jpg` — /work
-- `media/tv-filming-close.jpg` — available
+- `media/tv-filming-close.jpg` — /work
 - `media/tv-filming-wide.jpg` — /
 - `media/water-independent-field.jpg` — available
 - `media/water-independent-meter.jpg` — available
@@ -177,7 +177,7 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/water-walk.jpg` — available
 - `media/welcome-bracelets.jpg` — /
 - `media/welcome-desk.webp` — /work
-- `media/welcome-lights.webp` — available
+- `media/welcome-lights.webp` — /work
 - `media/welcome-selfie.jpg` — /work
 - `media/welcome-setup.webp` — /work
 - `media/welcome-team.webp` — /work, global menu
