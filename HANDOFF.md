@@ -67,6 +67,8 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/kirigami-pet-pattern.jpg` — /work/kirigami
 - `media/kirigami-pet-result.jpg` — /work
 - `media/kirigami-prototype.jpg` — /
+- `media/kirigami-shell-assembly.webp` — /work
+- `media/kirigami-shell-trim.webp` — /work/kirigami
 - `media/kitchen-pastries.jpg` — /off-track
 - `media/labnotes-18.jpg` — available
 - `media/labnotes-20.jpg` — available
@@ -129,7 +131,7 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/ride-bridge.jpg` — /off-track
 - `media/ride-trees.jpg` — /
 - `media/ride-water.jpg` — /off-track
-- `media/robot-assembly.jpg` — /work
+- `media/robot-assembly.jpg` — available
 - `media/robot-control-board.jpg` — /, global menu
 - `media/robot-pumps.jpg` — available
 - `media/robot-wiring.jpg` — /

@@ -68,8 +68,8 @@ export default function WorkPage() {
         <SpreadHeading first="Field" last="work">
           <img
             className="index-banner"
-            src="/media/robot-assembly.jpg"
-            alt="The kirigami robot in the field."
+            src="/media/kirigami-shell-assembly.webp"
+            alt="Ray Sha assembling the laser-cut PET kirigami shell at the workbench."
           />
         </SpreadHeading>
 
