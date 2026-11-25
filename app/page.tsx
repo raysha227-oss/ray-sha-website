@@ -103,7 +103,7 @@ export default function Home() {
               "pesticide-sampler-check.jpg",
             ],
             ["Hosting & ASB", "/work#asb-events", "asb-backstage-team.jpg"],
-            ["Kirigami robot", "/work/kirigami", "robot-control-board.jpg"],
+            ["Kirigami robot", "/work/kirigami", "kirigami-pet-body.jpg"],
             ["Group chat & notes", "/notes#friends", "school-friends.jpg"],
           ].map(([label, href, image], i) => (
             <a className="ledger-row" key={href} href={href}>

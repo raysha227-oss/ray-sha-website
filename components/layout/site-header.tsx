@@ -16,13 +16,15 @@ const frames = [
   "cooking-kitchen.jpg",
   "welcome-team.webp",
 ];
+const linkToFrame = [0, 1, 2, 3, 0];
 export function SiteHeader({ active = "Home" }: { active?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [highlight, setHighlight] = useState(-1);
   return (
     <header className="mast">
       <a href="/" className="wordmark" aria-label="Ray Sha home">
-        Ray <b>Sha</b>
+        <span>Ray</span>
+        <b>Sha</b>
       </a>
       <RayMark className="mast-signature" />
       <div className="mast-tools">
@@ -42,7 +44,8 @@ export function SiteHeader({ active = "Home" }: { active?: string }) {
       >
         <div className="menu-top">
           <span className="wordmark">
-            Ray <b>Sha</b>
+            <span>Ray</span>
+            <b>Sha</b>
           </span>
           <Signature className="menu-signature" />
           <button className="menu-key" onClick={() => dialog.current?.close()}>
@@ -53,13 +56,17 @@ export function SiteHeader({ active = "Home" }: { active?: string }) {
         <div className="menu-body">
           <div className="menu-photos" aria-hidden="true">
             {frames.map((f, i) => (
-              <img
+              <div
                 key={f}
-                src={"/media/" + f}
-                alt=""
-                loading="lazy"
-                className={highlight === i ? "lit" : ""}
-              />
+                className={highlight === i ? "menu-photo-slot lit" : "menu-photo-slot"}
+              >
+                <img
+                  src={"/media/" + f}
+                  alt=""
+                  loading="lazy"
+                  className={highlight === i ? "lit" : ""}
+                />
+              </div>
             ))}
           </div>
           <nav
@@ -76,8 +83,8 @@ export function SiteHeader({ active = "Home" }: { active?: string }) {
                 key={name}
                 href={href}
                 aria-current={name === active ? "page" : undefined}
-                onMouseEnter={() => setHighlight(i - 1)}
-                onFocus={() => setHighlight(i - 1)}
+                onMouseEnter={() => setHighlight(linkToFrame[i])}
+                onFocus={() => setHighlight(linkToFrame[i])}
                 onClick={() => dialog.current?.close()}
               >
                 <small aria-hidden="true">0{i + 1}</small>

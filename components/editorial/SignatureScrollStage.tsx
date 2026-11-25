@@ -92,8 +92,8 @@ export function SignatureScrollStage() {
         <div className="sig-center">
           <div className="sig-photo-wrap">
             <img
-              src="/media/home-note-ray.webp"
-              alt="Monochrome portrait of Ray Sha"
+              src="/media/tv-filming-wide.jpg"
+              alt="Ray filming with a cinema camera on campus"
               loading="lazy"
             />
           </div>

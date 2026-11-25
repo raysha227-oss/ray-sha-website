@@ -129,48 +129,69 @@ export default function WorkPage() {
               }}
             />
           </header>
-          <div className="milestones">
+          <div className="milestones-accordion">
             {[
               [
                 "ecosoc",
+                "2026",
                 "ECOSOC Youth Forum 2026",
+                "UN Governance & Water Data",
                 "Presented on water data equality, interoperability, and decentralized sensing—connecting my kirigami robot, low-cost drones, and edge computing to three governance proposals: a UNEP Global Decentralized Monitoring Standard (2030), an ISO/ITU Open Water Quality Data Protocol (2027), and a UNECE transboundary data-sharing compact.",
               ],
               [
                 "asb-events",
+                "2023–2026",
                 "ASB President",
+                "Student Government",
                 "Grade 9 Secretariat · Grade 10 Vice President (behind-the-scenes: NYP, SSBS Portrait, Fem Week, Charity Fair) · Grade 11 President (Welcome Party, Summer Bash, Club Fair, Fem Week, Charity Fair) · Grade 12 documentation & handoff.",
               ],
               [
                 "club-activities",
+                "2024–2026",
                 "E# Environmental Club",
-                "Four rivers sampled and 22 classrooms audited.",
+                "Field Audits",
+                "Four rivers sampled and 22 classrooms audited across campus energy and water monitoring drives.",
               ],
               [
                 "school-media",
+                "2023–2025",
                 "School TV & Portrait",
-                "26 articles over two years. Co-founded Portrait.",
+                "Editorial & Video",
+                "26 articles published over two years. Co-founded SSBS Portrait and led campus video production.",
               ],
               [
                 "greener-future",
+                "2025–2026",
                 "Students for a Greener Future",
+                "Shanghai Chapter",
                 "Chapter President (connected through Terry from YYGS). Shanghai chapter grew to more than 100 students; advocated for Plastic Free July, energy-saving initiatives, and river-cleaning advocacy.",
               ],
               [
                 "capstone",
-                "YYGS capstone lead",
-                "2025 · Four-person science and technology capstone.",
+                "2025",
+                "YYGS Capstone Lead",
+                "Yale IST",
+                "Four-person Innovations in Science & Technology capstone at Yale Young Global Scholars.",
               ],
               [
                 "debate",
-                "Debate & mock trial",
-                "2023–2025 · HMUN Best Large Delegation, Oxford BP 4th Speaker, SEMT Champion.",
+                "2023–2025",
+                "Debate & Mock Trial",
+                "Competitions",
+                "HMUN Best Large Delegation, Oxford BP 4th Speaker, SEMT Champion, ILMUN & WEMUN Honorable Mention.",
               ],
-            ].map(([id, title, detail]) => (
-              <article id={id} key={id}>
-                <h3>{title}</h3>
-                <p>{detail}</p>
-              </article>
+            ].map(([id, year, title, scope, detail]) => (
+              <details id={id} key={id} className="work-detail-row">
+                <summary>
+                  <small>{year}</small>
+                  <strong>{title}</strong>
+                  <span className="detail-plus" aria-hidden="true">+</span>
+                </summary>
+                <div className="work-detail-body">
+                  <span className="work-detail-scope">{scope}</span>
+                  <p>{detail}</p>
+                </div>
+              </details>
             ))}
           </div>
         </section>

@@ -2,70 +2,165 @@
 import { useEffect, useRef } from "react";
 import { Signature } from "@/components/layout/signature";
 
-type ReelStop = {
-  chapter: string;
-  subtitle: string;
+type ScatterCard = {
+  id: string;
+  label: string;
+  tag: string;
   src: string;
   alt: string;
-  size: "large" | "compact" | "tall";
-  vAlign: "top" | "mid" | "bottom";
   href: string;
+  colStart: number;
+  colSpan: number;
+  offsetY: number;
+  ratio: "3/4" | "4/3" | "16/10";
+  speed: number;
+  tilt: number;
+  objPos?: string;
 };
 
-const REEL_STOPS: ReelStop[] = [
+// Deterministic seeded scatter across a 12-column editorial canvas.
+// Every photo is exclusively owned by /off-track and verified high-res.
+const SCATTER_CARDS: ScatterCard[] = [
   {
-    chapter: "By the river",
-    subtitle: "Evening rides along the water in Shanghai.",
+    id: "ride-water",
+    label: "By the river",
+    tag: "RIDES · SHANGHAI",
     src: "/media/ride-water.jpg",
-    alt: "Evening light on the river",
-    size: "tall",
-    vAlign: "mid",
+    alt: "Stopping by the water along a cycling route",
     href: "#cycling",
+    colStart: 1,
+    colSpan: 4,
+    offsetY: 0,
+    ratio: "3/4",
+    speed: -0.06,
+    tilt: -0.8,
   },
   {
-    chapter: "In the kitchen",
-    subtitle: "Checking the pastries and cooking together.",
-    src: "/media/kitchen-pastries.jpg",
-    alt: "Checking pastries in the kitchen",
-    size: "large",
-    vAlign: "top",
-    href: "#cooking",
-  },
-  {
-    chapter: "Cut & folded",
-    subtitle: "Kirigami structures and paper craft.",
-    src: "/media/kirigami-cut-structure.jpg",
-    alt: "Opened kirigami paper structure",
-    size: "compact",
-    vAlign: "bottom",
-    href: "#paper-craft",
-  },
-  {
-    chapter: "Erhu practice",
-    subtitle: "Three years playing erhu as an amateur.",
+    id: "erhu-bow",
+    label: "Erhu practice",
+    tag: "MUSIC · 3 YEARS",
     src: "/media/erhu-bow.webp",
     alt: "Drawing the bow across the erhu",
-    size: "large",
-    vAlign: "mid",
     href: "#music",
+    colStart: 6,
+    colSpan: 3,
+    offsetY: 64,
+    ratio: "3/4",
+    speed: 0.08,
+    tilt: 0.9,
+    objPos: "50% 20%",
   },
   {
-    chapter: "Onstage",
-    subtitle: "Hosting school events and curtain calls.",
+    id: "pastry-tray",
+    label: "In the kitchen",
+    tag: "COOKING",
+    src: "/media/pastry-tray.jpg",
+    alt: "Fresh pastries arranged on a baking tray",
+    href: "#cooking",
+    colStart: 10,
+    colSpan: 3,
+    offsetY: -18,
+    ratio: "3/4",
+    speed: -0.04,
+    tilt: -0.6,
+  },
+  {
+    id: "tennis-serve",
+    label: "Evening rally",
+    tag: "TENNIS",
+    src: "/media/tennis-serve.webp",
+    alt: "Tennis serve in motion on an outdoor court",
+    href: "#club-activities",
+    colStart: 2,
+    colSpan: 5,
+    offsetY: 28,
+    ratio: "4/3",
+    speed: 0.05,
+    tilt: 0.5,
+  },
+  {
+    id: "kirigami-go",
+    label: "Kirigami field shoot",
+    tag: "CRAFT & PHOTO",
+    src: "/media/kirigami-go-photoshoot.jpg",
+    alt: "Outdoor photoshoot of the kirigami robot",
+    href: "#photography",
+    colStart: 8,
+    colSpan: 4,
+    offsetY: -24,
+    ratio: "3/4",
+    speed: -0.07,
+    tilt: -0.7,
+  },
+  {
+    id: "biking-night",
+    label: "After dark",
+    tag: "RIDES",
+    src: "/media/biking-night.jpg",
+    alt: "Night cycling path under city trees",
+    href: "#cycling",
+    colStart: 1,
+    colSpan: 4,
+    offsetY: 16,
+    ratio: "4/3",
+    speed: -0.05,
+    tilt: 0.6,
+  },
+  {
+    id: "yygs-reading",
+    label: "Sterling reading room",
+    tag: "YALE · SUMMER 2025",
+    src: "/media/yygs-reading.webp",
+    alt: "Reading room at Yale during YYGS",
+    href: "#yygs",
+    colStart: 6,
+    colSpan: 3,
+    offsetY: -36,
+    ratio: "3/4",
+    speed: 0.09,
+    tilt: -0.9,
+  },
+  {
+    id: "school-curtain",
+    label: "Curtain call",
+    tag: "ONSTAGE",
     src: "/media/school-curtain-call.webp",
     alt: "Curtain call onstage with fellow students",
-    size: "compact",
-    vAlign: "top",
     href: "#asb-events",
+    colStart: 9,
+    colSpan: 4,
+    offsetY: 42,
+    ratio: "4/3",
+    speed: -0.05,
+    tilt: 0.7,
   },
   {
-    chapter: "Yale · Summer 2025",
-    subtitle: "Reading rooms and evenings out at YYGS.",
-    src: "/media/yygs-reading.webp",
-    alt: "Reading room at Yale",
-    size: "tall",
-    vAlign: "bottom",
-    href: "#yygs",
+    id: "ioniq-sim",
+    label: "Sim rig & drivetrain",
+    tag: "CARS",
+    src: "/media/ioniq-sim-driving.jpg",
+    alt: "Ray testing the IONIQ 5 N sim driving rig",
+    href: "#cars",
+    colStart: 2,
+    colSpan: 4,
+    offsetY: -12,
+    ratio: "4/3",
+    speed: 0.06,
+    tilt: -0.5,
+  },
+  {
+    id: "waic-hall",
+    label: "WAIC floor",
+    tag: "SHANGHAI",
+    src: "/media/waic-hall.webp",
+    alt: "Walking the World Artificial Intelligence Conference hall",
+    href: "#waic",
+    colStart: 7,
+    colSpan: 5,
+    offsetY: 22,
+    ratio: "16/10",
+    speed: -0.06,
+    tilt: 0.4,
   },
 ];
 
@@ -80,9 +175,9 @@ export function OffTrackHeroMorph() {
     function update() {
       frame = 0;
       const rect = el!.getBoundingClientRect();
-      // Progress 0 at top -> 1 as hero scrolls up past 420px
-      const p = Math.max(0, Math.min(1, (160 - rect.top) / 420));
-      el!.style.setProperty("--morph", p.toFixed(4));
+      // Scroll-driven zoom-out from focal banner (0 at top -> 1 as it scrolls past)
+      const p = Math.max(0, Math.min(1, (140 - rect.top) / 480));
+      el!.style.setProperty("--zoom", p.toFixed(4));
     }
     function queue() {
       if (!frame) frame = requestAnimationFrame(update);
@@ -98,92 +193,53 @@ export function OffTrackHeroMorph() {
   }, []);
 
   return (
-    <div ref={ref} className="offtrack-hero-morph">
-      <img
-        className="index-banner morph-base"
-        src="/media/offtrack-xpan-hero.webp"
-        alt="Late-afternoon sun through campus trees over the curved amphitheater steps."
-      />
-      <img
-        className="index-banner morph-alt"
-        src="/media/erhu-music.webp"
-        alt=""
-        aria-hidden="true"
-      />
+    <div ref={ref} className="offtrack-hero-zoom">
+      <div className="offtrack-hero-frame">
+        <img
+          className="index-banner"
+          src="/media/offtrack-xpan-hero.webp"
+          alt="Late-afternoon sun through campus trees over the curved amphitheater steps."
+          fetchPriority="high"
+        />
+      </div>
     </div>
   );
 }
 
 export function OffTrackReel() {
-  const outerRef = useRef<HTMLElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const barRef = useRef<HTMLSpanElement>(null);
+  const fieldRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const outer = outerRef.current;
-    const track = trackRef.current;
-    if (!outer || !track) return;
+    const field = fieldRef.current;
+    if (!field || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const cards = Array.from(
-      track.querySelectorAll<HTMLElement>(".ot-reel-stop"),
+      field.querySelectorAll<HTMLElement>(".ot-scatter-card"),
     );
-
-    const mqReduce = matchMedia("(prefers-reduced-motion: reduce)");
-    const mqMobile = matchMedia("(max-width: 780px)");
-
-    function resetStatic() {
-      outer!.style.height = "";
-      track!.style.transform = "none";
-      cards.forEach((c) => c.style.setProperty("--focus", "1"));
-      if (barRef.current) barRef.current.style.transform = "scaleX(1)";
-    }
-
-    if (mqReduce.matches || mqMobile.matches) {
-      resetStatic();
-      return;
-    }
-
     let frame = 0;
+
     function update() {
       frame = 0;
-      if (mqReduce.matches || mqMobile.matches) {
-        resetStatic();
+      const vh = window.innerHeight;
+      const vw = window.innerWidth;
+
+      // Zoom-out reveal for the collage container as it enters
+      const fRect = field!.getBoundingClientRect();
+      const enter = Math.max(0, Math.min(1, (vh - fRect.top) / (vh * 0.65)));
+      field!.style.setProperty("--collage-zoom", enter.toFixed(4));
+
+      if (vw <= 780) {
+        cards.forEach((c) => c.style.setProperty("--py", "0px"));
         return;
       }
 
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const trackWidth = track!.scrollWidth;
-
-      // Start staged toward the right so hobbies glide in from the right as you scroll down
-      const startX = Math.round(vw * 0.14);
-      const endMargin = Math.max(48, Math.round(vw * 0.06));
-      const endX = Math.min(0, vw - trackWidth - endMargin);
-      const totalShift = Math.max(0, startX - endX);
-
-      const desiredHeight = Math.round(vh + Math.max(vh * 0.6, totalShift * 0.85));
-      if (Math.abs(outer!.offsetHeight - desiredHeight) > 4) {
-        outer!.style.height = `${desiredHeight}px`;
-      }
-
-      const rect = outer!.getBoundingClientRect();
-      const scrollSpan = Math.max(1, desiredHeight - vh);
-      const progress = Math.max(0, Math.min(1, -rect.top / scrollSpan));
-      const currentX = startX - progress * totalShift;
-
-      track!.style.transform = `translate3d(${currentX.toFixed(1)}px, 0, 0)`;
-      if (barRef.current) {
-        barRef.current.style.transform = `scaleX(${progress.toFixed(4)})`;
-      }
-
-      // Dynamic focal scaling ("turns small" as cards move away from center)
-      const vwCenter = vw * 0.5;
+      const center = vh * 0.5;
       cards.forEach((card) => {
-        const cr = card.getBoundingClientRect();
-        const cardCenter = cr.left + cr.width * 0.5;
-        const dist = Math.abs(cardCenter - vwCenter) / (vw * 0.65);
-        const focus = Math.max(0, Math.min(1, 1 - dist));
-        card.style.setProperty("--focus", focus.toFixed(3));
+        const speed = parseFloat(card.dataset.speed || "0");
+        const r = card.getBoundingClientRect();
+        const delta = r.top + r.height * 0.5 - center;
+        const shift = Math.max(-44, Math.min(44, delta * speed));
+        card.style.setProperty("--py", `${shift.toFixed(1)}px`);
       });
     }
 
@@ -191,14 +247,11 @@ export function OffTrackReel() {
       if (!frame) frame = requestAnimationFrame(update);
     }
 
-    const ro = new ResizeObserver(queue);
-    ro.observe(track);
     update();
     addEventListener("scroll", queue, { passive: true });
     addEventListener("resize", queue);
     return () => {
       cancelAnimationFrame(frame);
-      ro.disconnect();
       removeEventListener("scroll", queue);
       removeEventListener("resize", queue);
     };
@@ -206,50 +259,58 @@ export function OffTrackReel() {
 
   return (
     <section
-      ref={outerRef}
-      className="ot-reel-section"
-      aria-label="Personal projects horizontal gallery"
+      ref={fieldRef}
+      className="ot-scatter-section"
+      aria-label="Afterhours scattered collage"
     >
-      <div className="ot-reel-sticky">
-        <div className="ot-reel-top">
-          <div className="ot-reel-title">
-            <small>Scroll to swipe{" // "}After Hours</small>
-            <h2>
-              Personal <em>projects</em>
-            </h2>
-          </div>
-          <div className="ot-reel-bar" aria-hidden="true">
-            <span ref={barRef} />
-          </div>
+      <div className="ot-scatter-head">
+        <div className="ot-scatter-intro">
+          <small>After hours{" // "}Shanghai &amp; away</small>
+          <h2>
+            Personal <em>drift</em>
+          </h2>
+          <p>
+            Away from the lab and competition rooms—rides by the river, cooking,
+            ink &amp; paper, erhu, tennis, and evenings with friends.
+          </p>
         </div>
+        <Signature className="ot-scatter-sig" />
+      </div>
 
-        <div ref={trackRef} className="ot-reel-track">
-          <div className="ot-reel-intro">
-            <Signature className="ot-reel-sig" />
-            <p>
-              Away from the lab and competition rooms—rides by the river,
-              cooking, ink &amp; paper, erhu, and evenings with friends.
-            </p>
-            <span className="ot-pine-dot" aria-hidden="true" />
-          </div>
-
-          {REEL_STOPS.map((stop) => (
-            <a
-              key={stop.chapter}
-              href={stop.href}
-              className={`ot-reel-stop ot-size-${stop.size} ot-align-${stop.vAlign}`}
-            >
-              <div className="ot-stop-head">
-                <span className="ot-pine-dot" aria-hidden="true" />
-                <h3>{stop.chapter}</h3>
-                <p>{stop.subtitle}</p>
-              </div>
-              <div className="ot-stop-frame">
-                <img src={stop.src} alt={stop.alt} loading="lazy" />
-              </div>
-            </a>
-          ))}
-        </div>
+      <div className="ot-scatter-field">
+        {SCATTER_CARDS.map((card) => (
+          <a
+            key={card.id}
+            href={card.href}
+            className="ot-scatter-card"
+            data-speed={card.speed}
+            style={
+              {
+                "--col-start": card.colStart,
+                "--col-span": card.colSpan,
+                "--oy": `${card.offsetY}px`,
+                "--ratio": card.ratio,
+                "--tilt": `${card.tilt}deg`,
+              } as React.CSSProperties
+            }
+          >
+            <div className="ot-scatter-meta">
+              <span className="ot-pine-dot" aria-hidden="true" />
+              <small>{card.tag}</small>
+            </div>
+            <div className="ot-scatter-frame">
+              <img
+                src={card.src}
+                alt={card.alt}
+                loading="lazy"
+                style={
+                  card.objPos ? { objectPosition: card.objPos } : undefined
+                }
+              />
+            </div>
+            <span className="ot-scatter-label">{card.label}</span>
+          </a>
+        ))}
       </div>
     </section>
   );

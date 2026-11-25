@@ -52,17 +52,17 @@ export function EditorialMotion() {
       const row = e.currentTarget as HTMLElement,
         rect = row.getBoundingClientRect();
       goalX = Math.max(
-        0,
-        Math.min(rect.width - 280, e.clientX - rect.left + 18),
+        16,
+        Math.min(rect.width - 260, e.clientX - rect.left + 24),
       );
-      goalY = e.clientY - rect.top - 95;
+      goalY = Math.max(-110, Math.min(40, e.clientY - rect.top - 96));
       const next = row.querySelector("img");
       if (image !== next) {
         x = goalX;
         y = goalY;
         image = next;
       }
-      if (!frame) draw();
+      if (!frame) frame = requestAnimationFrame(draw);
     }
     rows.forEach((el) => el.addEventListener("pointermove", move));
     return () => {

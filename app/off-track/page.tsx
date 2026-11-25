@@ -14,7 +14,7 @@ export default function IndexPage() {
     <div className="atlas off-track">
       <SiteHeader active="After Hours" />
       <main id="main-content" tabIndex={-1}>
-        <SpreadHeading first="After" last="hours">
+        <SpreadHeading first="Off" last="track">
           <OffTrackHeroMorph />
         </SpreadHeading>
         <OffTrackReel />

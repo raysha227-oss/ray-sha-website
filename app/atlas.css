@@ -3307,3 +3307,548 @@ button.ledger-row{width:100%;text-align:left;cursor:pointer}.motto{background:#1
     opacity: 1 !important;
   }
 }
+
+/* ==========================================================================
+   PHASE 2 — LANDO 1:1 ALIGNMENT (HEADER, MENU, HERO, WORK, OFF-TRACK)
+   ========================================================================== */
+
+/* 1. Global tabular numerals with zero slash disabled (AGENTS.md invariant) */
+.atlas,
+.atlas small,
+.atlas dt,
+.atlas dd,
+.atlas summary,
+.atlas b,
+.hall-card-index,
+.hall-card-meta small,
+.hscroll-card small,
+.hscroll-meta,
+.hstage-index,
+.seasons-row strong,
+.work-stats b,
+.work-detail-row summary small {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "zero" 0;
+}
+
+/* 2. Stacked Header Lockup & Full-Screen Menu (Uppercase Condensed + Strikethrough) */
+.mast .wordmark,
+.menu-top .wordmark {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  font: 500 20px/0.84 var(--serif);
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.mast .wordmark b,
+.menu-top .wordmark b {
+  font: 700 18px/0.88 var(--font-display);
+  letter-spacing: -0.01em;
+}
+.menu-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.menu-photo-slot {
+  overflow: hidden;
+  border-radius: 6px;
+}
+.menu-photo-slot:nth-child(odd) {
+  transform: translateY(2.5vh);
+}
+.menu-photo-slot img,
+.menu-photos img {
+  width: 100%;
+  height: 24vh;
+  object-fit: cover;
+  filter: grayscale(1);
+  transform: scale(1);
+  transition:
+    filter 260ms ease,
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.menu-photo-slot.lit img,
+.menu-photos img.lit {
+  filter: grayscale(0);
+  transform: scale(1.035);
+}
+.menu-body nav {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+}
+.menu-body nav a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 16px;
+  font: 700 clamp(40px, 6.2vw, 108px) / 0.96 var(--font-display);
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+  text-decoration: none;
+  position: relative;
+  padding-inline: 2px;
+}
+.menu-body nav a small {
+  font: 500 12px/1 var(--font-caption);
+  letter-spacing: 0.08em;
+  color: #74b49b;
+}
+.atlas-menu .menu-body nav a::after {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 52%;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: #74b49b;
+  z-index: 2;
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.atlas-menu .menu-body nav a:is([aria-current="page"], :hover, :focus-visible) {
+  color: #f6f5f0;
+}
+.atlas-menu .menu-body nav a:is([aria-current="page"], :hover, :focus-visible)::after {
+  transform: scaleX(1);
+}
+
+/* 3. Home Hero — Native-Scale Framed Portrait + 1:1 Cursor Reveal (No Hard Edges) */
+.portrait-cover {
+  background: #f6f5f0;
+  height: calc(100svh - 64px);
+  min-height: 620px;
+}
+.portrait-cover h1 {
+  left: var(--edge);
+  top: clamp(28px, 5vh, 56px);
+  color: #0a0b0a;
+  font-size: clamp(4.5rem, 13.5vw, 12.2rem);
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+}
+.portrait-cover h1 em {
+  letter-spacing: -0.015em;
+}
+.portrait-cover > img,
+.hero-peek img {
+  position: absolute;
+  left: auto;
+  right: clamp(4%, 9vw, 13%);
+  top: auto;
+  bottom: 0;
+  width: min(520px, 40vw);
+  height: calc(100% - clamp(56px, 9vh, 108px));
+  object-fit: contain;
+  object-position: center bottom;
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 100%),
+    linear-gradient(to left, transparent 0%, #000 6%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 100%),
+    linear-gradient(to left, transparent 0%, #000 6%, #000 100%);
+  mask-composite: intersect;
+}
+.portrait-cover .river-hud {
+  left: var(--edge);
+  bottom: 5.5%;
+  padding: 12px 20px 12px 38px;
+  min-height: 70px;
+  white-space: nowrap;
+}
+.river-hud .hud-index {
+  left: 10px;
+}
+@media (max-width: 700px) {
+  .portrait-cover {
+    height: calc(100svh - 64px);
+    min-height: 540px;
+  }
+  .portrait-cover > img,
+  .hero-peek img {
+    left: 50%;
+    right: auto;
+    bottom: 0;
+    width: min(330px, 84vw);
+    height: calc(100% - 130px);
+    transform: translateX(-50%);
+    object-fit: contain;
+    object-position: center bottom;
+  }
+  .portrait-cover .river-hud {
+    white-space: normal;
+    max-width: calc(100% - 2 * var(--edge));
+  }
+}
+
+/* 4. Home 5-Card Fanned Deck & Curved-Top Accent-Rimmed Footer */
+.deck-title {
+  background: #f6f5f0;
+  color: #0a0b0a;
+  margin: 0;
+  padding: clamp(48px, 6vw, 88px) var(--edge) 16px;
+}
+.candid-deck {
+  position: relative;
+  min-height: clamp(320px, 44vw, 560px);
+  padding: 3vw var(--edge) 6vw;
+  background: #f6f5f0;
+}
+.candid-deck figure {
+  position: absolute;
+  width: clamp(148px, 18.5vw, 270px);
+  margin: 0;
+  padding: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0a0b0a;
+  color: #f6f5f0;
+  border: 1px solid rgba(10, 11, 10, 0.1);
+  transform: translateX(calc(var(--card) * 96% * var(--fan, 1)))
+    translateY(calc(var(--card) * var(--card) * 8px * var(--fan, 1)))
+    rotate(calc(var(--card) * 6deg * var(--fan, 1)));
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.candid-deck figure:nth-child(3) {
+  z-index: 5;
+}
+.candid-deck figure:nth-child(2),
+.candid-deck figure:nth-child(4) {
+  z-index: 4;
+}
+.candid-deck figure:nth-child(1),
+.candid-deck figure:nth-child(5) {
+  z-index: 3;
+}
+.candid-deck img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.candid-deck figcaption {
+  padding: 8px 10px;
+  font: 500 11px/1.3 var(--font-caption);
+  letter-spacing: 0.04em;
+  color: #e6e5df;
+  background: #0a0b0a;
+}
+.candid-deck figure:hover {
+  z-index: 8;
+}
+.candid-deck figure:hover img {
+  transform: scale(1.04);
+}
+.candid-deck figure:hover figcaption {
+  color: #74b49b;
+}
+@media (max-width: 700px) {
+  .candid-deck {
+    min-height: 360px;
+  }
+  .candid-deck figure {
+    width: 42vw;
+    transform: translateX(calc(var(--card) * 46% * var(--fan, 1)))
+      rotate(calc(var(--card) * 5deg * var(--fan, 1)));
+  }
+}
+
+.atlas .closing {
+  border-top: 2px solid #74b49b;
+  border-inline: 1px solid rgba(116, 180, 155, 0.35);
+  border-radius: 32px 32px 0 0;
+}
+
+/* 5. Work (/work) — Field Pine Hover Flood, Active Badge, & Collapsible Details */
+.spec-frame dd.status-active {
+  color: #74b49b;
+  font-weight: 600;
+}
+.ledger-list {
+  margin-top: 24px;
+}
+.ledger-row {
+  position: relative;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+.ledger-row .status-pill-active {
+  color: #74b49b;
+  font-weight: 600;
+}
+.ledger-row:is(:hover, :focus-visible) {
+  background: #74b49b;
+  color: #0a0b0a;
+}
+.ledger-row:is(:hover, :focus-visible) small,
+.ledger-row:is(:hover, :focus-visible) strong,
+.ledger-row:is(:hover, :focus-visible) span,
+.ledger-row:is(:hover, :focus-visible) .status-pill-active {
+  color: #0a0b0a;
+}
+.ledger-row img {
+  z-index: 6;
+  width: 224px;
+  height: 168px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid rgba(10, 11, 10, 0.25);
+}
+
+.milestones-accordion {
+  display: grid;
+  align-content: start;
+}
+.work-detail-row {
+  border-top: 1px solid var(--border-hairline);
+}
+.work-detail-row:last-child {
+  border-bottom: 1px solid var(--border-hairline);
+}
+.work-detail-row summary {
+  display: grid;
+  grid-template-columns: 104px 1fr auto;
+  align-items: baseline;
+  gap: 16px;
+  padding: 18px 14px;
+  cursor: pointer;
+  list-style: none;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+.work-detail-row summary::-webkit-details-marker {
+  display: none;
+}
+.work-detail-row summary small {
+  font: 500 11px/1.2 var(--font-caption);
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+.work-detail-row summary strong {
+  font: 600 clamp(17px, 1.5vw, 22px) / 1.2 var(--font-display);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.work-detail-row summary .detail-plus {
+  font: 500 20px/1 var(--font-caption);
+  color: #74b49b;
+  transition: transform 220ms ease;
+}
+.work-detail-row[open] summary .detail-plus {
+  transform: rotate(45deg);
+}
+.work-detail-row summary:is(:hover, :focus-visible) {
+  background: #74b49b;
+  color: #0a0b0a;
+}
+.work-detail-row summary:is(:hover, :focus-visible) small,
+.work-detail-row summary:is(:hover, :focus-visible) .detail-plus {
+  color: #0a0b0a;
+}
+.work-detail-body {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 12px 24px;
+  padding: 6px 14px 22px;
+  align-items: start;
+}
+.work-detail-scope {
+  font: 500 11px/1.5 var(--font-caption);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #74b49b;
+}
+.work-detail-body p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+@media (max-width: 700px) {
+  .work-detail-row summary {
+    grid-template-columns: 82px 1fr auto;
+    gap: 10px;
+    padding: 14px 10px;
+  }
+  .work-detail-body {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 4px 10px 18px;
+  }
+}
+
+/* 6. Off Track (/off-track) — Scroll Zoom-Out Hero & Organic Scattered Collage */
+.offtrack-hero-zoom {
+  overflow: hidden;
+  margin: clamp(-1.66rem, -1.9125vw, -0.574rem) 0 0;
+  padding-inline: calc(var(--zoom, 0) * clamp(16px, 3vw, 44px));
+}
+.offtrack-hero-frame {
+  overflow: hidden;
+  border-radius: calc(var(--zoom, 0) * 18px);
+  transform: scale(calc(1.03 - var(--zoom, 0) * 0.11));
+  transform-origin: center top;
+  will-change: transform;
+}
+.offtrack-hero-frame .index-banner {
+  margin: 0;
+  display: block;
+  width: 100%;
+  height: clamp(220px, 32vw, 420px);
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.ot-scatter-section {
+  background: #f6f5f0;
+  color: #0a0b0a;
+  padding: clamp(32px, 4.5vw, 64px) var(--edge) clamp(40px, 5vw, 72px);
+  transform: scale(calc(1.04 - var(--collage-zoom, 1) * 0.04));
+  transform-origin: center top;
+  will-change: transform;
+}
+.ot-scatter-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(28px, 4vw, 56px);
+}
+.ot-scatter-intro small {
+  display: block;
+  font: 500 11px/1.2 var(--font-caption);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #245747;
+  margin-bottom: 8px;
+}
+.ot-scatter-intro h2 {
+  margin: 0 0 10px;
+  font: 700 clamp(36px, 5.5vw, 76px) / 0.92 var(--font-display);
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: #0a0b0a;
+}
+.ot-scatter-intro h2 em {
+  font: italic 400 1em/0.92 var(--serif);
+  color: #245747;
+}
+.ot-scatter-intro p {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #3a3d3a;
+}
+.ot-scatter-sig {
+  width: clamp(96px, 11vw, 152px);
+  flex-shrink: 0;
+  stroke: #245747;
+}
+
+.ot-scatter-field {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 2vw, 30px);
+  row-gap: clamp(28px, 3.8vw, 52px);
+  align-items: start;
+}
+.ot-scatter-card {
+  grid-column: var(--col-start) / span var(--col-span);
+  margin-top: var(--oy, 0px);
+  display: grid;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+  transform: translate3d(0, var(--py, 0px), 0) rotate(var(--tilt, 0deg));
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.ot-scatter-card:is(:hover, :focus-visible) {
+  transform: translate3d(0, calc(var(--py, 0px) - 5px), 0) rotate(0deg)
+    scale(1.015);
+  z-index: 4;
+}
+.ot-scatter-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.ot-scatter-meta small {
+  font: 500 10px/1.2 var(--font-caption);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #245747;
+}
+.ot-scatter-frame {
+  overflow: hidden;
+  border-radius: 10px;
+  background: #e9e7df;
+  aspect-ratio: var(--ratio, 4/3);
+}
+.ot-scatter-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ot-scatter-card:is(:hover, :focus-visible) .ot-scatter-frame img {
+  transform: scale(1.03);
+}
+.ot-scatter-label {
+  font: 500 13px/1.35 var(--font-body);
+  color: #262926;
+}
+
+/* Tighten SubjectIndex vertical pacing on /off-track & lock tennis captions 8px below */
+.off-track .subject {
+  padding-block: clamp(24px, 3vw, 44px);
+}
+.off-track #trips > div {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.off-track #club-activities .print figcaption {
+  position: static;
+  margin-top: 8px;
+}
+
+@media (max-width: 780px) {
+  .ot-scatter-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ot-scatter-field {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 14px;
+  }
+  .ot-scatter-card {
+    grid-column: auto;
+    margin-top: 0;
+    transform: none;
+  }
+  .ot-scatter-card:nth-child(even) {
+    margin-top: 22px;
+  }
+  .off-track #trips > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .offtrack-hero-frame,
+  .ot-scatter-section,
+  .ot-scatter-card {
+    transform: none !important;
+  }
+}

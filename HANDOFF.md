@@ -74,7 +74,7 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/home-field-break.webp` — /
 - `media/home-ink-lotus.webp` — /
 - `media/home-ink-woods.webp` — /
-- `media/home-note-ray.webp` — /
+- `media/home-note-ray.webp` — available
 - `media/hosting-backstage.jpg` — /off-track
 - `media/ioniq-drivetrain.jpg` — /off-track
 - `media/ioniq-sim-driving.jpg` — /off-track
@@ -96,7 +96,7 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/kirigami-newgen-design.webp` — /work/kirigami
 - `media/kirigami-newgen-electronics.webp` — /work/kirigami
 - `media/kirigami-newgen-head.webp` — /work/kirigami
-- `media/kirigami-pet-body.jpg` — available
+- `media/kirigami-pet-body.jpg` — /
 - `media/kirigami-pet-cut.jpg` — /work/kirigami
 - `media/kirigami-pet-flex.jpg` — /
 - `media/kirigami-pet-pattern.jpg` — /work/kirigami
@@ -175,7 +175,7 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/ride-trees.jpg` — /
 - `media/ride-water.jpg` — /off-track
 - `media/robot-assembly.jpg` — available
-- `media/robot-control-board.jpg` — /, global menu
+- `media/robot-control-board.jpg` — global menu
 - `media/robot-pumps.jpg` — available
 - `media/robot-wiring.jpg` — /
 - `media/sample-vials.jpg` — /work/pesticide-dispersion
