@@ -2,10 +2,15 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { RollingText } from "@/components/layout/rolling-text";
 import { Signature } from "@/components/layout/signature";
-import { HeroCoverReveal, DeckMotion } from "@/components/editorial/HeroCoverReveal";
+import {
+  HeroCoverReveal,
+  DeckMotion,
+} from "@/components/editorial/HeroCoverReveal";
+import { KineticManifesto } from "@/components/editorial/KineticManifesto";
+
 export default function Home() {
   return (
-    <div className="atlas">
+    <div className="atlas home-canvas">
       <SiteHeader />
       <main id="main-content" tabIndex={-1}>
         <section className="river portrait-cover">
@@ -33,11 +38,28 @@ export default function Home() {
             <a href="/off-track">
               <RollingText>Off Track</RollingText>
             </a>
-            <a href="/work">
-              <RollingText>Work</RollingText>
+            <a href="/work" className="pine-pill">
+              <RollingText>Work ↗</RollingText>
             </a>
           </div>
         </div>
+        <KineticManifesto
+          kicker="Shanghai · 31.23° N // On & off the workbench"
+          lines={[
+            <span key="l1">
+              Building <em>correct systems</em>,
+            </span>,
+            <span key="l2">
+              painting <em>landscapes</em>,
+            </span>,
+            <span key="l3">
+              playing <em>erhu</em>, and taking
+            </span>,
+            <span key="l4">
+              the <em>long way</em> home.
+            </span>,
+          ]}
+        />
         <img className="river-break" src="/media/water-independent-river.jpg" alt="River survey landscape" />
         <section className="artifact-band">
           <h2>
@@ -102,7 +124,12 @@ export default function Home() {
               <img src={"/media/" + image} alt="" loading="lazy" />
             </a>
           ))}
-          <Signature className="scroll-stroke" />
+          <div className="build-preview-foot">
+            <Signature className="scroll-stroke" />
+            <a className="pine-pill" href="/work">
+              <RollingText>View all work ↗</RollingText>
+            </a>
+          </div>
         </section>
         <h2 className="deck-title">Everyday <em>frames</em></h2>
         <section className="candid-deck" aria-label="Everyday photographs">

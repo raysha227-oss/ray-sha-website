@@ -2010,3 +2010,195 @@ button.ledger-row{width:100%;text-align:left;cursor:pointer}.motto{background:#1
   }
 }
 
+/* Seamless light-canvas header on Home (matches Lando's integrated top bar) */
+.home-canvas .mast {
+  background: #f6f5f0;
+  color: #111211;
+  border-bottom: 1px solid rgba(17, 18, 17, 0.08);
+}
+.home-canvas .mast .menu-key {
+  background: #111211;
+  color: #f6f5f0;
+}
+.home-canvas .mast .ray-mark path,
+.home-canvas .mast .ray-mark rect,
+.home-canvas .mast .ray-mark polygon {
+  fill: #111211;
+}
+
+/* Field Pine CTA pill (Lando's signature accent action) */
+.pine-pill,
+.intro-strip a.pine-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 12px 20px;
+  background: #74b49b;
+  color: #0a0b0a;
+  font: 600 12px/1 var(--font-caption);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid #74b49b;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+.pine-pill:is(:hover, :focus-visible),
+.intro-strip a.pine-pill:is(:hover, :focus-visible) {
+  background: #245747;
+  border-color: #245747;
+  color: #f6f5f0;
+}
+.build-preview-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 32px;
+}
+
+/* Lando-inspired Field Pine framed Obsidian footer across all pages */
+.atlas .closing {
+  display: block;
+  background: #74b49b;
+  color: #0a0b0a;
+  border: 0;
+  border-radius: 0;
+  padding: clamp(20px, 3vw, 40px) var(--edge) 0;
+}
+.closing-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  background: #0a0b0a;
+  color: #f4f3ee;
+  border-radius: 28px 28px 0 0;
+  padding: clamp(44px, 6vw, 88px) clamp(24px, 4vw, 64px);
+  overflow: hidden;
+  isolation: isolate;
+}
+.closing-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #74b49b;
+  mask: url("./crease-contours.svg") repeat;
+  opacity: 0.07;
+  pointer-events: none;
+  z-index: -1;
+}
+.closing-card nav {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  align-content: start;
+  justify-items: start;
+}
+.closing-card nav:last-of-type {
+  grid-column: 3;
+  justify-items: end;
+  text-align: right;
+}
+.closing-card nav small {
+  color: #74b49b;
+  letter-spacing: 0.12em;
+  margin-bottom: 4px;
+}
+.closing-card nav a {
+  color: #f4f3ee;
+  text-decoration: none;
+  font: 600 13px/1.3 var(--font-caption);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.closing-card nav a:is(:hover, :focus-visible) {
+  color: #74b49b;
+}
+.closing-card .footer-signature {
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+  color: #f4f3ee;
+  text-decoration: none;
+}
+.closing-card .footer-signature strong {
+  display: block;
+  font: 700 clamp(2rem, 4.6vw, 4.2rem) / 0.94 var(--font-display);
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.closing-card .footer-signature em {
+  font: italic 400 1.06em/0.94 var(--serif);
+  color: #74b49b;
+}
+.atlas .closing .colophon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  padding: 14px 4px;
+  background: transparent;
+  color: #0a0b0a;
+  font: 600 10px/1.4 var(--font-caption);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Tabular seasons ledger polish on /work */
+.seasons details {
+  border-top: 1px solid var(--border-hairline);
+  padding-block: 0;
+}
+.seasons details:last-child {
+  border-bottom: 1px solid var(--border-hairline);
+}
+.seasons summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 20px 14px;
+  font: 700 clamp(1.2rem, 2.2vw, 1.85rem) / 1.1 var(--font-display);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.seasons details[open] summary {
+  background: rgba(116, 180, 155, 0.1);
+  color: #74b49b;
+}
+.seasons details > p {
+  padding: 14px 14px 8px;
+  margin: 0;
+  color: var(--ink-secondary);
+}
+.seasons .year-strip {
+  padding: 12px 14px 24px;
+}
+
+@media (max-width: 780px) {
+  .closing-card {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 16px;
+  }
+  .closing-card .footer-signature {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .closing-card nav {
+    grid-row: 2;
+  }
+  .closing-card nav:last-of-type {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+
