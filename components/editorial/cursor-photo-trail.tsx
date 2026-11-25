@@ -69,7 +69,7 @@ export function CursorPhotoTrail() {
         <h2>
           Everyday <em>frames</em>
         </h2>
-        <a href="/off-track">Open Off Track ↗</a>
+        <a href="/off-track">Open After Hours ↗</a>
       </div>
     </section>
   );

@@ -9,8 +9,8 @@ export function SiteFooter() {
           <small>Pages</small>
           {[
             ["Home", "/"],
-            ["Work", "/work"],
-            ["Off Track", "/off-track"],
+            ["Field Work", "/work"],
+            ["After Hours", "/off-track"],
             ["Notes", "/notes"],
             ["About", "/about"],
           ].map(([label, href]) => (

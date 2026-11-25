@@ -36,10 +36,10 @@ export default function Home() {
           </p>
           <div>
             <a href="/off-track">
-              <RollingText>Off Track</RollingText>
+              <RollingText>After Hours</RollingText>
             </a>
             <a href="/work" className="pine-pill">
-              <RollingText>Work ↗</RollingText>
+              <RollingText>Field Work ↗</RollingText>
             </a>
           </div>
         </div>
@@ -127,7 +127,7 @@ export default function Home() {
           <div className="build-preview-foot">
             <Signature className="scroll-stroke" />
             <a className="pine-pill" href="/work">
-              <RollingText>View all work ↗</RollingText>
+              <RollingText>View Field Work ↗</RollingText>
             </a>
           </div>
         </section>

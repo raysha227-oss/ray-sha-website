@@ -6,8 +6,8 @@ import { AppearanceSelect } from "./appearance-select";
 import { RollingText } from "./rolling-text";
 const links = [
   ["Home", "/"],
-  ["Off Track", "/off-track"],
-  ["Work", "/work"],
+  ["Field Work", "/work"],
+  ["After Hours", "/off-track"],
   ["Notes", "/notes"],
   ["About", "/about"],
 ];

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function PaintingsPage() {
   return (
     <div className="atlas off-track gallery">
-      <SiteHeader active="Off Track" />
+      <SiteHeader active="After Hours" />
       <main id="main-content" tabIndex={-1} className="painting-collection">
         <header className="spread-head">
           <a className="journal-link" href="/off-track#art">

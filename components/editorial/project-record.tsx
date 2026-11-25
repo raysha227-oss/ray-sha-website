@@ -21,7 +21,7 @@ export function ProjectRecord({
 }) {
   return (
     <div className="atlas">
-      <SiteHeader active="Work" />
+      <SiteHeader active="Field Work" />
       <main className="project" id="main-content" tabIndex={-1}>
         <div className="project-spec">
           <small>{number}{" // "}{{ "01": "Kirigami", "02": "Pesticide", "03": "Sensor" }[number]}</small>

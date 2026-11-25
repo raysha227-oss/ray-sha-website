@@ -188,7 +188,7 @@ export function OffTrackReel() {
       <div className="ot-reel-sticky">
         <div className="ot-reel-top">
           <div className="ot-reel-title">
-            <small>Scroll to swipe // Off Track</small>
+            <small>Scroll to swipe{" // "}After Hours</small>
             <h2>
               Personal <em>projects</em>
             </h2>

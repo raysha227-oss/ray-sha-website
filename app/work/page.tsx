@@ -16,7 +16,7 @@ import { JournalPhoto } from "@/components/editorial/journal-photo";
 import { personalGalleries as photos } from "@/content/personal-galleries";
 
 export const metadata: Metadata = {
-  title: "Work",
+  title: "Field Work",
   description:
     "A collected record of Ray Sha’s research, engineering, school media, and community activities.",
 };
@@ -63,9 +63,9 @@ const REEL_ITEMS: HorizontalReelItem[] = [
 export default function WorkPage() {
   return (
     <div className="atlas">
-      <SiteHeader active="Work" />
+      <SiteHeader active="Field Work" />
       <main id="main-content" tabIndex={-1} className="work-book">
-        <SpreadHeading first="Selected" last="work">
+        <SpreadHeading first="Field" last="work">
           <img
             className="index-banner"
             src="/media/robot-assembly.jpg"
