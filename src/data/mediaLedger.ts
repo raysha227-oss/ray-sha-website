@@ -252,6 +252,12 @@ export const mediaLedger = {
   "media/pesticide-drone-flight.jpg": [
     "/"
   ],
+  "media/pesticide-sampler-check.jpg": [
+    "/"
+  ],
+  "media/pesticide-tripod-samplers.jpg": [
+    "/work"
+  ],
   "media/ppmt-argument.webp": [
     "/work"
   ],
@@ -369,9 +375,7 @@ export const mediaLedger = {
     "/"
   ],
   "media/water-independent-field.jpg": [],
-  "media/water-independent-meter.jpg": [
-    "/"
-  ],
+  "media/water-independent-meter.jpg": [],
   "media/water-independent-river.jpg": [
     "/"
   ],
@@ -379,9 +383,7 @@ export const mediaLedger = {
   "media/water-quality-kit.jpg": [],
   "media/water-river.jpg": [],
   "media/water-samples.jpg": [],
-  "media/water-sampling.jpg": [
-    "/work"
-  ],
+  "media/water-sampling.jpg": [],
   "media/water-walk.jpg": [],
   "media/welcome-bracelets.jpg": [
     "/"

@@ -89,7 +89,7 @@ export default function Home() {
             [
               "Environmental work",
               "/work/pesticide-dispersion",
-              "water-independent-meter.jpg",
+              "pesticide-sampler-check.jpg",
             ],
             ["Hosting & ASB", "/work#asb-events", "asb-backstage-team.jpg"],
             ["Kirigami & sensors", "/work/kirigami", "robot-control-board.jpg"],

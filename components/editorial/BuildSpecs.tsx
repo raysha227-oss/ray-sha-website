@@ -15,7 +15,7 @@ const projects = [
     "/work/pesticide-dispersion",
     "ECUST · Environmental sampling",
     "Second author",
-    "water-sampling",
+    "pesticide-tripod-samplers",
   ],
   [
     "Portable sensor array",

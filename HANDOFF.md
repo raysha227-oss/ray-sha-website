@@ -114,6 +114,8 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/pastry-tray.jpg` — /off-track
 - `media/pesticide-air-samplers.jpg` — /
 - `media/pesticide-drone-flight.jpg` — /
+- `media/pesticide-sampler-check.jpg` — /
+- `media/pesticide-tripod-samplers.jpg` — /work
 - `media/ppmt-argument.webp` — /work
 - `media/ppmt-break.webp` — /work
 - `media/ppmt-gym.webp` — /work
@@ -165,13 +167,13 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/tv-filming-close.jpg` — available
 - `media/tv-filming-wide.jpg` — /
 - `media/water-independent-field.jpg` — available
-- `media/water-independent-meter.jpg` — /
+- `media/water-independent-meter.jpg` — available
 - `media/water-independent-river.jpg` — /
 - `media/water-independent-sampling.jpg` — available
 - `media/water-quality-kit.jpg` — available
 - `media/water-river.jpg` — available
 - `media/water-samples.jpg` — available
-- `media/water-sampling.jpg` — /work
+- `media/water-sampling.jpg` — available
 - `media/water-walk.jpg` — available
 - `media/welcome-bracelets.jpg` — /
 - `media/welcome-desk.webp` — /work
@@ -421,7 +423,9 @@ Identical file contents across source folders are stored once. Paths below are r
 - `Allowed info/websitw/IMG_2625.JPG`
 - `Allowed info/websitw/IMG_2626.JPG`
 - `Pesticide fieldwork/IMG_9158.HEIC`
+- `Pesticide fieldwork/IMG_9166.HEIC`
 - `Pesticide fieldwork/IMG_9196.HEIC`
+- `Pesticide fieldwork/IMG_9250.HEIC`
 - `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/Current Devices+problems/JX4A9593.JPG`
 - `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/Current Devices+problems/JX4A9594.JPG`
 - `PicturesVideosAndOther words/GO-Env Sensing Robot/Photo/Current Devices+problems/JX4A9595.JPG`
