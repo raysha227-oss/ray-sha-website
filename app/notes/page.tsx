@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { JournalPhoto } from "@/components/editorial/journal-photo";
+import { CipherWidget } from "@/components/editorial/CipherWidget";
 import { personalGalleries as photos } from "@/content/personal-galleries";
 
 export const metadata: Metadata = {
@@ -60,10 +61,12 @@ export default function NotesPage() {
           <article id="language">
             <h2>We made up a language.</h2>
             <p>
-              A few friends and I built our own coded language. We did it for
-              the challenge and because the idea amused us. One of those
-              conversations that became something we actually tried.
+              Back in 8th grade (2022), my friends Alex, Daniel, and I invented
+              our own coded language out of <code>b</code>, <code>x</code>,{" "}
+              <code>o</code>, and <code>m</code>—just for the challenge and
+              because it cracked us up. Try it below:
             </p>
+            <CipherWidget />
           </article>
           <article id="dinner">
             <h2>News at the dinner table.</h2>

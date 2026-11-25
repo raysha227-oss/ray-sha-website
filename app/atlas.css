@@ -1861,3 +1861,59 @@ button.ledger-row{width:100%;text-align:left;cursor:pointer}.motto{background:#1
   .menu-top .menu-signature { width: 92px; }
   .menu-body nav a { font-size: clamp(42px, 12vw, 72px); gap: 12px; }
 }
+.cipher-box {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--border-hairline);
+  display: grid;
+  gap: 10px;
+}
+.cipher-label {
+  font: 500 10px/1.3 var(--font-caption);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pine);
+}
+.cipher-box input {
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--border-hairline);
+  color: inherit;
+  padding: 8px 10px;
+  font: 400 14px/1.4 var(--font-caption);
+}
+.cipher-box input:focus-visible {
+  outline: 1px solid var(--pine);
+  border-color: var(--pine);
+}
+.cipher-out {
+  display: block;
+  font: 500 13px/1.5 var(--font-caption);
+  color: var(--pine);
+  word-break: break-word;
+}
+.cipher-key summary {
+  cursor: pointer;
+  font: 500 11px/1.4 var(--font-caption);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.cipher-key dl {
+  margin: 10px 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+  gap: 6px 10px;
+  font: 400 11px/1.3 var(--font-caption);
+}
+.cipher-key dl > div {
+  display: flex;
+  gap: 6px;
+}
+.cipher-key dt {
+  color: var(--pine);
+  font-weight: 600;
+}
+.cipher-key dd {
+  margin: 0;
+}
