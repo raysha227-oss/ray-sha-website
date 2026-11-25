@@ -114,7 +114,7 @@ export default function Home() {
           {[
             ["library-friend.jpg", "With Andrea at Yale’s library"],
             ["cooking.jpg", "In the kitchen"],
-            ["asb-outdoor-setup.jpg", "Outdoor setup"],
+            ["costco-plushie.jpg", "Costco find (didn’t buy it)"],
             ["ride-trees.jpg", "Along the ride"],
             ["tennis-court.jpg", "Evening practice"],
           ].map(([src, caption], i) => (

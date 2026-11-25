@@ -12,9 +12,7 @@ export const mediaLedger = {
   "media/asb-gym-hosting.jpg": [
     "/"
   ],
-  "media/asb-outdoor-setup.jpg": [
-    "/"
-  ],
+  "media/asb-outdoor-setup.jpg": [],
   "media/asb-vice-president.jpg": [],
   "media/audit-building-entrance.jpg": [],
   "media/biking-night.jpg": [
@@ -33,6 +31,12 @@ export const mediaLedger = {
     "/about"
   ],
   "media/cooking.jpg": [
+    "/"
+  ],
+  "media/costco-plushie-lift.jpg": [
+    "/off-track"
+  ],
+  "media/costco-plushie.jpg": [
     "/"
   ],
   "media/cover-ray.webp": [

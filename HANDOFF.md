@@ -19,7 +19,7 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/asb-backstage-team.jpg` — /
 - `media/asb-campaign.jpg` — available
 - `media/asb-gym-hosting.jpg` — /
-- `media/asb-outdoor-setup.jpg` — /
+- `media/asb-outdoor-setup.jpg` — available
 - `media/asb-vice-president.jpg` — available
 - `media/audit-building-entrance.jpg` — available
 - `media/biking-night.jpg` — available
@@ -30,6 +30,8 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/cooking-oven.jpg` — available
 - `media/cooking-together.jpg` — /about
 - `media/cooking.jpg` — /
+- `media/costco-plushie-lift.jpg` — /off-track
+- `media/costco-plushie.jpg` — /
 - `media/cover-ray.webp` — /
 - `media/cycling-portrait.jpg` — /about
 - `media/eclub-field-setup.jpg` — available
@@ -463,6 +465,8 @@ Identical file contents across source folders are stored once. Paths below are r
 - `Allowed info/websitw/IMG_2584.JPG`
 - `Allowed info/websitw/IMG_2625.JPG`
 - `Allowed info/websitw/IMG_2626.JPG`
+- `Everyday/IMG_6815.HEIC`
+- `Everyday/IMG_6816.HEIC`
 - `Pesticide fieldwork/IMG_9158.HEIC`
 - `Pesticide fieldwork/IMG_9166.HEIC`
 - `Pesticide fieldwork/IMG_9196.HEIC`

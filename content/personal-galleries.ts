@@ -229,6 +229,12 @@ export const personalGalleries = {
       768,
       1024,
     ),
+    photo(
+      "costco-plushie-lift.jpg",
+      "Found a giant dinosaur at Costco—didn’t buy it, still love them.",
+      1200,
+      1600,
+    ),
   ],
   waic: [
     photo(
