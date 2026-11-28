@@ -1,0 +1,728 @@
+/* Lando 1:1 Off Track — Compact Scroll, Zoom-Out Focal Frame & Scattered Collage Overrides */
+
+/* 1. Hero Spread & Crisp Single-Image Scroll Zoom-Out (No Vertical Overlay) */
+.off-track .spread-head {
+  padding-top: clamp(28px, 3.8vw, 60px);
+  padding-bottom: 0;
+  overflow-x: clip;
+}
+
+.off-track .offtrack-hero-morph {
+  --morph: 0;
+  position: relative;
+  margin: clamp(-1.66rem, -1.9125vw, -0.574rem) 0 0;
+  z-index: 1;
+  overflow: hidden;
+  transform: scale(calc(1.04 - var(--morph, 0) * 0.08));
+  transform-origin: center top;
+  will-change: transform;
+}
+
+.off-track .offtrack-hero-morph .index-banner {
+  margin: 0 !important;
+  width: 100%;
+  height: clamp(160px, 19.5vw, 285px);
+  display: block;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+/* 2. True Scroll-Linked Zoom-Out & Organically Scattered Collage */
+.off-track .ot-collage-section {
+  --zoom-p: 0;
+  position: relative;
+  height: 155vh;
+  background: #f6f5f0;
+  color: #111211;
+  border-bottom: 1px solid rgba(17, 18, 17, 0.12);
+}
+
+.off-track .ot-collage-sticky {
+  position: sticky;
+  top: 64px;
+  height: calc(100svh - 64px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: clamp(14px, 2vh, 22px) 0 clamp(12px, 1.8vh, 20px);
+}
+
+.off-track .ot-collage-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding-inline: var(--edge);
+  margin-bottom: clamp(8px, 1.2vh, 14px);
+  position: relative;
+  z-index: 8;
+}
+
+.off-track .ot-collage-title {
+  display: grid;
+  gap: 3px;
+}
+
+.off-track .ot-collage-title small {
+  color: #245747;
+  letter-spacing: 0.13em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "zero" 0;
+}
+
+.off-track .ot-collage-title h2 {
+  margin: 0;
+  font: 700 clamp(1.75rem, 3.2vw, 2.85rem) / 0.94 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  color: #111211;
+}
+
+.off-track .ot-collage-title h2 em {
+  color: #245747;
+  font: italic 400 1.04em / 0.94 var(--serif);
+  text-transform: none;
+}
+
+.off-track .ot-collage-note {
+  margin: 2px 0 0;
+  font:
+    400 13px / 1.45 Inter,
+    sans-serif;
+  color: #565953;
+  max-width: 56ch;
+}
+
+.off-track .ot-collage-progress {
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+  flex-shrink: 0;
+  padding-bottom: 4px;
+}
+
+.off-track .ot-collage-count {
+  font: 500 10px / 1 var(--font-caption);
+  letter-spacing: 0.12em;
+  color: #245747;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "zero" 0;
+}
+
+.off-track .ot-collage-bar {
+  width: clamp(96px, 14vw, 180px);
+  height: 2px;
+  background: rgba(17, 18, 17, 0.12);
+  overflow: hidden;
+}
+
+.off-track .ot-collage-bar span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #245747;
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.off-track .ot-collage-canvas {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.off-track .ot-collage-card {
+  --e: clamp(0, calc(var(--zoom-p, 0) * var(--spd, 1) - var(--lag, 0)), 1);
+  --inv: calc(1 - var(--e));
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  box-shadow: none;
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  z-index: var(--z, 2);
+  display: grid;
+  gap: 5px;
+  transform-origin: center center;
+}
+
+.off-track .ot-collage-card:not(.ot-collage-focal) {
+  transform: translate3d(
+      calc(-50% + var(--inv) * var(--ix, 0vw)),
+      calc(-50% + var(--inv) * var(--iy, 0vh)),
+      0
+    )
+    scale(calc(0.84 + var(--e) * 0.16))
+    rotate(
+      calc(var(--r0, 0deg) + var(--e) * (var(--r1, 0deg) - var(--r0, 0deg)))
+    );
+  opacity: calc(0.56 + var(--e) * 0.44);
+  will-change: transform, opacity;
+}
+
+.off-track .ot-collage-card.ot-collage-focal {
+  z-index: 6;
+  transform: translate3d(-50%, -50%, 0)
+    scale(calc(1.18 - var(--zoom-p, 0) * 0.3))
+    rotate(calc(var(--zoom-p, 0) * var(--r1, -0.8deg)));
+  opacity: 1;
+  will-change: transform;
+}
+
+.off-track .ot-card-tag {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font: 500 9.5px / 1.2 var(--font-caption);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "zero" 0;
+  color: #565953;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.off-track .ot-card-tag em {
+  font: 600 9.5px / 1.2 var(--font-caption);
+  font-style: normal;
+  color: #245747;
+  flex-shrink: 0;
+}
+
+.off-track .ot-card-frame {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(17, 18, 17, 0.14);
+  background: #eae8e0;
+  box-shadow: none;
+  transition: border-color 180ms ease;
+}
+
+.off-track .ot-card-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.off-track .ot-collage-card:is(:hover, :focus-visible) {
+  z-index: 12;
+  outline: none;
+}
+
+.off-track .ot-collage-card:is(:hover, :focus-visible) .ot-card-frame {
+  border-color: #245747;
+}
+
+.off-track .ot-collage-card:focus-visible .ot-card-frame {
+  outline: 2px solid #245747;
+  outline-offset: 2px;
+}
+
+.off-track .ot-collage-card:is(:hover, :focus-visible) .ot-card-frame img {
+  transform: scale(1.035);
+}
+
+.off-track .ot-collage-card:is(:hover, :focus-visible) .ot-card-tag {
+  color: #111211;
+}
+
+/* Lightbox caption bar for collage frames */
+.off-track .ot-collage-lightbox .ot-lightbox-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 20px;
+  text-align: center;
+}
+
+.off-track .ot-collage-lightbox .ot-lightbox-meta small {
+  color: #74b49b;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "zero" 0;
+}
+
+.off-track .ot-collage-lightbox .ot-lightbox-meta p {
+  margin: 0;
+  font:
+    400 14px / 1.45 Inter,
+    sans-serif;
+  color: #f4f3ee;
+}
+
+.off-track .ot-collage-lightbox .ot-lightbox-jump {
+  position: static;
+  border: 1px solid #74b49b;
+  background: transparent;
+  color: #74b49b;
+  padding: 7px 14px;
+  min-height: 36px;
+  font: 500 11px / 1 var(--font-caption);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.off-track .ot-collage-lightbox .ot-lightbox-jump:is(:hover, :focus-visible) {
+  background: #74b49b;
+  color: #0a0b0a;
+}
+
+/* 3. Compact Subject Index Pacing & Hard Locks */
+.off-track .subject {
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 2.22fr);
+  gap: clamp(18px, 3vw, 44px);
+  padding-block: clamp(18px, 2.2vw, 32px);
+}
+
+.off-track .subject h2 {
+  font-size: clamp(28px, 3.1vw, 52px);
+  margin: 6px 0 10px;
+}
+
+.off-track .subject header p {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.off-track .subject > div,
+.off-track .subject:nth-child(even) > div {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.5vw, 20px);
+  align-items: start;
+}
+
+.off-track .subject[data-count="1"] > div {
+  grid-template-columns: minmax(0, 440px);
+}
+
+.off-track .subject[data-count="3"] > div,
+.off-track .subject[data-count="5"] > div {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.25vw, 16px);
+}
+
+.off-track .subject[data-count="4"] > div,
+.off-track #yygs > div {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 1.2vw, 16px);
+}
+
+/* Remove wasted vertical staggered drop from atlas.css */
+.off-track .subject > div > .print:nth-child(2n),
+.off-track .subject > div > figure:nth-child(2n) {
+  margin-top: 0;
+}
+
+.off-track .subject .print {
+  margin: 0;
+  min-width: 0;
+  display: block;
+}
+
+.off-track .subject .print > a {
+  display: block;
+  line-height: 0;
+  overflow: hidden;
+  border: 1px solid rgba(17, 18, 17, 0.08);
+  background: #eae8e0;
+}
+
+.off-track .subject .print > a img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  max-height: 225px;
+  object-fit: cover;
+  object-position: 50% 35%;
+  display: block;
+}
+
+.off-track .subject .print > figcaption {
+  display: block;
+  position: static;
+  order: 1;
+  margin: 8px 0 0;
+  padding: 0;
+  line-height: 1.45;
+}
+
+/* Chapter-specific crop framing & anti-upscaling locks */
+.off-track #paper-craft .print > a img {
+  max-height: 240px;
+  object-position: 50% 58%;
+}
+
+.off-track #music .print > a img {
+  object-position: 50% 24%;
+}
+
+/* Prevent upscaling of kirigami-go-photoshoot.jpg (594x468) */
+.off-track #photography .print > a img {
+  max-height: 230px;
+  max-width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.off-track #photography .print:first-child > a img {
+  object-position: 50% 46%;
+}
+
+.off-track #photography .print:last-child > a img {
+  object-position: 50% 62%;
+}
+
+/* HARD REGRESSION LOCK: #club-activities tennis photos + exact 8.0px caption gap */
+.off-track #club-activities > div {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 20px);
+}
+
+.off-track #club-activities .print {
+  align-self: start;
+  display: block;
+  margin: 0;
+  height: auto;
+  overflow: visible;
+}
+
+.off-track #club-activities .print > a {
+  display: block;
+  line-height: 0;
+  border: 0;
+}
+
+.off-track #club-activities .print > a img {
+  width: 100%;
+  height: auto;
+  max-height: 280px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.off-track #club-activities .print:first-child > a img {
+  object-position: 50% 62%;
+}
+
+.off-track #club-activities .print:last-child > a img {
+  object-position: 50% 22%;
+}
+
+.off-track #club-activities .print > figcaption {
+  display: block;
+  position: static;
+  order: 1;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.off-track #yygs .print > a img {
+  max-height: 185px;
+  object-position: 50% 30%;
+}
+
+.off-track #trips .print > a img,
+.off-track #waic .print > a img {
+  max-height: 185px;
+}
+
+.off-track #ap-es .print > a img,
+.off-track #cars .print > a img {
+  max-height: 195px;
+}
+
+.off-track .index-aside {
+  padding: clamp(28px, 3.6vw, 48px) 0;
+}
+
+/* Tablet breakpoint for 4-column strips */
+@media (max-width: 1040px) {
+  .off-track .subject[data-count="4"] > div,
+  .off-track #yygs > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile (<= 780px): True scroll-linked zoom-out & 2-col asymmetric scattered collage */
+@media (max-width: 780px) {
+  .off-track .ot-collage-section {
+    height: auto;
+    padding-block: 18px 24px;
+  }
+
+  .off-track .ot-collage-sticky {
+    position: static;
+    height: auto;
+    overflow: visible;
+    padding: 0;
+  }
+
+  .off-track .ot-collage-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .off-track .ot-collage-progress {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 0;
+  }
+
+  .off-track .ot-collage-bar {
+    flex: 1;
+    width: auto;
+  }
+
+  .off-track .ot-collage-canvas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 10px;
+    align-items: start;
+    padding: 16px var(--edge) 10px;
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+
+  .off-track .ot-collage-card {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    z-index: 2;
+    gap: 4px;
+  }
+
+  .off-track .ot-collage-card.ot-collage-focal {
+    grid-column: 1 / -1;
+    width: 90%;
+    justify-self: center;
+    margin-bottom: 6px;
+    z-index: 4;
+    transform: scale(calc(1.08 - var(--zoom-p, 0) * 0.14))
+      rotate(calc(var(--zoom-p, 0) * var(--mtilt, -0.5deg)));
+  }
+
+  .off-track .ot-collage-card.ot-collage-focal .ot-card-frame {
+    max-height: 205px;
+  }
+
+  .off-track .ot-collage-card:not(.ot-collage-focal) {
+    margin-top: calc(var(--moffset, 0px) * 0.45);
+    transform: translate3d(
+        calc(var(--inv) * var(--mdx, 0px)),
+        calc(var(--inv) * var(--mdy, 14px)),
+        0
+      )
+      scale(calc(0.92 + var(--e) * 0.08))
+      rotate(calc(var(--e) * var(--mtilt, 0deg)));
+    opacity: calc(0.76 + var(--e) * 0.24);
+  }
+
+  .off-track .ot-collage-card:not(.ot-collage-focal) .ot-card-frame {
+    max-height: 158px;
+  }
+
+  /* Break 9 surrounding cards cleanly: 2+2+2 + 1 compact wide breather (#08) + 2 */
+  .off-track .ot-collage-card:nth-child(8) {
+    grid-column: 1 / -1;
+    width: 80%;
+    justify-self: end;
+    margin-top: 2px;
+  }
+
+  .off-track .ot-collage-card:nth-child(8) .ot-card-frame {
+    aspect-ratio: 16 / 9 !important;
+    max-height: 145px;
+  }
+
+  /* Compact Subject Index on Mobile */
+  .off-track .subject {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding-block: 14px;
+  }
+
+  .off-track .subject h2 {
+    font-size: clamp(24px, 6.4vw, 32px);
+    margin: 2px 0 4px;
+  }
+
+  .off-track .subject header p {
+    margin: 0 0 4px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .off-track .subject:has(> div:empty) p {
+    font-size: 20px;
+    line-height: 1.25;
+  }
+
+  .off-track .subject > div,
+  .off-track .subject:nth-child(even) > div,
+  .off-track .subject[data-count="4"] > div,
+  .off-track #yygs > div,
+  .off-track #club-activities > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 10px;
+  }
+
+  .off-track .subject[data-count="3"] > div,
+  .off-track .subject[data-count="5"] > div {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 8px;
+  }
+
+  .off-track .subject[data-count="1"] > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .off-track .subject figure:before {
+    margin-bottom: 5px;
+  }
+
+  .off-track .subject .print > a img {
+    max-height: 136px;
+  }
+
+  .off-track .subject[data-count="1"] .print > a img {
+    max-height: 168px;
+  }
+
+  .off-track .subject .print > figcaption {
+    font-size: 9.5px;
+    line-height: 1.35;
+    margin-top: 6px;
+  }
+
+  .off-track #photography .print > a img {
+    max-height: 136px;
+  }
+
+  /* Re-assert exact 8.0px tennis caption lock on mobile */
+  .off-track #club-activities .print > a img {
+    width: 100%;
+    height: auto;
+    max-height: 280px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+  }
+
+  .off-track #club-activities .print > figcaption {
+    margin: 8px 0 0;
+    position: static;
+  }
+
+  .off-track .index-aside {
+    padding: 20px 0;
+  }
+
+  .off-track .index-aside p {
+    font-size: 22px;
+    margin: 8px 0;
+  }
+}
+
+/* Mobile (<= 700px): Clean h1 horizontal padding while preserving ~9px banner overlap */
+@media (max-width: 700px) {
+  .off-track .spread-head {
+    padding-top: 28px;
+    padding-bottom: 0;
+  }
+
+  .off-track .spread-head h1 {
+    padding-inline: var(--edge);
+  }
+
+  .off-track .offtrack-hero-morph {
+    margin: -0.574rem 0 0;
+  }
+
+  .off-track .offtrack-hero-morph .index-banner {
+    height: 176px;
+  }
+}
+
+/* Honor prefers-reduced-motion: reduce */
+@media (prefers-reduced-motion: reduce) {
+  .off-track .offtrack-hero-morph,
+  .off-track .offtrack-hero-morph .morph-base {
+    transform: none !important;
+  }
+
+  .off-track .ot-collage-section {
+    --zoom-p: 1 !important;
+    height: auto;
+    padding-block: 28px 36px;
+  }
+
+  .off-track .ot-collage-sticky {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+
+  .off-track .ot-collage-bar span {
+    transform: scaleX(1) !important;
+  }
+
+  .off-track .ot-collage-canvas {
+    min-height: clamp(560px, 68vh, 700px);
+  }
+
+  .off-track .ot-collage-card:not(.ot-collage-focal) {
+    transform: translate3d(-50%, -50%, 0) scale(1) rotate(var(--r1, 0deg)) !important;
+    opacity: 1 !important;
+  }
+
+  .off-track .ot-collage-card.ot-collage-focal {
+    transform: translate3d(-50%, -50%, 0) scale(0.88) rotate(var(--r1, -0.8deg)) !important;
+    opacity: 1 !important;
+  }
+
+  .off-track .ot-card-frame img {
+    transition: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 780px) {
+  .off-track .ot-collage-canvas {
+    min-height: 0;
+  }
+
+  .off-track .ot-collage-card,
+  .off-track .ot-collage-card.ot-collage-focal,
+  .off-track .ot-collage-card:not(.ot-collage-focal) {
+    transform: rotate(var(--mtilt, 0deg)) !important;
+    opacity: 1 !important;
+  }
+}

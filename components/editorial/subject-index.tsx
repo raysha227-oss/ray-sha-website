@@ -88,8 +88,8 @@ const records = [
     id: "yygs",
     subject: "School life",
     title: "Yale Young Global Scholars",
-    body: "Summer 2025 at Yale—living in Pierson College, my capstone group, YYGS family, our last night, and departure day.",
-    images: photos.yygs.slice(0, 6),
+    body: "Summer 2025 at Yale—living in Pierson College, presenting with my capstone group, YYGS family, and departure day.",
+    images: [photos.yygs[0], photos.yygs[1], photos.yygs[2], photos.yygs[5]],
   },
   {
     id: "trips",
@@ -152,7 +152,12 @@ export function SubjectIndex() {
         {records
           .filter((r) => subject === "All" || subject === r.subject)
           .map((r) => (
-            <section id={r.id} key={r.id} className="subject">
+            <section
+              id={r.id}
+              key={r.id}
+              className="subject"
+              data-count={r.images.length}
+            >
               <header>
                 <small>{r.subject}</small>
                 <h2 id={r.id === "art" ? "notes" : undefined}>{r.title}</h2>
@@ -161,11 +166,7 @@ export function SubjectIndex() {
               </header>
               <div>
                 {r.images.map((photo) => (
-                  <JournalPhoto
-                    photo={photo}
-                    key={photo.src}
-
-                  />
+                  <JournalPhoto photo={photo} key={photo.src} />
                 ))}
               </div>
             </section>

@@ -25,9 +25,14 @@ export default function Home() {
             Ray <em>Sha</em>
           </h1>
           <div className="river-hud">
-            <small className="hud-index" aria-hidden="true">01 // SH</small>
-            <span>Shanghai　31.23° N<ShanghaiTemp /></span>
-            <small>Builder · Art · Warm-hearted</small>
+            <small className="hud-index" aria-hidden="true">
+              01 // SH
+            </small>
+            <span>
+              Shanghai 31.23° N
+              <ShanghaiTemp />
+            </span>
+            <small>Kirigami · Sensors · Erhu</small>
           </div>
         </section>
         <div className="intro-strip">
@@ -45,7 +50,11 @@ export default function Home() {
           </div>
         </div>
         <SignatureScrollStage />
-        <img className="river-break" src="/media/home-field-break.webp" alt="Golden-green rice fields lined by pine trees under a clear sky." />
+        <img
+          className="river-break"
+          src="/media/home-field-break.webp"
+          alt="Golden-green rice fields lined by pine trees under a clear sky."
+        />
         <section className="artifact-band">
           <h2>
             Things in <em>motion</em>
@@ -85,9 +94,13 @@ export default function Home() {
                 <div className="artifact-frame">
                   <img src={"/media/" + still} alt="" loading="lazy" />
                   <img src={"/media/" + action} alt="" loading="lazy" />
-                  <small aria-hidden="true">{String(index + 1).padStart(2, "0")}</small>
+                  <small aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </small>
                 </div>
-                <span>{label} <b>{year}</b></span>
+                <span>
+                  {label} <b>{year}</b>
+                </span>
               </a>
             ))}
           </div>
@@ -120,7 +133,9 @@ export default function Home() {
             </a>
           </div>
         </section>
-        <h2 className="deck-title">Everyday <em>frames</em></h2>
+        <h2 className="deck-title">
+          Everyday <em>frames</em>
+        </h2>
         <section className="candid-deck" aria-label="Everyday photographs">
           {[
             ["library-friend.jpg", "With Andrea at Yale’s library"],

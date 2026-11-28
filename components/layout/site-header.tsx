@@ -11,14 +11,15 @@ const links = [
   ["About", "/about"],
 ];
 const frames = [
-  "econ-travel.jpg",
-  "robot-control-board.jpg",
+  "kirigami-prototype.jpg",
   "cooking-kitchen.jpg",
-  "welcome-team.webp",
+  "econ-travel.jpg",
+  "asb-summer-bash-1.jpg",
 ];
+type MenuHighlight = number | "all";
 export function SiteHeader({ active = "Home" }: { active?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [highlight, setHighlight] = useState(-1);
+  const [highlight, setHighlight] = useState<MenuHighlight>(-1);
   return (
     <header className="mast">
       <a href="/" className="wordmark" aria-label="Ray Sha home">
@@ -27,6 +28,7 @@ export function SiteHeader({ active = "Home" }: { active?: string }) {
       <RayMark className="mast-signature" />
       <div className="mast-tools">
         <button
+          type="button"
           className="menu-key"
           onClick={() => dialog.current?.showModal()}
           aria-haspopup="dialog"
@@ -39,13 +41,18 @@ export function SiteHeader({ active = "Home" }: { active?: string }) {
         ref={dialog}
         aria-label="Site menu"
         data-lenis-prevent
+        onClose={() => setHighlight(-1)}
       >
         <div className="menu-top">
           <span className="wordmark">
             Ray <b>Sha</b>
           </span>
           <Signature className="menu-signature" />
-          <button className="menu-key" onClick={() => dialog.current?.close()}>
+          <button
+            type="button"
+            className="menu-key"
+            onClick={() => dialog.current?.close()}
+          >
             Close ×
           </button>
         </div>
@@ -58,7 +65,9 @@ export function SiteHeader({ active = "Home" }: { active?: string }) {
                 src={"/media/" + f}
                 alt=""
                 loading="lazy"
-                className={highlight === i ? "lit" : ""}
+                className={
+                  highlight === "all" || highlight === i ? "lit" : undefined
+                }
               />
             ))}
           </div>
@@ -71,19 +80,25 @@ export function SiteHeader({ active = "Home" }: { active?: string }) {
               }
             }}
           >
-            {links.map(([name, href], i) => (
-              <a
-                key={name}
-                href={href}
-                aria-current={name === active ? "page" : undefined}
-                onMouseEnter={() => setHighlight(i - 1)}
-                onFocus={() => setHighlight(i - 1)}
-                onClick={() => dialog.current?.close()}
-              >
-                <small aria-hidden="true">0{i + 1}</small>
-                <RollingText>{name}</RollingText>
-              </a>
-            ))}
+            {links.map(([name, href], i) => {
+              const targetHighlight: MenuHighlight = i === 0 ? "all" : i - 1;
+              return (
+                <a
+                  key={name}
+                  href={href}
+                  aria-current={name === active ? "page" : undefined}
+                  onMouseEnter={() => setHighlight(targetHighlight)}
+                  onFocus={() => setHighlight(targetHighlight)}
+                  onClick={() => {
+                    setHighlight(-1);
+                    dialog.current?.close();
+                  }}
+                >
+                  <small aria-hidden="true">0{i + 1}</small>
+                  <RollingText>{name}</RollingText>
+                </a>
+              );
+            })}
           </nav>
         </div>
       </dialog>

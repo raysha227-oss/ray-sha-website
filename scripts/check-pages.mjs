@@ -31,8 +31,8 @@ for (const page of pages) {
   assert.match(html, /<h1\b/, `${page} needs a page heading`);
   if (page === "/off-track") {
     assert.ok(
-      html.includes("Off") && html.includes("Filter by subject"),
-      "Off Track renders its own heading",
+      html.includes("After Hours") && html.includes("Filter by subject"),
+      "After Hours renders its own heading",
     );
     assert.ok(
       html.includes("asb-events"),

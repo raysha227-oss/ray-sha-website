@@ -4,6 +4,7 @@ import { RollingText } from "../layout/rolling-text";
 import { HorizontalScrollStage } from "./HorizontalScrollStage";
 import { JournalPhoto } from "./journal-photo";
 import type { GalleryPhoto } from "./photo-slider";
+
 export function ProjectRecord({
   number,
   title,
@@ -24,7 +25,15 @@ export function ProjectRecord({
       <SiteHeader active="Field Work" />
       <main className="project" id="main-content" tabIndex={-1}>
         <div className="project-spec">
-          <small>{number}{" // "}{{ "01": "Kirigami", "02": "Pesticide Array", "03": "Sensor" }[number]}</small>
+          <small>
+            {number}
+            {" // "}
+            {
+              { "01": "Kirigami", "02": "Pesticide Array", "03": "Sensor" }[
+                number
+              ]
+            }
+          </small>
           {specs.map(([label, value]) => (
             <div key={label}>
               <small>{label}</small>
@@ -34,7 +43,7 @@ export function ProjectRecord({
         </div>
         <article className="project-intro">
           <a className="return" href="/work#research">
-            <RollingText>← Back to work</RollingText>
+            <RollingText>← Back to Field Work</RollingText>
           </a>
           <h1>{title}</h1>
           {children}

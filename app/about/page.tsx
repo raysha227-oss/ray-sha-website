@@ -58,7 +58,7 @@ export default function AboutPage() {
             <Signature className="scroll-stroke" />
             <div className="about-personal-links">
               <a href="/off-track">
-                <RollingText>Off Track</RollingText>
+                <RollingText>After Hours</RollingText>
               </a>
               <a href="https://raysha1.medium.com/">
                 <RollingText>Medium ↗</RollingText>
@@ -67,7 +67,7 @@ export default function AboutPage() {
                 <RollingText>Notes</RollingText>
               </a>
               <a href="/work">
-                <RollingText>Work</RollingText>
+                <RollingText>Field Work</RollingText>
               </a>
             </div>
           </div>

@@ -34,8 +34,11 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <nav aria-label="External links">
+        <nav aria-label="Archive and external links">
           <small>Archive</small>
+          <a href="/work/pesticide-array">
+            <RollingText>Pesticide Array</RollingText>
+          </a>
           <a href="/work/kirigami">
             <RollingText>Kirigami</RollingText>
           </a>

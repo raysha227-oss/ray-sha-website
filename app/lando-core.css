@@ -1,0 +1,686 @@
+/* Lando 1:1 Core Overrides — Header, Full-Screen Menu, Home Hero, Signature Stage, Fanned Deck, Curved Footer, Global Tabular Numerals */
+
+/* -------------------------------------------------------------------------- */
+/* 1. Floating 64px Header & Dead-Center Kirigami Mark                        */
+/* -------------------------------------------------------------------------- */
+.mast {
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  box-shadow: none;
+}
+
+.mast .wordmark,
+.menu-top .wordmark {
+  display: inline-grid;
+  grid-auto-flow: row;
+  justify-items: start;
+  align-content: center;
+  gap: 1px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 0.84;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.mast .wordmark b,
+.menu-top .wordmark b {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 1em;
+  line-height: 0.84;
+  letter-spacing: inherit;
+}
+
+.mast .mast-signature,
+.mast .ray-mark.mast-signature {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 30px;
+  height: 30px;
+  transform: translate(-50%, -50%);
+  stroke: none;
+}
+
+.mast .menu-key,
+.menu-top .menu-key {
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 999px;
+  font-family: var(--font-caption);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: none;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.mast .menu-key:is(:hover, :focus-visible),
+.home-canvas .mast .menu-key:is(:hover, :focus-visible) {
+  background: #74b49b;
+  color: #0a0b0a;
+}
+
+@media (max-width: 430px) {
+  .mast .mast-signature,
+  .mast .ray-mark.mast-signature {
+    left: 50%;
+    top: 50%;
+    width: 28px;
+    height: 28px;
+    transform: translate(-50%, -50%);
+  }
+
+  .mast .menu-key,
+  .menu-top .menu-key {
+    padding: 10px 14px;
+    gap: 8px;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* 2. Full-Screen Split Menu                                                  */
+/* -------------------------------------------------------------------------- */
+.atlas .atlas-menu {
+  background: #0a0b0a;
+  color: #f4f3ee;
+  box-shadow: none;
+}
+
+.atlas-menu::backdrop {
+  background: #0a0b0a;
+}
+
+.atlas-menu .menu-top {
+  height: 64px;
+  border-bottom: 1px solid rgba(244, 243, 238, 0.1);
+}
+
+.atlas-menu .menu-top .wordmark {
+  color: #f4f3ee;
+}
+
+.atlas-menu .menu-top .menu-key {
+  background: #f4f3ee;
+  color: #0a0b0a;
+}
+
+.atlas-menu .menu-top .menu-key:is(:hover, :focus-visible) {
+  background: #74b49b;
+  color: #0a0b0a;
+}
+
+.atlas-menu .menu-top .menu-signature {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(104px, 10vw, 148px);
+  stroke: #74b49b;
+  stroke-width: 5;
+}
+
+.atlas-menu .menu-contours {
+  color: #74b49b;
+  opacity: 0.06;
+}
+
+.atlas-menu .menu-body {
+  min-height: calc(100dvh - 64px);
+}
+
+.menu-photos img,
+.menu-photos img:nth-child(odd) {
+  --menu-y: 0px;
+  width: 100%;
+  height: 24vh;
+  object-fit: cover;
+  filter: grayscale(100%);
+  opacity: 0.58;
+  transform: translateY(var(--menu-y)) scale(1);
+  transition:
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 320ms ease,
+    filter 320ms ease;
+}
+
+.menu-photos img:nth-child(odd) {
+  --menu-y: 3vh;
+}
+
+.menu-photos img.lit,
+.menu-photos img:nth-child(odd).lit {
+  filter: grayscale(0%);
+  opacity: 1;
+  transform: translateY(var(--menu-y)) scale(1.03);
+}
+
+.menu-body nav {
+  gap: 6px;
+}
+
+.menu-body nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 18px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: normal;
+  font-size: clamp(48px, 6.8vw, 112px);
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: #f4f3ee;
+  transition: color 200ms ease;
+}
+
+.menu-body nav a small {
+  font-family: var(--font-caption);
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: #74b49b;
+}
+
+.menu-body nav a:is([aria-current="page"], :hover, :focus-visible) {
+  font-family: var(--font-display);
+  font-style: normal;
+  color: #74b49b;
+}
+
+.menu-body nav a::after {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 52%;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #74b49b;
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.menu-body nav a:is([aria-current="page"], :hover, :focus-visible)::after {
+  display: block;
+  transform: scaleX(1);
+}
+
+@media (max-width: 700px) {
+  .atlas-menu .menu-top .menu-signature {
+    width: 92px;
+  }
+
+  .menu-photos {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  .menu-photos img,
+  .menu-photos img:nth-child(odd) {
+    --menu-y: 0px;
+    height: 12vh;
+  }
+
+  .menu-photos img.lit,
+  .menu-photos img:nth-child(odd).lit {
+    transform: translateY(0px) scale(1.03);
+  }
+
+  .menu-body nav a {
+    font-size: clamp(42px, 12.5vw, 72px);
+    gap: 12px;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* 3. Home Hero — Exact 100svh Composition & GPU Clip-Path Dual Layer         */
+/* -------------------------------------------------------------------------- */
+.river.portrait-cover {
+  height: calc(100svh - 64px);
+  min-height: 520px;
+  background: #f6f5f0;
+  --cover-title: clamp(4.5rem, 13.8vw, 12.5rem);
+  --cover-top: clamp(20px, 3vh, 40px);
+  --hero-img-top: clamp(72px, 11vh, 116px);
+  --hero-img-pos: 54% bottom;
+  --hero-p: 0;
+}
+
+.portrait-cover::before {
+  color: #141614;
+  opacity: 0.06;
+  z-index: -3;
+}
+
+.portrait-cover h1 {
+  position: absolute;
+  left: var(--edge);
+  right: auto;
+  top: var(--cover-top);
+  bottom: auto;
+  z-index: -1;
+  margin: 0;
+  color: #141614;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--cover-title);
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  pointer-events: none;
+  transform: translate3d(0, calc(var(--hero-p, 0) * -28px), 0);
+  will-change: transform;
+}
+
+.portrait-cover h1 em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1em;
+  line-height: 0.85;
+  letter-spacing: inherit;
+}
+
+/* Base cutout and cursor-revealed alternate portrait share identical geometry */
+.portrait-cover > img,
+.portrait-cover .hero-peek img {
+  position: absolute;
+  top: var(--hero-img-top);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: calc(100% - var(--hero-img-top));
+  max-height: 100%;
+  object-fit: contain;
+  object-position: var(--hero-img-pos);
+  transform: translate3d(0, calc(var(--hero-p, 0) * 24px), 0)
+    scale(calc(1 + var(--hero-p, 0) * 0.035));
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+.portrait-cover > img {
+  z-index: 0;
+}
+
+.portrait-cover .hero-peek {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: default;
+  touch-action: pan-y;
+}
+
+.portrait-cover .hero-peek:focus-visible {
+  outline: 2px solid #245747;
+  outline-offset: -4px;
+}
+
+.portrait-cover .hero-peek > span {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background-color: #f6f5f0;
+  clip-path: circle(0px at 50% 50%);
+  transition: none;
+  pointer-events: none;
+  will-change: clip-path, opacity;
+  isolation: isolate;
+}
+
+.portrait-cover .hero-peek > span::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  color: #141614;
+  background: currentColor;
+  mask: url("./crease-contours.svg") repeat;
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.portrait-cover .hero-peek > span > img {
+  z-index: 1;
+}
+
+.portrait-cover .river-hud {
+  position: absolute;
+  left: var(--edge);
+  bottom: 24px;
+  z-index: 3;
+  pointer-events: none;
+  background-color: #f6f5f0;
+  color: #245747;
+  border-color: rgba(36, 87, 71, 0.48);
+  box-shadow: none;
+}
+
+@media (max-width: 700px) {
+  .river.portrait-cover {
+    height: calc(100svh - 64px);
+    min-height: 520px;
+    --hero-img-top: 96px;
+    --hero-img-pos: center bottom;
+  }
+
+  .portrait-cover h1 {
+    left: var(--edge);
+    right: var(--edge);
+    top: 22px;
+    bottom: auto;
+    z-index: 2;
+    font-size: clamp(3.75rem, 19.5vw, 5.2rem);
+    line-height: 0.86;
+    transform: none;
+  }
+
+  .portrait-cover > img,
+  .portrait-cover .hero-peek img {
+    top: var(--hero-img-top);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: calc(100% - var(--hero-img-top));
+    max-height: 100%;
+    object-fit: contain;
+    object-position: var(--hero-img-pos);
+    transform: none;
+  }
+
+  .portrait-cover .river-hud {
+    bottom: 16px;
+    left: var(--edge);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* 4. Home Rhythm — Signature Stage, Fanned Deck & Ledger Focus               */
+/* -------------------------------------------------------------------------- */
+.sig-row-a em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.015em;
+  color: #74b49b;
+}
+
+.build-preview-foot .signature {
+  stroke: #74b49b;
+  stroke-width: 5;
+}
+
+.ledger-row {
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.ledger-row:focus-visible {
+  z-index: 4;
+}
+
+@media (hover: hover) and (min-width: 800px) {
+  .ledger-row:is(:hover, :focus-visible) {
+    z-index: 4;
+  }
+
+  .ledger-row:focus-visible img {
+    left: auto;
+    right: clamp(48px, 8vw, 120px);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
+.deck-title {
+  margin: 0;
+  padding: clamp(48px, 6vw, 84px) var(--edge) 0;
+  background: #f6f5f0;
+  color: #111211;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 5.6vw, 5.2rem);
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+
+.deck-title em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  color: #245747;
+}
+
+.candid-deck {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #f6f5f0;
+  color: #111211;
+  min-height: clamp(240px, 31vw, 410px);
+  padding: clamp(28px, 4vw, 56px) var(--edge) clamp(44px, 6vw, 80px);
+}
+
+.candid-deck figure {
+  position: absolute;
+  width: clamp(134px, 14vw, 204px);
+  margin: 0;
+  padding: 5px;
+  background: #ffffff;
+  border: 1px solid rgba(17, 18, 17, 0.1);
+  box-shadow: none;
+  animation: none;
+  transform: translate3d(
+      calc(var(--card) * 108% * var(--fan, 1)),
+      calc(var(--card) * var(--card) * 5px * var(--fan, 1)),
+      0
+    )
+    rotate(calc(var(--card) * 4.5deg * var(--fan, 1)));
+  will-change: transform;
+}
+
+.candid-deck figure:hover {
+  z-index: 3;
+}
+
+@media (max-width: 700px) {
+  .candid-deck {
+    min-height: 256px;
+    padding: 32px 16px 48px;
+    overflow: hidden;
+  }
+
+  .candid-deck figure {
+    width: clamp(82px, 23vw, 108px);
+    padding: 4px;
+    transform: translate3d(
+        calc(var(--card) * 68% * var(--fan, 1)),
+        calc(var(--card) * var(--card) * 5px * var(--fan, 1)),
+        0
+      )
+      rotate(calc(var(--card) * 5deg * var(--fan, 1)));
+  }
+
+  .candid-deck figcaption {
+    font-size: 9px;
+    line-height: 1.25;
+    padding: 3px 2px 1px;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* 5. Curved Obsidian Footer & Crisp Always-Visible Signature                 */
+/* -------------------------------------------------------------------------- */
+.closing-card {
+  box-shadow: none;
+}
+
+.closing-card .footer-centerpiece {
+  align-self: end;
+}
+
+.closing-card .footer-signature .signature,
+.closing-card .footer-signature .signature path {
+  animation: none;
+  stroke: #74b49b;
+  stroke-width: 5.5;
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+
+.atlas .closing .colophon {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 780px) {
+  .closing-card {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 32px 16px;
+    padding: 36px 24px 0;
+  }
+
+  .closing-card nav {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .closing-card nav:last-of-type {
+    grid-column: 2;
+    grid-row: 1;
+    justify-items: end;
+    text-align: right;
+  }
+
+  .closing-card .footer-centerpiece {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-bottom: 0;
+    align-self: end;
+  }
+
+  .closing-card .footer-bust {
+    width: clamp(200px, 62vw, 280px);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* 6. Reduced Motion Overrides                                                */
+/* -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .mast .menu-key,
+  .menu-top .menu-key,
+  .menu-photos img,
+  .menu-photos img:nth-child(odd),
+  .menu-body nav a,
+  .menu-body nav a::after,
+  .ledger-row,
+  .candid-deck figure img {
+    transition: none;
+  }
+
+  .portrait-cover h1,
+  .portrait-cover > img,
+  .portrait-cover .hero-peek img {
+    transform: none !important;
+  }
+
+  .candid-deck {
+    --fan: 1 !important;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* 7. Global Tabular Numerals Without Slashed Zeros                           */
+/*    Overrides font: shorthand resets in atlas.css across all routes         */
+/* -------------------------------------------------------------------------- */
+:root,
+body,
+.atlas,
+.atlas small,
+.atlas time,
+.atlas code,
+.atlas dt,
+.atlas summary,
+.river-hud,
+.river-hud span,
+.river-hud small,
+.shanghai-temp,
+.project-spec strong,
+.project-spec dt,
+.project-spec dd,
+.project-plates small,
+.notebook-grid article::before,
+.atlas .notebook-grid article::before,
+.artifact-grid span,
+.artifact-grid b,
+.artifact-frame small,
+.spec-frame dt,
+.spec-frame dd,
+.spec-frame small,
+.menu-body nav a small,
+.cipher-label,
+.cipher-box input,
+.cipher-out,
+.cipher-key summary,
+.cipher-key dl,
+.work-stats b,
+.stat-stage-cell b,
+.stat-stage-cell small,
+.stat-stage-hint,
+.stat-stage-preview small,
+.manifesto-head small,
+.atlas .closing .colophon,
+.atlas .closing .colophon small,
+.closing-card nav a,
+.closing-card nav small,
+.seasons-row,
+.seasons-row strong,
+.seasons-th,
+.hscroll-meta,
+.hall-card-index,
+.hall-card-meta small,
+.hall-dialog-sub,
+.hall-dialog-info dt,
+.hall-dialog-info dd,
+.hall-close,
+.sig-kicker,
+.hstage-title small,
+.hstage-index,
+.ledger-row small,
+.atlas .print figcaption,
+.atlas .work-record summary small,
+.atlas .ot-collage-tag,
+.work-record summary small,
+.ot-collage-tag {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "zero" 0;
+}

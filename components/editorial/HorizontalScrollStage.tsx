@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useRef, type ReactNode } from "react";
 
+const STICKY_OFFSET = 64;
+
 export function HorizontalScrollStage({
   id,
   kicker,
@@ -41,11 +43,6 @@ export function HorizontalScrollStage({
       if (barRef.current) barRef.current.style.transform = "scaleX(1)";
     }
 
-    if (mqReduce.matches || mqMobile.matches) {
-      resetStatic();
-      return;
-    }
-
     let frame = 0;
 
     function update() {
@@ -55,25 +52,30 @@ export function HorizontalScrollStage({
         return;
       }
 
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
+      const vw = outer!.clientWidth || window.innerWidth;
+      const vh = Math.max(360, window.innerHeight - STICKY_OFFSET);
       const trackWidth = track!.scrollWidth;
 
-      // Stage cards to the right so scrolling down glides them in from the right
-      const startX = Math.round(vw * 0.16);
+      // Stage cards slightly right so scrolling down glides them in smoothly
+      const startX = Math.round(vw * 0.12);
       const endMargin = Math.max(48, Math.round(vw * 0.06));
       const endX = Math.min(0, vw - trackWidth - endMargin);
       const totalShift = Math.max(0, startX - endX);
 
-      // Calibrate vertical scroll height proportionally to horizontal travel
-      const desiredHeight = Math.round(vh + Math.max(vh * 0.5, totalShift * 0.85));
+      // Brisk 0.55x vertical-to-horizontal ratio avoids multi-thousand-pixel scroll marathons
+      const desiredHeight = Math.round(
+        vh + Math.max(vh * 0.45, totalShift * 0.55),
+      );
       if (Math.abs(outer!.offsetHeight - desiredHeight) > 4) {
         outer!.style.height = `${desiredHeight}px`;
       }
 
       const rect = outer!.getBoundingClientRect();
       const scrollSpan = Math.max(1, desiredHeight - vh);
-      const progress = Math.max(0, Math.min(1, -rect.top / scrollSpan));
+      const progress = Math.max(
+        0,
+        Math.min(1, (STICKY_OFFSET - rect.top) / scrollSpan),
+      );
       const currentX = startX - progress * totalShift;
 
       track!.style.transform = `translate3d(${currentX.toFixed(1)}px, 0, 0)`;
@@ -97,14 +99,20 @@ export function HorizontalScrollStage({
 
     const ro = new ResizeObserver(queue);
     ro.observe(track);
+    ro.observe(outer);
     update();
     addEventListener("scroll", queue, { passive: true });
     addEventListener("resize", queue);
+    mqReduce.addEventListener("change", queue);
+    mqMobile.addEventListener("change", queue);
+
     return () => {
       cancelAnimationFrame(frame);
       ro.disconnect();
       removeEventListener("scroll", queue);
       removeEventListener("resize", queue);
+      mqReduce.removeEventListener("change", queue);
+      mqMobile.removeEventListener("change", queue);
     };
   }, []);
 

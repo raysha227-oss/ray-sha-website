@@ -1,12 +1,12 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 const STATS = [
   {
-    value: 3,
+    value: 2,
     pad: 2,
     label: "Core builds",
-    detail: "Kirigami robot · Sensor array · Pesticide study",
+    detail: "Kirigami robot · Pesticide Array",
   },
   {
     value: 14,
@@ -24,7 +24,7 @@ const STATS = [
 
 const TRAIL_PHOTOS = [
   "sampler-0.jpg",
-  "sensors-11.jpg",
+  "sensors-14.jpg",
   "eclub-field-setup.jpg",
   "mock-trial-argument.jpg",
   "tv-filming-close.jpg",
@@ -37,16 +37,31 @@ const TRAIL_PHOTOS = [
 
 export function WorkStatStage() {
   const stageRef = useRef<HTMLElement>(null);
+  const numRefs = useRef<(HTMLElement | null)[]>([]);
   const prevPos = useRef<{ x: number; y: number } | null>(null);
   const distRef = useRef(0);
   const nextIdx = useRef(0);
-  const [counts, setCounts] = useState<number[]>(STATS.map((s) => s.value));
   const hasCounted = useRef(false);
 
   useEffect(() => {
     const el = stageRef.current;
     if (!el) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // Avoid jarring jump-down flash if the stat strip is already visible on initial load.
+    const initialRect = el.getBoundingClientRect();
+    if (initialRect.top < window.innerHeight * 0.96) {
+      hasCounted.current = true;
+      return;
+    }
+
+    // Prepare below-the-fold counters at 00 before entry so count-up only ever rises.
+    STATS.forEach((stat, i) => {
+      const node = numRefs.current[i];
+      if (node) node.textContent = "0".repeat(stat.pad);
+    });
+
+    let rafId = 0;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -55,18 +70,34 @@ export function WorkStatStage() {
         observer.disconnect();
         const start = performance.now();
         const duration = 720;
+
         function tick(now: number) {
           const t = Math.min(1, (now - start) / duration);
           const eased = 1 - Math.pow(1 - t, 3);
-          setCounts(STATS.map((s) => Math.max(1, Math.round(s.value * eased))));
-          if (t < 1) requestAnimationFrame(tick);
+          STATS.forEach((stat, i) => {
+            const node = numRefs.current[i];
+            if (!node) return;
+            const current =
+              t >= 1 ? stat.value : Math.round(stat.value * eased);
+            node.textContent = String(current).padStart(stat.pad, "0");
+          });
+          if (t < 1) {
+            rafId = requestAnimationFrame(tick);
+          } else {
+            rafId = 0;
+          }
         }
-        requestAnimationFrame(tick);
+
+        rafId = requestAnimationFrame(tick);
       },
       { threshold: 0.25 },
     );
     observer.observe(el);
-    return () => observer.disconnect();
+
+    return () => {
+      observer.disconnect();
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   function handlePointerMove(e: React.PointerEvent<HTMLElement>) {
@@ -135,7 +166,13 @@ export function WorkStatStage() {
       <div className="stat-stage-grid">
         {STATS.map((stat, i) => (
           <div key={stat.label} className="stat-stage-cell">
-            <b>{String(counts[i]).padStart(stat.pad, "0")}</b>
+            <b
+              ref={(el) => {
+                numRefs.current[i] = el;
+              }}
+            >
+              {String(stat.value).padStart(stat.pad, "0")}
+            </b>
             <small>{stat.label}</small>
             <span>{stat.detail}</span>
           </div>

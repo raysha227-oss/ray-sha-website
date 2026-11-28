@@ -4,6 +4,9 @@ import { siteMetadata } from "@/lib/metadata/site";
 import "./globals.css";
 import "./editorial.css";
 import "./atlas.css";
+import "./lando-core.css";
+import "./lando-work.css";
+import "./lando-offtrack.css";
 import { SmoothScroll, CurtainTransition } from "@/components/layout/motion";
 
 export const metadata: Metadata = {

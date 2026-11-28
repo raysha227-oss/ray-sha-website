@@ -23,10 +23,12 @@ export function SignatureScrollStage() {
     function update() {
       frame = 0;
       const rect = outer!.getBoundingClientRect();
-      const span = outer!.offsetHeight - window.innerHeight;
-      if (span <= 0) return;
+      const stickyOffset = 64;
+      const vh = window.innerHeight;
+      const stickyH = Math.max(1, vh - stickyOffset);
+      const span = Math.max(1, outer!.offsetHeight - stickyH);
 
-      const p = Math.max(0, Math.min(1, -rect.top / span));
+      const p = Math.max(0, Math.min(1, (stickyOffset - rect.top) / span));
 
       // Beat 1 (0 -> 0.34): photo shrinks smoothly from 1.24 -> 0.84
       const shrinkT = Math.max(0, Math.min(1, p / 0.34));
@@ -38,7 +40,8 @@ export function SignatureScrollStage() {
 
       // Beat 3 (0.30 -> 0.76): Ray's signature draws itself stroke-by-stroke across the portrait
       const sigT = Math.max(0, Math.min(1, (p - 0.3) / 0.46));
-      const sigEase = sigT < 0.5 ? 2 * sigT * sigT : 1 - Math.pow(-2 * sigT + 2, 2) / 2;
+      const sigEase =
+        sigT < 0.5 ? 2 * sigT * sigT : 1 - Math.pow(-2 * sigT + 2, 2) / 2;
 
       // Beat 4 (0.78 -> 1.0): clean outro lift & settle
       const outroT = Math.max(0, Math.min(1, (p - 0.78) / 0.22));
@@ -57,7 +60,7 @@ export function SignatureScrollStage() {
 
     update();
     addEventListener("scroll", queue, { passive: true });
-    addEventListener("resize", queue);
+    addEventListener("resize", queue, { passive: true });
     return () => {
       cancelAnimationFrame(frame);
       removeEventListener("scroll", queue);
@@ -66,13 +69,11 @@ export function SignatureScrollStage() {
   }, []);
 
   return (
-    <section
-      ref={outerRef}
-      className="sig-stage"
-      aria-label="Message from Ray"
-    >
+    <section ref={outerRef} className="sig-stage" aria-label="Message from Ray">
       <div className="sig-sticky">
-        <small className="sig-kicker">Message from Ray{" // "}Shanghai 31.23° N</small>
+        <small className="sig-kicker">
+          Message from Ray{" // "}Shanghai 31.23° N
+        </small>
 
         <div className="sig-marquee" aria-hidden="true">
           <div className="sig-marquee-row sig-row-a">
@@ -93,7 +94,7 @@ export function SignatureScrollStage() {
           <div className="sig-photo-wrap">
             <img
               src="/media/home-note-ray.webp"
-              alt="Monochrome portrait of Ray Sha"
+              alt="Ray working at his wooden desk beneath a ring lamp at dusk."
               loading="lazy"
             />
           </div>

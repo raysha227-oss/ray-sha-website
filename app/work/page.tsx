@@ -49,16 +49,86 @@ const SEASONS_LEDGER = [
 ] as const;
 
 const REEL_ITEMS: HorizontalReelItem[] = [
+  { year: "2026", tag: "ECOSOC 2026", photo: photos.ecosoc[1] },
   { year: "2026", tag: "Welcome Party", photo: photos.welcome[0] },
   { year: "2026", tag: "ASB Planning", photo: photos.welcome[1] },
   { year: "2025", tag: "SEMT Finals", photo: photos.mockTrial[0] },
   { year: "2025", tag: "Cross-Exam", photo: photos.mockTrial[4] },
   { year: "2025", tag: "PPMT Round", photo: photos.mockTrial[7] },
   { year: "2025", tag: "Team Brief", photo: photos.mockTrial[11] },
-  { year: "2024", tag: "Mock Trial", photo: galleries.mockTrial[0] },
   { year: "2024", tag: "Preparation", photo: galleries.mockTrial[1] },
   { year: "2023", tag: "ASB Campaign", photo: galleries.asb[2] },
 ];
+
+const EXPERIENCE_RECORDS = [
+  {
+    id: "ecosoc",
+    index: "01",
+    period: "2026",
+    title: "ECOSOC Youth Forum 2026",
+    role: "Youth Delegate",
+    scope: "Water data equality · Governance",
+    detail:
+      "Presented on water data equality, interoperability, and decentralized sensing—connecting my kirigami robot, low-cost drones, and edge computing to three governance proposals: a UNEP Global Decentralized Monitoring Standard (2030), an ISO/ITU Open Water Quality Data Protocol (2027), and a UNECE transboundary data-sharing compact.",
+  },
+  {
+    id: "asb-events",
+    index: "02",
+    period: "2022–2026",
+    title: "ASB President",
+    role: "Student Leadership",
+    scope: "Grades 9–12 · School-wide events",
+    detail:
+      "Grade 9 Secretariat · Grade 10 Vice President (behind-the-scenes: NYP, SSBS Portrait, Fem Week, Charity Fair) · Grade 11 President (Welcome Party, Summer Bash, Club Fair, Fem Week, Charity Fair) · Grade 12 documentation & handoff.",
+  },
+  {
+    id: "club-activities",
+    index: "03",
+    period: "2023–2026",
+    title: "E# Environmental Club",
+    role: "Field Sampling & Audits",
+    scope: "4 rivers · 22 classrooms",
+    detail: "Four rivers sampled and 22 classrooms audited.",
+  },
+  {
+    id: "school-media",
+    index: "04",
+    period: "2023–2025",
+    title: "School TV & Portrait",
+    role: "Co-founder & Reporter",
+    scope: "26 published articles",
+    detail: "26 articles over two years. Co-founded Portrait.",
+  },
+  {
+    id: "greener-future",
+    index: "05",
+    period: "2025–2026",
+    title: "Students for a Greener Future",
+    role: "Chapter President",
+    scope: "100+ Shanghai students",
+    detail:
+      "Chapter President (connected through Terry from YYGS). Shanghai chapter grew to more than 100 students; advocated for Plastic Free July, energy-saving initiatives, and river-cleaning advocacy.",
+  },
+  {
+    id: "capstone",
+    index: "06",
+    period: "2025",
+    title: "YYGS capstone lead",
+    role: "IST Capstone Lead",
+    scope: "4-person STEM team · Yale",
+    detail: "2025 · Four-person science and technology capstone.",
+  },
+  {
+    id: "debate",
+    index: "07",
+    period: "2023–2025",
+    title: "Debate & mock trial",
+    role: "Speaker & Counsel",
+    scope: "HMUN · Oxford BP · SEMT",
+    detail:
+      "2023–2025 · HMUN Best Large Delegation, Oxford BP 4th Speaker, SEMT Champion.",
+  },
+] as const;
 
 export default function WorkPage() {
   return (
@@ -115,10 +185,12 @@ export default function WorkPage() {
 
         <KineticManifesto />
 
-        <section className="experience">
+        <section className="experience" aria-label="Experience and development">
           <header>
-            <small>2022–2026</small>
-            <h2>Experience &amp; development</h2>
+            <small>2022–2026{" // "}Secondary records</small>
+            <h2>
+              Experience &amp; <em>development</em>
+            </h2>
             <JournalPhoto
               photo={{
                 src: "/media/work-experience-ray.webp",
@@ -130,47 +202,37 @@ export default function WorkPage() {
             />
           </header>
           <div className="milestones">
-            {[
-              [
-                "ecosoc",
-                "ECOSOC Youth Forum 2026",
-                "Presented on water data equality, interoperability, and decentralized sensing—connecting my kirigami robot, low-cost drones, and edge computing to three governance proposals: a UNEP Global Decentralized Monitoring Standard (2030), an ISO/ITU Open Water Quality Data Protocol (2027), and a UNECE transboundary data-sharing compact.",
-              ],
-              [
-                "asb-events",
-                "ASB President",
-                "Grade 9 Secretariat · Grade 10 Vice President (behind-the-scenes: NYP, SSBS Portrait, Fem Week, Charity Fair) · Grade 11 President (Welcome Party, Summer Bash, Club Fair, Fem Week, Charity Fair) · Grade 12 documentation & handoff.",
-              ],
-              [
-                "club-activities",
-                "E# Environmental Club",
-                "Four rivers sampled and 22 classrooms audited.",
-              ],
-              [
-                "school-media",
-                "School TV & Portrait",
-                "26 articles over two years. Co-founded Portrait.",
-              ],
-              [
-                "greener-future",
-                "Students for a Greener Future",
-                "Chapter President (connected through Terry from YYGS). Shanghai chapter grew to more than 100 students; advocated for Plastic Free July, energy-saving initiatives, and river-cleaning advocacy.",
-              ],
-              [
-                "capstone",
-                "YYGS capstone lead",
-                "2025 · Four-person science and technology capstone.",
-              ],
-              [
-                "debate",
-                "Debate & mock trial",
-                "2023–2025 · HMUN Best Large Delegation, Oxford BP 4th Speaker, SEMT Champion.",
-              ],
-            ].map(([id, title, detail]) => (
-              <article id={id} key={id}>
-                <h3>{title}</h3>
-                <p>{detail}</p>
-              </article>
+            {EXPERIENCE_RECORDS.map((record, i) => (
+              <details
+                id={record.id}
+                key={record.id}
+                className="work-record"
+                open={i === 0}
+              >
+                <summary>
+                  <small className="work-record-index">
+                    {record.index}
+                    {" // "}
+                    {record.period}
+                  </small>
+                  <span className="work-record-title">{record.title}</span>
+                  <small className="work-record-role">{record.role}</small>
+                  <span className="work-record-toggle" aria-hidden="true" />
+                </summary>
+                <div className="work-record-body">
+                  <dl className="work-record-meta">
+                    <div>
+                      <dt>Period</dt>
+                      <dd>{record.period}</dd>
+                    </div>
+                    <div>
+                      <dt>Scope</dt>
+                      <dd>{record.scope}</dd>
+                    </div>
+                  </dl>
+                  <p className="work-record-detail">{record.detail}</p>
+                </div>
+              </details>
             ))}
           </div>
         </section>
