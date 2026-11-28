@@ -1,5 +1,6 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { lockSmoothScroll, unlockSmoothScroll } from "@/lib/scroll-bus";
 import { RollingText } from "../layout/rolling-text";
 
 type ArtifactItem = {
@@ -98,16 +99,78 @@ const ARTIFACTS: ArtifactItem[] = [
 
 export function ArtifactsHall() {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const openRafRef = useRef(0);
+  const closeTimerRef = useRef(0);
+  const isLockedRef = useRef(false);
   const [selected, setSelected] = useState<ArtifactItem | null>(null);
 
-  function openItem(item: ArtifactItem) {
-    setSelected(item);
-    dialogRef.current?.showModal();
+  function releaseScrollLock() {
+    if (isLockedRef.current) {
+      isLockedRef.current = false;
+      unlockSmoothScroll();
+    }
   }
 
-  function closeDialog() {
-    dialogRef.current?.close();
+  function clearPending() {
+    if (openRafRef.current) {
+      cancelAnimationFrame(openRafRef.current);
+      openRafRef.current = 0;
+    }
+    if (closeTimerRef.current) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = 0;
+    }
   }
+
+  function openItem(item: ArtifactItem) {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    clearPending();
+    setSelected(item);
+    if (!isLockedRef.current) {
+      isLockedRef.current = true;
+      lockSmoothScroll();
+    }
+    dialog.removeAttribute("data-visible");
+    if (!dialog.open) {
+      dialog.showModal();
+    }
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      dialog.setAttribute("data-visible", "true");
+    } else {
+      openRafRef.current = requestAnimationFrame(() => {
+        openRafRef.current = 0;
+        dialog.setAttribute("data-visible", "true");
+      });
+    }
+  }
+
+  function closeDialog(immediate = false) {
+    const dialog = dialogRef.current;
+    clearPending();
+    releaseScrollLock();
+    if (!dialog || !dialog.open) return;
+
+    dialog.removeAttribute("data-visible");
+    if (immediate || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      dialog.close();
+      return;
+    }
+
+    closeTimerRef.current = window.setTimeout(() => {
+      closeTimerRef.current = 0;
+      if (dialogRef.current?.open) {
+        dialogRef.current.close();
+      }
+    }, 210);
+  }
+
+  useEffect(() => {
+    return () => {
+      clearPending();
+      releaseScrollLock();
+    };
+  }, []);
 
   return (
     <section className="artifacts-hall" id="hall-of-builds">
@@ -153,7 +216,16 @@ export function ArtifactsHall() {
         className="hall-dialog"
         data-lenis-prevent
         aria-label={selected?.title ?? "Build record details"}
-        onClose={() => setSelected(null)}
+        onCancel={(e) => {
+          e.preventDefault();
+          closeDialog();
+        }}
+        onClose={() => {
+          clearPending();
+          releaseScrollLock();
+          dialogRef.current?.removeAttribute("data-visible");
+          setSelected(null);
+        }}
         onClick={(e) => {
           if (e.target === dialogRef.current) closeDialog();
         }}
@@ -170,7 +242,7 @@ export function ArtifactsHall() {
                 type="button"
                 className="hall-close"
                 aria-label="Close build details"
-                onClick={closeDialog}
+                onClick={() => closeDialog()}
               >
                 Close ×
               </button>
@@ -193,7 +265,7 @@ export function ArtifactsHall() {
                   className="pine-pill"
                   href={selected.href}
                   onClick={() => {
-                    if (selected.href.startsWith("/work#")) closeDialog();
+                    if (selected.href.startsWith("/work#")) closeDialog(true);
                   }}
                 >
                   <RollingText>{`${selected.cta} →`}</RollingText>

@@ -4,21 +4,20 @@
 .work-stat-stage .stat-stage-cell {
   cursor: default;
   transition: none;
+  box-shadow: none;
 }
 .work-stat-stage .stat-stage-cell b {
   transition: none;
 }
+.work-stat-stage .stat-trail-plate {
+  box-shadow: none;
+}
 
-/* 2. ArtifactsHall — aligned status stack & composited-only hover */
+/* 2. ArtifactsHall — aligned status stack, composited hover & GPU modal fade+scale */
 .artifacts-hall .hall-card {
   align-content: start;
+  box-shadow: none;
   transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.artifacts-hall .hall-card-index,
-.artifacts-hall .hall-card-meta small,
-.artifacts-hall .hall-dialog-top small {
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "zero" 0;
 }
 .artifacts-hall .hall-card-meta {
   flex-direction: column;
@@ -29,11 +28,32 @@
   color: #f4f3ee;
 }
 .artifacts-hall .hall-card-meta small {
-  font: 500 10px/1.35 var(--font-caption);
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "zero" 0;
+  font-family: var(--font-caption);
+  font-weight: 500;
+  font-size: 10px;
+  line-height: 1.35;
   letter-spacing: 0.08em;
   color: #74b49b;
+}
+.artifacts-hall .hall-dialog {
+  opacity: 0;
+  transform: translate3d(0, 8px, 0) scale(0.96);
+  box-shadow: none;
+  transition:
+    opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.artifacts-hall .hall-dialog[data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+.artifacts-hall .hall-dialog::backdrop {
+  background: rgba(10, 11, 10, 0);
+  transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.artifacts-hall .hall-dialog[data-visible="true"]::backdrop {
+  background: rgba(10, 11, 10, 0.84);
 }
 .artifacts-hall .hall-dialog-info p {
   color: #d9d7d0;
@@ -43,10 +63,70 @@
   margin-top: 8px;
 }
 
-/* 3. BuildSpecs — vertical project tags, crisp spec card, pine-flood ledger rows */
+/* 3. Lando /on-track Ledger Row — 120ms Field Pine Flood & Zero-Teleport Elliptical Preview */
+.ledger-row {
+  box-shadow: none;
+  transition:
+    background-color 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 120ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ledger-row:is(:hover, :focus-visible) {
+  background: #74b49b;
+  color: #0a0b0a;
+}
+.ledger-row img,
+.ledger-row:hover img {
+  opacity: 0;
+  clip-path: ellipse(120% 0% at 50% 0%);
+  transform-origin: center center;
+  box-shadow: none;
+  will-change: transform, clip-path, opacity;
+  transition:
+    clip-path 240ms cubic-bezier(0.65, 0.05, 0, 1),
+    opacity 200ms cubic-bezier(0.65, 0.05, 0, 1);
+}
+.ledger-row.is-preview-open img,
+.ledger-row:focus-visible img {
+  opacity: 1;
+  clip-path: ellipse(120% 120% at 50% 0%);
+  transition:
+    clip-path 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) and (min-width: 800px) {
+  .ledger-row.is-preview-closing {
+    z-index: 3;
+  }
+  .ledger-row.is-preview-open,
+  .ledger-row:is(:hover, :focus-visible) {
+    z-index: 4;
+  }
+  .ledger-row:focus-visible img {
+    left: auto;
+    right: clamp(48px, 8vw, 120px);
+    top: 50%;
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+/* 4. BuildSpecs — vertical project tags, crisp spec card cross-fade, pine-flood ledger rows */
+@keyframes spec-swap-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
 .work-book .ledger h2 {
   margin: 0 0 clamp(24px, 3vw, 40px);
-  font: 700 clamp(2.1rem, 4.6vw, 4rem) / 0.95 var(--font-display);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.1rem, 4.6vw, 4rem);
+  line-height: 0.95;
   text-transform: uppercase;
   color: #f4f3ee;
 }
@@ -57,6 +137,7 @@
   margin-bottom: clamp(28px, 3.2vw, 44px);
   border: 1px solid rgba(116, 180, 155, 0.45);
   background: #101210;
+  box-shadow: none;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) minmax(240px, 36%);
   gap: clamp(18px, 3vw, 40px);
@@ -76,15 +157,24 @@
   padding-left: 12px;
   border-left: 1px solid rgba(116, 180, 155, 0.25);
 }
+.work-book .ledger .spec-copy.spec-swap-in {
+  animation: spec-swap-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
 .work-book .ledger .spec-copy h3 {
   margin: 0 0 8px;
-  font: 700 clamp(1.75rem, 3vw, 2.6rem) / 0.98 var(--font-display);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 3vw, 2.6rem);
+  line-height: 0.98;
   text-transform: uppercase;
   color: #f4f3ee;
 }
 .work-book .ledger .spec-focus {
   margin: 0 0 16px;
-  font: 400 12px/1.45 var(--font-caption);
+  font-family: var(--font-caption);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.45;
   color: #9e9e97;
   letter-spacing: 0.03em;
 }
@@ -97,7 +187,10 @@
   border-block: 1px solid var(--border-hairline);
 }
 .work-book .ledger .spec-frame dt {
-  font: 500 10px/1.3 var(--font-caption);
+  font-family: var(--font-caption);
+  font-weight: 500;
+  font-size: 10px;
+  line-height: 1.3;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #74b49b;
@@ -105,25 +198,30 @@
 }
 .work-book .ledger .spec-frame dd {
   margin: 0;
-  font:
-    600 14px/1.35 Inter,
-    sans-serif;
+  font-family: Inter, sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.35;
   color: #f4f3ee;
 }
 .work-book .ledger .spec-status-badge {
   display: inline-block;
   padding: 3px 8px;
   border: 1px solid rgba(116, 180, 155, 0.55);
-  font: 500 10px/1.3 var(--font-caption);
+  font-family: var(--font-caption);
+  font-weight: 500;
+  font-size: 10px;
+  line-height: 1.3;
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: #74b49b;
 }
 .work-book .ledger .spec-summary {
   margin: 0 0 18px;
-  font:
-    400 14px/1.55 Inter,
-    sans-serif;
+  font-family: Inter, sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.55;
   color: #d9d7d0;
   max-width: 54ch;
 }
@@ -131,7 +229,10 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font: 600 11px/1 var(--font-caption);
+  font-family: var(--font-caption);
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 1;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #74b49b;
@@ -142,11 +243,32 @@
   color: #f4f3ee;
   border-bottom-color: #74b49b;
 }
-.work-book .ledger .spec-frame img {
+.work-book .ledger .spec-media {
+  position: relative;
   width: 100%;
   height: clamp(200px, 21vw, 280px);
-  object-fit: cover;
+  overflow: hidden;
   border: 1px solid var(--border-hairline);
+  background: #0a0b0a;
+}
+.work-book .ledger .spec-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+  opacity: 0;
+  transform: translate3d(0, 6px, 0);
+  pointer-events: none;
+  transition:
+    opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.work-book .ledger .spec-media img[data-active="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 .work-book .ledger .ledger-label {
@@ -188,19 +310,21 @@
 }
 .work-book .ledger .ledger-no {
   color: #74b49b;
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "zero" 0;
 }
 .work-book .ledger .ledger-row strong {
-  font: 700 clamp(1.5rem, 2.5vw, 2.5rem) / 1 var(--font-display);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+  line-height: 1;
   text-transform: uppercase;
   letter-spacing: -0.02em;
   color: inherit;
 }
 .work-book .ledger .ledger-detail {
-  font:
-    400 13px/1.45 Inter,
-    sans-serif;
+  font-family: Inter, sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.45;
   color: #9e9e97;
 }
 .work-book .ledger .ledger-status {
@@ -208,13 +332,19 @@
   padding: 4px 9px;
   border: 1px solid rgba(116, 180, 155, 0.45);
   color: #74b49b;
-  font: 500 10px/1.25 var(--font-caption);
+  font-family: var(--font-caption);
+  font-weight: 500;
+  font-size: 10px;
+  line-height: 1.25;
   letter-spacing: 0.09em;
   white-space: nowrap;
 }
 .work-book .ledger .ledger-arrow {
   text-align: right;
-  font: 600 16px/1 var(--font-caption);
+  font-family: var(--font-caption);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1;
   color: #74b49b;
 }
 .work-book .ledger .ledger-row:is(:hover, :focus-visible) {
@@ -235,7 +365,15 @@
   border: 1px solid #0a0b0a;
 }
 
-/* 4. Experience & Development — Collapsible Hairline <details> Rows */
+/* 5. KineticManifesto — Crisp Signature Weight & Zero Double-Damping Lag */
+.kinetic-manifesto .manifesto-sig {
+  stroke-width: 4;
+}
+.kinetic-manifesto .manifesto-line {
+  transition: none;
+}
+
+/* 6. Experience & Development — Animated Collapsible Hairline <details> Rows */
 .work-book .experience {
   display: grid;
   grid-template-columns: minmax(250px, 32fr) minmax(0, 68fr);
@@ -248,7 +386,10 @@
 }
 .work-book .experience header h2 {
   margin: 8px 0 20px;
-  font: 700 clamp(2rem, 3.8vw, 3.4rem) / 0.96 var(--font-display);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 3.8vw, 3.4rem);
+  line-height: 0.96;
   text-transform: uppercase;
   color: #f4f3ee;
 }
@@ -278,6 +419,9 @@
   padding: 20px 14px;
   cursor: pointer;
   color: #f4f3ee;
+  transition:
+    background-color 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 120ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .work-book details.work-record summary::-webkit-details-marker {
   display: none;
@@ -287,38 +431,72 @@
   padding-left: 12px;
 }
 .work-book .work-record-index {
-  font: 500 10px/1.3 var(--font-caption);
+  font-family: var(--font-caption);
+  font-weight: 500;
+  font-size: 10px;
+  line-height: 1.3;
   letter-spacing: 0.1em;
   color: #74b49b;
   white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "zero" 0;
 }
 .work-book .work-record-title {
-  font: 700 clamp(1.25rem, 2vw, 1.75rem) / 1.04 var(--font-display);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  line-height: 1.04;
   text-transform: uppercase;
   letter-spacing: -0.015em;
   color: inherit;
 }
 .work-book .work-record-role {
-  font: 500 10px/1.35 var(--font-caption);
+  font-family: var(--font-caption);
+  font-weight: 500;
+  font-size: 10px;
+  line-height: 1.35;
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: #9e9e97;
   text-align: right;
 }
 .work-book .work-record-toggle {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  justify-content: flex-end;
-  font: 500 18px/1 var(--font-caption);
+  justify-content: center;
+  justify-self: end;
+  width: 20px;
+  height: 20px;
   color: #74b49b;
 }
-.work-book .work-record-toggle::before {
-  content: "+";
+.work-book .work-record-toggle::before,
+.work-book .work-record-toggle::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.work-book details.work-record[open] .work-record-toggle::before {
-  content: "−";
+.work-book .work-record-toggle::before {
+  width: 14px;
+  height: 1.5px;
+  transform: rotate(0deg);
+}
+.work-book .work-record-toggle::after {
+  width: 1.5px;
+  height: 14px;
+  transform: rotate(0deg) scaleY(1);
+}
+.work-book
+  details.work-record[data-expanded="true"]
+  .work-record-toggle::before {
+  transform: rotate(180deg);
+}
+.work-book
+  details.work-record[data-expanded="true"]
+  .work-record-toggle::after {
+  transform: rotate(90deg) scaleY(0);
+  opacity: 0;
 }
 .work-book details.work-record summary:is(:hover, :focus-visible) {
   background: #74b49b;
@@ -338,12 +516,33 @@
   .work-record-toggle {
   color: #0a0b0a;
 }
+.work-book .work-record-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.work-book details.work-record[data-expanded="true"] .work-record-panel {
+  grid-template-rows: 1fr;
+}
+.work-book .work-record-panel-inner {
+  overflow: hidden;
+  min-height: 0;
+}
 .work-book .work-record-body {
   display: grid;
   grid-template-columns: minmax(150px, 0.36fr) minmax(0, 1fr);
   gap: 16px 28px;
   padding: 18px 0 24px;
   border-top: 1px dashed rgba(244, 243, 238, 0.14);
+  opacity: 0;
+  transform: translate3d(0, -6px, 0);
+  transition:
+    opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.work-book details.work-record[data-expanded="true"] .work-record-body {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 .work-book .work-record-meta {
   margin: 0;
@@ -354,32 +553,35 @@
   border-right: 1px solid var(--border-hairline);
 }
 .work-book .work-record-meta dt {
-  font: 500 10px/1.3 var(--font-caption);
+  font-family: var(--font-caption);
+  font-weight: 500;
+  font-size: 10px;
+  line-height: 1.3;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #74b49b;
 }
 .work-book .work-record-meta dd {
   margin: 4px 0 0;
-  font:
-    500 13px/1.4 Inter,
-    sans-serif;
+  font-family: Inter, sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.4;
   color: #e4e2db;
 }
 .work-book .work-record-detail {
   margin: 0;
   max-width: 58ch;
-  font:
-    400 15px/1.6 Inter,
-    sans-serif;
+  font-family: Inter, sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.6;
   color: #d9d7d0;
 }
 
-/* 5. Project Pages — Contrast, Spec Grid, Double-Padding Fix & Light Horizontal Stage */
+/* 7. Project Pages — Contrast, Spec Grid, Double-Padding Fix & Light Horizontal Stage */
 .project .project-spec {
   grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.35fr);
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "zero" 0;
 }
 .project .project-spec > small {
   display: flex;
@@ -388,11 +590,10 @@
   white-space: nowrap;
 }
 .project .project-spec strong {
-  font:
-    600 clamp(16px, 1.85vw, 30px) / 1.15 Inter,
-    sans-serif;
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "zero" 0;
+  font-family: Inter, sans-serif;
+  font-weight: 600;
+  font-size: clamp(16px, 1.85vw, 30px);
+  line-height: 1.15;
   letter-spacing: -0.03em;
   color: #f4f3ee;
 }
@@ -424,7 +625,10 @@
 }
 .project .project-intro .research-short-note h2 {
   margin: 0 0 8px;
-  font: 500 11px/1.4 var(--font-caption);
+  font-family: var(--font-caption);
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1.4;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #74b49b;
@@ -444,12 +648,19 @@
 }
 .project .competition-plates h2 {
   margin: 0 0 24px;
-  font: 700 clamp(1.8rem, 3.6vw, 3rem) / 0.98 var(--font-display);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 3.6vw, 3rem);
+  line-height: 0.98;
   text-transform: uppercase;
   color: #f4f3ee;
 }
 
-/* HorizontalScrollStage light gallery surface & legible ink across Project + Paintings */
+/* HorizontalScrollStage & HorizontalScrollGallery — offsetParent anchor & light gallery surface */
+.hstage-track,
+.hscroll-track {
+  position: relative;
+}
 .hstage-section {
   background: #f6f5f0;
   color: #111211;
@@ -488,7 +699,7 @@
   }
 }
 
-/* 6. Desktop About Sticky Bio Lock + Sticky Experience Header */
+/* 8. Desktop About Sticky Bio Lock, Portrait Framing & Sticky Experience Header */
 @media (min-width: 801px) {
   .work-book .experience header {
     position: sticky;
@@ -506,6 +717,12 @@
     object-fit: cover;
     object-position: 50% 20%;
   }
+  .bio .bio-portraits img:nth-child(1) {
+    object-position: 53% 20%;
+  }
+  .bio .bio-portraits img:nth-child(2) {
+    object-position: 45% 20%;
+  }
   .bio .personal-about-copy {
     position: sticky;
     top: 96px;
@@ -513,7 +730,15 @@
   }
 }
 
-/* 7. Notes Invariants — Unclipped Headings, Selfie <= 260px @ 50% 25%, Contained Landscape Scroll */
+@media (max-width: 800px) {
+  .bio .bio-portraits img:last-child {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 20%;
+  }
+}
+
+/* 9. Notes Invariants — Unclipped Headings, Selfie <= 260px @ 50% 25%, Contained Landscape Scroll */
 .notebook .notebook-grid article,
 .notebook .notebook-grid h2 {
   min-width: 0;
@@ -545,7 +770,7 @@
     grid-template-columns: auto minmax(0, 1fr);
     gap: 16px;
   }
-  .work-book .ledger .spec-frame img {
+  .work-book .ledger .spec-media {
     grid-column: 1 / -1;
     height: 220px;
   }
@@ -655,8 +880,101 @@
 @media (prefers-reduced-motion: reduce) {
   .artifacts-hall .hall-card,
   .artifacts-hall .hall-card-img img,
-  .work-book .ledger .ledger-row img {
+  .artifacts-hall .hall-dialog,
+  .artifacts-hall .hall-dialog::backdrop,
+  .ledger-row,
+  .work-book .ledger .spec-media img,
+  .work-book details.work-record summary,
+  .work-book .work-record-toggle::before,
+  .work-book .work-record-toggle::after,
+  .work-book .work-record-panel,
+  .work-book .work-record-body {
     transition: none;
+  }
+  .work-book .ledger .spec-copy.spec-swap-in {
+    animation: none;
+  }
+  .artifacts-hall .hall-card,
+  .artifacts-hall .hall-card-img img,
+  .artifacts-hall .hall-dialog,
+  .work-book .ledger .spec-media img,
+  .work-book .work-record-body {
     transform: none;
   }
+  .artifacts-hall .hall-dialog[open] {
+    opacity: 1;
+  }
+  .artifacts-hall .hall-dialog[open]::backdrop {
+    background: rgba(10, 11, 10, 0.84);
+  }
+  .ledger-row img,
+  .ledger-row:hover img,
+  .work-book .ledger .ledger-row img {
+    left: auto;
+    right: clamp(48px, 8vw, 120px);
+    top: 50%;
+    transform: translate3d(0, -50%, 0) !important;
+    clip-path: none;
+    opacity: 0;
+    transition: opacity 150ms ease;
+  }
+  .ledger-row:is(:hover, :focus-visible, .is-preview-open) img,
+  .work-book
+    .ledger
+    .ledger-row:is(:hover, :focus-visible, .is-preview-open)
+    img {
+    clip-path: none;
+    opacity: 1;
+  }
+}
+
+/* 10. Final Tabular Non-Slashed Zero Lock Across All Work, Project & Technical Labels */
+.spec-frame dd,
+.spec-frame dt,
+.spec-status-badge,
+.spec-vertical-tag,
+.spec-focus,
+.work-book .ledger .spec-frame dd,
+.work-book .ledger .spec-frame dt,
+.work-book .ledger .spec-status-badge,
+.work-book .ledger .spec-vertical-tag,
+.work-book .ledger .spec-focus,
+.ledger-status,
+.ledger-no,
+.ledger-row small,
+.work-book .ledger .ledger-status,
+.work-book .ledger .ledger-no,
+.work-book .ledger .ledger-row small,
+.work-record summary small,
+.work-book details.work-record summary small,
+.work-book .work-record-index,
+.work-book .work-record-role,
+.work-record-meta dd,
+.work-record-meta dt,
+.work-book .work-record-meta dd,
+.work-book .work-record-meta dt,
+.project-spec,
+.project-spec strong,
+.project .project-spec,
+.project .project-spec small,
+.project .project-spec strong,
+.hstage-index,
+.hstage-title small,
+.hscroll-meta,
+.hscroll-meta small,
+.stat-stage-cell b,
+.stat-stage-cell small,
+.work-stat-stage .stat-stage-cell b,
+.work-stat-stage .stat-stage-cell small,
+.seasons-row,
+.seasons-row strong,
+.seasons-th,
+.artifacts-hall .hall-card-index,
+.artifacts-hall .hall-card-meta small,
+.artifacts-hall .hall-dialog-top small,
+.artifacts-hall .hall-dialog-sub,
+.artifacts-hall .hall-dialog-info dt,
+.artifacts-hall .hall-dialog-info dd {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "zero" 0;
 }

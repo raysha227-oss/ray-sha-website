@@ -61,7 +61,15 @@ const PROJECTS: readonly BuildProject[] = [
 
 export function BuildSpecs() {
   const [active, setActive] = useState(0);
+  const [hasSwitched, setHasSwitched] = useState(false);
   const current = PROJECTS[active];
+
+  function selectProject(index: number) {
+    if (index !== active) {
+      setHasSwitched(true);
+      setActive(index);
+    }
+  }
 
   return (
     <section className="ledger" id="research">
@@ -71,7 +79,10 @@ export function BuildSpecs() {
       <BlockWipeReveal>
         <div className="spec-frame">
           <small className="spec-vertical-tag">{current.tag}</small>
-          <div className="spec-copy">
+          <div
+            key={current.index}
+            className={hasSwitched ? "spec-copy spec-swap-in" : "spec-copy"}
+          >
             <h3>{current.name}</h3>
             <p className="spec-focus">{current.focus}</p>
             <dl>
@@ -95,11 +106,18 @@ export function BuildSpecs() {
               <RollingText>Open full process →</RollingText>
             </a>
           </div>
-          <img
-            src={current.specPhoto}
-            alt={current.specAlt}
-            style={{ objectPosition: current.specPosition }}
-          />
+          <div className="spec-media">
+            {PROJECTS.map((project, i) => (
+              <img
+                key={project.specPhoto}
+                src={project.specPhoto}
+                alt={i === active ? project.specAlt : ""}
+                aria-hidden={i !== active || undefined}
+                data-active={i === active ? "true" : "false"}
+                style={{ objectPosition: project.specPosition }}
+              />
+            ))}
+          </div>
         </div>
       </BlockWipeReveal>
 
@@ -117,8 +135,8 @@ export function BuildSpecs() {
           href={project.href}
           className="ledger-row"
           data-active={active === i ? "true" : undefined}
-          onFocus={() => setActive(i)}
-          onMouseEnter={() => setActive(i)}
+          onFocus={() => selectProject(i)}
+          onMouseEnter={() => selectProject(i)}
         >
           <small className="ledger-no">{project.index}</small>
           <strong>{project.name}</strong>

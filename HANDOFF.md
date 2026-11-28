@@ -4,7 +4,7 @@ The repository root contains the Next.js App Router project. Node 22.13+ and pnp
 
 Home lives at `/`. Work lists projects at `/work`, with process pages for kirigami and pesticide-array (with permanent redirects from pesticide-dispersion and sensor-array). The personal gallery is at `/off-track` with paintings at `/off-track/paintings`. Notes and biography are at `/notes` and `/about`. Native permanent redirects cover `/personal-index` and its paintings route.
 
-HeroCoverReveal and DeckMotion (the fanned deck) live together under components/editorial. Home renders hover-swap cards directly. EditorialMotion in components/layout handles cursor-follower cards and heading reveals. BlockWipeReveal and BuildSpecs are under components/editorial. SiteHeader contains the full-screen menu. CurtainTransition and SiteFooter are under components/layout. Theme and motion styling lives in app/atlas.css with scoped Lando 1:1 overrides in app/lando-core.css, app/lando-work.css, and app/lando-offtrack.css. Hero cutouts (cover-ray.webp, ray-portrait.webp), footer-ray.webp, home-note-ray.webp, home-ink-woods.webp, and 21 project/gallery masters were re-exported at high resolution from assets/photo-archive/ while keeping source archive files outside public/. Keep personal captions and gallery ordering in content/.
+HeroCoverReveal and DeckMotion (the fanned deck) live together under components/editorial. Home renders hover-swap cards directly. EditorialMotion in components/layout handles cursor-follower cards and heading reveals, and lib/scroll-bus.ts coordinates synchronous Lenis scroll frames, modal scroll locks, and anchor jumps across all scroll-driven stages. BlockWipeReveal, BuildSpecs, and WorkRecordsAccordion are under components/editorial. SiteHeader contains the full-screen menu. CurtainTransition and SiteFooter are under components/layout. Theme and motion styling lives in app/atlas.css with scoped Lando 1:1 overrides in app/lando-core.css, app/lando-work.css, and app/lando-offtrack.css. Hero cutouts (cover-ray.webp, ray-portrait.webp — all four canvas edges smoothly dissolved to alpha=0), footer-ray.webp, home-note-ray.webp, home-ink-woods.webp, and 21 project/gallery masters were re-exported at high resolution from assets/photo-archive/ while keeping source archive files outside public/. Keep personal captions and gallery ordering in content/.
 
 For Vercel import the repository with the Next.js preset and repository root. Use the default package build command and output settings. Keep the photo archive outside public. Verify both desktop and touch interactions after deployment, including the timed curtain and reduced-motion fallback. Sustained 60fps still requires profiling on representative hardware.
 
@@ -97,12 +97,12 @@ Paths below are relative to public/. Routes cover primary photos including linke
 - `media/kirigami-newgen-design.webp` — /work/kirigami
 - `media/kirigami-newgen-electronics.webp` — /work/kirigami
 - `media/kirigami-newgen-head.webp` — /work/kirigami
-- `media/kirigami-pet-body.jpg` — available
+- `media/kirigami-pet-body.jpg` — global menu
 - `media/kirigami-pet-cut.jpg` — /work/kirigami
 - `media/kirigami-pet-flex.jpg` — /
 - `media/kirigami-pet-pattern.jpg` — /work/kirigami
 - `media/kirigami-pet-result.jpg` — /work
-- `media/kirigami-prototype.jpg` — global menu
+- `media/kirigami-prototype.jpg` — available
 - `media/kirigami-shell-assembly.webp` — /work/kirigami
 - `media/kirigami-shell-trim.webp` — /work/kirigami
 - `media/kitchen-pastries.jpg` — /off-track

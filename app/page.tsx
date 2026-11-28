@@ -111,7 +111,7 @@ export default function Home() {
           </h2>
           {[
             [
-              "Pesticide Array · Active 2026",
+              "Pesticide Array · ACTIVE · 2026",
               "/work/pesticide-array",
               "pesticide-sampler-check.jpg",
             ],
@@ -143,15 +143,25 @@ export default function Home() {
             ["costco-plushie.jpg", "Costco find (didn’t buy it)"],
             ["ride-trees.jpg", "Along the ride"],
             ["tennis-court.jpg", "Evening practice"],
-          ].map(([src, caption], i) => (
-            <figure
-              key={src}
-              style={{ "--card": i - 2 } as React.CSSProperties}
-            >
-              <img src={"/media/" + src} alt={caption} loading="lazy" />
-              <figcaption>{caption}</figcaption>
-            </figure>
-          ))}
+          ].map(([src, caption], i) => {
+            const offset = i - 2;
+            return (
+              <figure
+                key={src}
+                tabIndex={0}
+                data-card-index={i}
+                style={
+                  {
+                    "--card": offset,
+                    "--abs-card": Math.abs(offset),
+                  } as React.CSSProperties
+                }
+              >
+                <img src={"/media/" + src} alt={caption} loading="lazy" />
+                <figcaption>{caption}</figcaption>
+              </figure>
+            );
+          })}
         </section>
         <DeckMotion />
       </main>

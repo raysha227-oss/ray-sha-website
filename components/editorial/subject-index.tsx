@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { RollingText } from "../layout/rolling-text";
 import { JournalPhoto } from "./journal-photo";
 import { personalGalleries as photos } from "@/content/personal-galleries";
+import { scrollToElement } from "@/lib/scroll-bus";
 
 const subjects = [
   "All",
@@ -123,17 +124,24 @@ const records = [
 export function SubjectIndex() {
   const [subject, setSubject] = useState("All");
   useEffect(() => {
-    function reveal() {
-      const id = location.hash.slice(1);
-      if (id) {
-        setSubject("All");
-        requestAnimationFrame(() =>
-          document.getElementById(id)?.scrollIntoView(),
-        );
-      }
+    function revealChapter() {
+      setSubject("All");
     }
-    window.addEventListener("hashchange", reveal);
-    return () => window.removeEventListener("hashchange", reveal);
+    function onHashChange() {
+      const id = location.hash.slice(1);
+      if (!id) return;
+      setSubject("All");
+      requestAnimationFrame(() => {
+        const target = document.getElementById(id);
+        if (target) scrollToElement(target, -88);
+      });
+    }
+    window.addEventListener("offtrack:reveal-chapter", revealChapter);
+    window.addEventListener("hashchange", onHashChange);
+    return () => {
+      window.removeEventListener("offtrack:reveal-chapter", revealChapter);
+      window.removeEventListener("hashchange", onHashChange);
+    };
   }, []);
   return (
     <>

@@ -1,7 +1,14 @@
 "use client";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import {
+  lockSmoothScroll,
+  scrollToElement,
+  subscribeScroll,
+  unlockSmoothScroll,
+} from "@/lib/scroll-bus";
 
 type AspectKey = "4/3" | "3/4" | "3/2" | "1/1";
+type DepthTier = 0.88 | 1 | 1.1;
 
 type BaseFrame = {
   id: string;
@@ -20,6 +27,7 @@ type BaseFrame = {
   baseY: number;
   widthPct: number;
   zIndex: number;
+  depthTier: DepthTier;
   isFocal?: boolean;
   mobileSpan?: "wide" | "tall" | "normal";
 };
@@ -34,11 +42,21 @@ type CollageFrame = BaseFrame & {
   r1: string;
   spd: string;
   lag: string;
+  spdNum: number;
+  lagNum: number;
+  depth: string;
   mobileTilt: string;
   mobileOffsetY: string;
   mobileDriftX: string;
   mobileDriftY: string;
 };
+
+const DAMPING = 8.5;
+const EPSILON = 0.0004;
+
+function clamp01(value: number) {
+  return value <= 0 ? 0 : value >= 1 ? 1 : value;
+}
 
 // Pure deterministic seeded PRNG (mulberry32) so SSR and client hydration match identically
 function mulberry32(seed: number) {
@@ -69,6 +87,7 @@ const BASE_FRAMES: readonly BaseFrame[] = [
     baseY: 47.0,
     widthPct: 24.8,
     zIndex: 6,
+    depthTier: 1,
     isFocal: true,
     mobileSpan: "wide",
   },
@@ -89,6 +108,7 @@ const BASE_FRAMES: readonly BaseFrame[] = [
     baseY: 25.5,
     widthPct: 13.8,
     zIndex: 3,
+    depthTier: 0.88,
     mobileSpan: "tall",
   },
   {
@@ -108,6 +128,7 @@ const BASE_FRAMES: readonly BaseFrame[] = [
     baseY: 16.5,
     widthPct: 17.2,
     zIndex: 4,
+    depthTier: 1,
     mobileSpan: "normal",
   },
   {
@@ -127,6 +148,7 @@ const BASE_FRAMES: readonly BaseFrame[] = [
     baseY: 18.0,
     widthPct: 18.8,
     zIndex: 4,
+    depthTier: 1.1,
     mobileSpan: "normal",
   },
   {
@@ -146,6 +168,7 @@ const BASE_FRAMES: readonly BaseFrame[] = [
     baseY: 26.5,
     widthPct: 13.6,
     zIndex: 3,
+    depthTier: 0.88,
     mobileSpan: "tall",
   },
   {
@@ -165,6 +188,7 @@ const BASE_FRAMES: readonly BaseFrame[] = [
     baseY: 53.0,
     widthPct: 13.6,
     zIndex: 5,
+    depthTier: 1.1,
     mobileSpan: "normal",
   },
   {
@@ -184,6 +208,7 @@ const BASE_FRAMES: readonly BaseFrame[] = [
     baseY: 82.0,
     widthPct: 17.0,
     zIndex: 3,
+    depthTier: 0.88,
     mobileSpan: "normal",
   },
   {
@@ -203,6 +228,7 @@ const BASE_FRAMES: readonly BaseFrame[] = [
     baseY: 82.5,
     widthPct: 15.8,
     zIndex: 4,
+    depthTier: 1,
     mobileSpan: "normal",
   },
   {
@@ -222,6 +248,7 @@ const BASE_FRAMES: readonly BaseFrame[] = [
     baseY: 79.0,
     widthPct: 17.4,
     zIndex: 5,
+    depthTier: 1.1,
     mobileSpan: "normal",
   },
   {
@@ -241,6 +268,7 @@ const BASE_FRAMES: readonly BaseFrame[] = [
     baseY: 75.5,
     widthPct: 12.6,
     zIndex: 2,
+    depthTier: 0.88,
     mobileSpan: "tall",
   },
 ];
@@ -257,12 +285,12 @@ const COLLAGE_FRAMES: readonly CollageFrame[] = (() => {
     const x = item.baseX + jx;
     const y = item.baseY + jy;
 
-    // Pull surrounding frames radially inward toward center at --zoom-p: 0,
-    // then drift outward at varied multi-speed rates into the scattered collage.
-    const inX = item.isFocal ? 0 : (50 - x) * 0.34;
+    // Pull surrounding frames deeply inward toward center at --zoom-p: 0,
+    // then drift outward on cubic-out staggered curves into the scattered collage.
+    const inX = item.isFocal ? 0 : (50 - x) * 0.46;
     const inY = item.isFocal
       ? 0
-      : (46 - y) * 0.3 + (idx % 2 === 0 ? 4.5 : -3.5);
+      : (47 - y) * 0.42 + (idx % 2 === 0 ? 4.2 : -3.4);
     const startRot = item.isFocal
       ? 0
       : finalRot * 0.25 + (idx % 2 === 0 ? -2.2 : 2.2);
@@ -290,6 +318,9 @@ const COLLAGE_FRAMES: readonly CollageFrame[] = (() => {
       r1: `${finalRot.toFixed(2)}deg`,
       spd: speedRaw.toFixed(3),
       lag: lagRaw.toFixed(3),
+      spdNum: speedRaw,
+      lagNum: lagRaw,
+      depth: item.depthTier.toFixed(2),
       mobileTilt: `${mTilt.toFixed(2)}deg`,
       mobileOffsetY: `${mOffsetY.toFixed(1)}px`,
       mobileDriftX: `${mDriftX.toFixed(1)}px`,
@@ -306,35 +337,112 @@ export function OffTrackHeroMorph() {
     if (!el) return;
 
     const mqReduce = matchMedia("(prefers-reduced-motion: reduce)");
-    if (mqReduce.matches) {
-      el.style.setProperty("--morph", "0");
-      return;
-    }
+    let cur = 0;
+    let target = 0;
+    let rafId = 0;
+    let lastTime = 0;
 
-    let frame = 0;
-    function update() {
-      frame = 0;
-      if (!el || mqReduce.matches) {
-        el?.style.setProperty("--morph", "0");
-        return;
-      }
+    function computeTarget() {
+      if (!el || mqReduce.matches) return 0;
       const rect = el.getBoundingClientRect();
       // Progress 0 at top -> 1 as hero scrolls up past 420px
-      const p = Math.max(0, Math.min(1, (160 - rect.top) / 420));
-      el.style.setProperty("--morph", p.toFixed(4));
+      return clamp01((160 - rect.top) / 420);
     }
-    function queue() {
-      if (!frame) frame = requestAnimationFrame(update);
+
+    function apply(value: number) {
+      el?.style.setProperty("--morph", value.toFixed(4));
     }
-    update();
-    addEventListener("scroll", queue, { passive: true });
-    addEventListener("resize", queue, { passive: true });
-    mqReduce.addEventListener("change", queue);
+
+    function stopRaf() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      lastTime = 0;
+    }
+
+    function tick(now: number) {
+      if (mqReduce.matches) {
+        cur = 0;
+        target = 0;
+        apply(0);
+        stopRaf();
+        return;
+      }
+      const dt =
+        lastTime > 0
+          ? Math.min(0.05, Math.max(0, (now - lastTime) / 1000))
+          : 1 / 60;
+      lastTime = Math.max(lastTime, now);
+
+      if (dt > 0) {
+        cur += (target - cur) * (1 - Math.exp(-DAMPING * dt));
+      }
+
+      if (Math.abs(target - cur) < EPSILON) {
+        cur = target;
+        apply(cur);
+        rafId = 0;
+        lastTime = 0;
+        return;
+      }
+
+      apply(cur);
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function onScroll() {
+      if (mqReduce.matches) {
+        if (cur !== 0 || target !== 0 || rafId) {
+          cur = 0;
+          target = 0;
+          apply(0);
+          stopRaf();
+        }
+        return;
+      }
+
+      target = computeTarget();
+      if (Math.abs(target - cur) < EPSILON) {
+        if (cur !== target) {
+          cur = target;
+          apply(cur);
+        }
+        stopRaf();
+        return;
+      }
+
+      if (!rafId) {
+        // Synchronous first step on the Lenis scroll frame removes 1-frame startup lag
+        cur += (target - cur) * (1 - Math.exp(-DAMPING * (1 / 60)));
+        if (Math.abs(target - cur) < EPSILON) {
+          cur = target;
+          apply(cur);
+          return;
+        }
+        apply(cur);
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    function syncImmediate() {
+      stopRaf();
+      target = computeTarget();
+      cur = target;
+      apply(cur);
+    }
+
+    syncImmediate();
+    const unsubscribeScroll = subscribeScroll(onScroll);
+    window.addEventListener("resize", syncImmediate, { passive: true });
+    mqReduce.addEventListener("change", syncImmediate);
+
     return () => {
-      cancelAnimationFrame(frame);
-      removeEventListener("scroll", queue);
-      removeEventListener("resize", queue);
-      mqReduce.removeEventListener("change", queue);
+      stopRaf();
+      unsubscribeScroll();
+      window.removeEventListener("resize", syncImmediate);
+      mqReduce.removeEventListener("change", syncImmediate);
     };
   }, []);
 
@@ -355,84 +463,237 @@ export function OffTrackHeroMorph() {
 export function OffTrackReel() {
   const outerRef = useRef<HTMLElement>(null);
   const barRef = useRef<HTMLSpanElement>(null);
+  const cardRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const scrollLockedRef = useRef(false);
   const [selected, setSelected] = useState<CollageFrame | null>(null);
+
+  function lockScroll() {
+    if (!scrollLockedRef.current) {
+      scrollLockedRef.current = true;
+      lockSmoothScroll();
+    }
+  }
+
+  function unlockScroll() {
+    if (scrollLockedRef.current) {
+      scrollLockedRef.current = false;
+      unlockSmoothScroll();
+    }
+  }
 
   useEffect(() => {
     const outer = outerRef.current;
     if (!outer) return;
 
     const mqReduce = matchMedia("(prefers-reduced-motion: reduce)");
+    let cur = 0;
+    let target = 0;
+    let rafId = 0;
+    let lastTime = 0;
 
-    let frame = 0;
-    function update() {
-      frame = 0;
-      if (!outer) return;
-
-      if (mqReduce.matches) {
-        outer.style.setProperty("--zoom-p", "1");
-        if (barRef.current) barRef.current.style.transform = "scaleX(1)";
-        return;
-      }
+    function computeTarget() {
+      if (!outer) return 0;
+      if (mqReduce.matches) return 1;
 
       const vw = window.innerWidth;
       const vh = window.innerHeight;
       const rect = outer.getBoundingClientRect();
-      let progress = 0;
 
       if (vw > 780) {
         // Exact sticky progress math accounting for 64px .mast header
         const headerH = 64;
         const travel = Math.max(1, outer.offsetHeight - (vh - headerH));
-        progress = Math.max(0, Math.min(1, (headerH - rect.top) / travel));
-      } else {
-        // True scroll-linked zoom-out & parallax scatter on mobile
-        const startY = vh * 0.56;
-        const span = Math.max(1, outer.offsetHeight - vh * 0.32);
-        progress = Math.max(0, Math.min(1, (startY - rect.top) / span));
+        return clamp01((headerH - rect.top) / travel);
       }
 
-      outer.style.setProperty("--zoom-p", progress.toFixed(4));
+      // True scroll-linked zoom-out & parallax scatter on mobile
+      const startY = vh * 0.78;
+      const span = Math.max(1, Math.max(vh * 0.9, rect.height * 0.55));
+      return clamp01((startY - rect.top) / span);
+    }
+
+    function apply(curZoom: number) {
+      if (!outer) return;
+      const reduced = mqReduce.matches;
+      const p = reduced ? 1 : curZoom;
+      const eased = reduced ? 1 : 1 - Math.pow(1 - p, 3);
+
+      outer.style.setProperty("--zoom-p", p.toFixed(4));
+      outer.style.setProperty("--zoom-e", eased.toFixed(4));
       if (barRef.current) {
-        barRef.current.style.transform = `scaleX(${progress.toFixed(4)})`;
+        barRef.current.style.transform = `scaleX(${p.toFixed(4)})`;
+      }
+
+      for (let i = 0; i < COLLAGE_FRAMES.length; i++) {
+        const cardEl = cardRefs.current[i];
+        if (!cardEl) continue;
+        if (reduced) {
+          cardEl.style.setProperty("--card-e", "1");
+          continue;
+        }
+        const frame = COLLAGE_FRAMES[i];
+        if (frame.isFocal) {
+          cardEl.style.setProperty("--card-e", eased.toFixed(4));
+        } else {
+          const u = clamp01(
+            (p * frame.spdNum - frame.lagNum) / (1 - frame.lagNum),
+          );
+          const cardEased = 1 - Math.pow(1 - u, 3);
+          cardEl.style.setProperty("--card-e", cardEased.toFixed(4));
+        }
       }
     }
 
-    function queue() {
-      if (!frame) frame = requestAnimationFrame(update);
+    function stopRaf() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      lastTime = 0;
     }
 
-    update();
-    addEventListener("scroll", queue, { passive: true });
-    addEventListener("resize", queue, { passive: true });
-    mqReduce.addEventListener("change", queue);
+    function tick(now: number) {
+      if (mqReduce.matches) {
+        cur = 1;
+        target = 1;
+        apply(1);
+        stopRaf();
+        return;
+      }
+
+      const dt =
+        lastTime > 0
+          ? Math.min(0.05, Math.max(0, (now - lastTime) / 1000))
+          : 1 / 60;
+      lastTime = Math.max(lastTime, now);
+
+      if (dt > 0) {
+        cur += (target - cur) * (1 - Math.exp(-DAMPING * dt));
+      }
+
+      if (Math.abs(target - cur) < EPSILON) {
+        cur = target;
+        apply(cur);
+        rafId = 0;
+        lastTime = 0;
+        return;
+      }
+
+      apply(cur);
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function onScroll() {
+      if (mqReduce.matches) {
+        if (cur !== 1 || target !== 1 || rafId) {
+          cur = 1;
+          target = 1;
+          apply(1);
+          stopRaf();
+        }
+        return;
+      }
+
+      target = computeTarget();
+      if (Math.abs(target - cur) < EPSILON) {
+        if (cur !== target) {
+          cur = target;
+          apply(cur);
+        }
+        stopRaf();
+        return;
+      }
+
+      if (!rafId) {
+        // Synchronous first step on the Lenis scroll frame removes 1-frame startup lag
+        cur += (target - cur) * (1 - Math.exp(-DAMPING * (1 / 60)));
+        if (Math.abs(target - cur) < EPSILON) {
+          cur = target;
+          apply(cur);
+          return;
+        }
+        apply(cur);
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    function syncImmediate() {
+      stopRaf();
+      target = computeTarget();
+      cur = target;
+      apply(cur);
+    }
+
+    syncImmediate();
+    const unsubscribeScroll = subscribeScroll(onScroll);
+    window.addEventListener("resize", syncImmediate, { passive: true });
+    mqReduce.addEventListener("change", syncImmediate);
 
     return () => {
-      cancelAnimationFrame(frame);
-      removeEventListener("scroll", queue);
-      removeEventListener("resize", queue);
-      mqReduce.removeEventListener("change", queue);
+      stopRaf();
+      unsubscribeScroll();
+      window.removeEventListener("resize", syncImmediate);
+      mqReduce.removeEventListener("change", syncImmediate);
+    };
+  }, []);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    return () => {
+      if (dialog?.open) {
+        dialog.close();
+      }
+      unlockScroll();
     };
   }, []);
 
   function openFrame(item: CollageFrame) {
     setSelected(item);
+    lockScroll();
     requestAnimationFrame(() => {
-      dialogRef.current?.showModal();
+      const dialog = dialogRef.current;
+      if (dialog && !dialog.open) {
+        dialog.showModal();
+      }
     });
   }
 
   function closeFrame() {
-    dialogRef.current?.close();
+    const dialog = dialogRef.current;
+    if (dialog?.open) {
+      dialog.close();
+    } else {
+      unlockScroll();
+    }
+  }
+
+  function handleDialogClose() {
+    setSelected(null);
+    unlockScroll();
   }
 
   function jumpToSection(href: string) {
-    dialogRef.current?.close();
+    const dialog = dialogRef.current;
+    if (dialog?.open) {
+      dialog.close();
+    }
+    unlockScroll();
     const id = href.replace(/^#/, "");
     if (!id) return;
-    location.hash = id;
+    window.history.replaceState(null, "", `#${id}`);
+    window.dispatchEvent(
+      new CustomEvent("offtrack:reveal-chapter", { detail: { id } }),
+    );
+    // Allow dialog close and any SubjectIndex filter reset to commit before scrolling once via Lenis
     requestAnimationFrame(() => {
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+      requestAnimationFrame(() => {
+        const target = document.getElementById(id);
+        if (target) {
+          scrollToElement(target, -88);
+        }
+      });
     });
   }
 
@@ -445,7 +706,9 @@ export function OffTrackReel() {
       <div className="ot-collage-sticky">
         <div className="ot-collage-top">
           <div className="ot-collage-title">
-            <small>Scroll to zoom out{" // "}After Hours</small>
+            <small className="ot-collage-kicker">
+              Scroll to zoom out{" // "}After Hours
+            </small>
             <h2>
               Off-duty <em>frames</em>
             </h2>
@@ -465,7 +728,7 @@ export function OffTrackReel() {
         </div>
 
         <div className="ot-collage-canvas">
-          {COLLAGE_FRAMES.map((item) => {
+          {COLLAGE_FRAMES.map((item, idx) => {
             const cardStyle = {
               "--x": item.xPct,
               "--y": item.yPct,
@@ -476,6 +739,7 @@ export function OffTrackReel() {
               "--r1": item.r1,
               "--spd": item.spd,
               "--lag": item.lag,
+              "--depth": item.depth,
               "--z": item.zIndex,
               "--mtilt": item.mobileTilt,
               "--moffset": item.mobileOffsetY,
@@ -486,6 +750,9 @@ export function OffTrackReel() {
             return (
               <button
                 key={item.id}
+                ref={(node) => {
+                  cardRefs.current[idx] = node;
+                }}
                 type="button"
                 className={`ot-collage-card${item.isFocal ? " ot-collage-focal" : ""}${item.mobileSpan ? ` ot-m-${item.mobileSpan}` : ""}`}
                 style={cardStyle}
@@ -522,6 +789,7 @@ export function OffTrackReel() {
           selected ? `${selected.tag} — ${selected.caption}` : "Frame preview"
         }
         data-lenis-prevent
+        onClose={handleDialogClose}
         onClick={(e) => {
           if (e.target === dialogRef.current) closeFrame();
         }}

@@ -5,6 +5,7 @@ import {
   type HorizontalReelItem,
 } from "@/components/editorial/HorizontalScrollGallery";
 import { KineticManifesto } from "@/components/editorial/KineticManifesto";
+import { WorkRecordsAccordion } from "@/components/editorial/WorkRecordsAccordion";
 import { WorkStatStage } from "@/components/editorial/WorkStatStage";
 
 import { galleries } from "@/content/galleries";
@@ -139,6 +140,9 @@ export default function WorkPage() {
           <img
             className="index-banner"
             src="/media/work-field-banner.webp"
+            width={1800}
+            height={750}
+            fetchPriority="high"
             alt="Flooded rice paddies reflecting clouds beneath power lines along the field-study horizon."
           />
         </SpreadHeading>
@@ -201,40 +205,7 @@ export default function WorkPage() {
               }}
             />
           </header>
-          <div className="milestones">
-            {EXPERIENCE_RECORDS.map((record, i) => (
-              <details
-                id={record.id}
-                key={record.id}
-                className="work-record"
-                open={i === 0}
-              >
-                <summary>
-                  <small className="work-record-index">
-                    {record.index}
-                    {" // "}
-                    {record.period}
-                  </small>
-                  <span className="work-record-title">{record.title}</span>
-                  <small className="work-record-role">{record.role}</small>
-                  <span className="work-record-toggle" aria-hidden="true" />
-                </summary>
-                <div className="work-record-body">
-                  <dl className="work-record-meta">
-                    <div>
-                      <dt>Period</dt>
-                      <dd>{record.period}</dd>
-                    </div>
-                    <div>
-                      <dt>Scope</dt>
-                      <dd>{record.scope}</dd>
-                    </div>
-                  </dl>
-                  <p className="work-record-detail">{record.detail}</p>
-                </div>
-              </details>
-            ))}
-          </div>
+          <WorkRecordsAccordion records={EXPERIENCE_RECORDS} />
         </section>
       </main>
       <SiteFooter />

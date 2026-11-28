@@ -1,7 +1,7 @@
 /* Lando 1:1 Core Overrides — Header, Full-Screen Menu, Home Hero, Signature Stage, Fanned Deck, Curved Footer, Global Tabular Numerals */
 
 /* -------------------------------------------------------------------------- */
-/* 1. Floating 64px Header & Dead-Center Kirigami Mark                        */
+/* 1. Floating 64px Header, Kirigami Mark, RollingText & Scroll Signatures    */
 /* -------------------------------------------------------------------------- */
 .mast {
   height: 64px;
@@ -71,6 +71,42 @@
   color: #0a0b0a;
 }
 
+/* RollingText — crisp descender clearance & Lando deceleration */
+.rolling .letter {
+  overflow: hidden;
+  vertical-align: bottom;
+  margin-bottom: -0.08em;
+}
+
+.rolling .letter i {
+  padding-bottom: 0.08em;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+:is(a, button):is(:hover, :focus-visible) .rolling .letter i {
+  transform: translateY(-100%);
+}
+
+/* Scroll-triggered signature ink draw (leaves .sig-live-draw unaffected) */
+.signature.scroll-stroke path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .signature.scroll-stroke.is-armed path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 900ms cubic-bezier(0.65, 0.05, 0, 1);
+  }
+
+  .signature.scroll-stroke.is-armed.is-drawn path,
+  .signature.scroll-stroke.is-drawn path {
+    stroke-dashoffset: 0;
+  }
+}
+
 @media (max-width: 430px) {
   .mast .mast-signature,
   .mast .ray-mark.mast-signature {
@@ -89,16 +125,90 @@
 }
 
 /* -------------------------------------------------------------------------- */
-/* 2. Full-Screen Split Menu                                                  */
+/* 2. Full-Screen Split Menu — Elliptical Reveal & Dual-Layer Zero-Repaint    */
 /* -------------------------------------------------------------------------- */
 .atlas .atlas-menu {
   background: #0a0b0a;
   color: #f4f3ee;
   box-shadow: none;
+  clip-path: ellipse(120% 120% at 50% 20%);
+  will-change: clip-path;
 }
 
 .atlas-menu::backdrop {
-  background: #0a0b0a;
+  background: rgba(10, 11, 10, 0);
+  transition: background-color 360ms ease;
+}
+
+.atlas-menu[data-phase="open"]::backdrop {
+  background: rgba(10, 11, 10, 0.55);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .atlas .atlas-menu[data-phase="entering"] {
+    clip-path: ellipse(120% 0% at 50% 0%);
+    transition: none;
+  }
+
+  .atlas .atlas-menu[data-phase="open"] {
+    clip-path: ellipse(120% 120% at 50% 20%);
+    transition: clip-path 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .atlas .atlas-menu[data-phase="closing"] {
+    clip-path: ellipse(120% 0% at 50% 0%);
+    transition: clip-path 320ms cubic-bezier(0.76, 0, 0.24, 1);
+  }
+
+  .atlas .atlas-menu[data-phase="entering"] .menu-tile-inner {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+    transition: none;
+  }
+
+  .atlas .atlas-menu[data-phase="open"] .menu-tile-inner {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+      opacity 480ms cubic-bezier(0.22, 1, 0.36, 1)
+        calc(120ms + var(--tile-i, 0) * 60ms),
+      transform 480ms cubic-bezier(0.22, 1, 0.36, 1)
+        calc(120ms + var(--tile-i, 0) * 60ms);
+  }
+
+  .atlas .atlas-menu[data-phase="closing"] .menu-tile-inner {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0);
+    transition:
+      opacity 220ms ease 0ms,
+      transform 220ms ease 0ms;
+  }
+
+  .atlas .atlas-menu[data-phase="entering"] .menu-body nav a {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    transition: color 200ms ease 0ms;
+  }
+
+  .atlas .atlas-menu[data-phase="open"] .menu-body nav a {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+      color 200ms ease 0ms,
+      opacity 480ms cubic-bezier(0.22, 1, 0.36, 1)
+        calc(110ms + var(--link-i, 0) * 70ms),
+      transform 480ms cubic-bezier(0.22, 1, 0.36, 1)
+        calc(110ms + var(--link-i, 0) * 70ms);
+  }
+
+  .atlas .atlas-menu[data-phase="closing"] .menu-body nav a {
+    opacity: 0;
+    transform: translate3d(0, -16px, 0);
+    transition:
+      color 200ms ease 0ms,
+      opacity 200ms ease 0ms,
+      transform 200ms ease 0ms;
+  }
 }
 
 .atlas-menu .menu-top {
@@ -139,30 +249,85 @@
   min-height: calc(100dvh - 64px);
 }
 
-.menu-photos img,
-.menu-photos img:nth-child(odd) {
-  --menu-y: 0px;
+.menu-photos {
+  --menu-py-odd: 0px;
+  --menu-py-even: 0px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  overflow: visible;
+}
+
+.menu-tile {
+  --tile-offset: 0px;
+  --tile-parallax: var(--menu-py-even, 0px);
+  position: relative;
   width: 100%;
   height: 24vh;
-  object-fit: cover;
-  filter: grayscale(100%);
-  opacity: 0.58;
-  transform: translateY(var(--menu-y)) scale(1);
-  transition:
-    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 320ms ease,
-    filter 320ms ease;
+  overflow: hidden;
+  background: #141614;
+  transform: translate3d(0, calc(var(--tile-offset) + var(--tile-parallax)), 0);
+  will-change: transform;
 }
 
+.menu-tile:nth-child(odd) {
+  --tile-offset: 3vh;
+  --tile-parallax: var(--menu-py-odd, 0px);
+}
+
+.menu-tile-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+/* Override atlas.css grayscale/nth-child img rules for zero-repaint dual layers */
+.menu-photos img,
 .menu-photos img:nth-child(odd) {
-  --menu-y: 3vh;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: none;
+  transform: scale(1);
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
-.menu-photos img.lit,
-.menu-photos img:nth-child(odd).lit {
-  filter: grayscale(0%);
+.menu-photos .menu-tile img.menu-tile-base {
+  filter: grayscale(100%);
+  opacity: 0.52;
+}
+
+.menu-photos .menu-tile img.menu-tile-color {
+  filter: none;
+  opacity: 0;
+  transition:
+    opacity 300ms ease,
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.menu-photos .menu-tile[data-state="active"] img.menu-tile-color {
+  opacity: 0.55;
+  transition:
+    opacity 200ms ease,
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.menu-photos .menu-tile[data-state="lit"] img.menu-tile-color {
   opacity: 1;
-  transform: translateY(var(--menu-y)) scale(1.03);
+  transform: scale(1.03);
+  transition:
+    opacity 200ms ease,
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.menu-photos .menu-tile[data-state="lit"] img.menu-tile-base {
+  transform: scale(1.03);
 }
 
 .menu-body nav {
@@ -183,6 +348,7 @@
   text-transform: uppercase;
   color: #f4f3ee;
   transition: color 200ms ease;
+  will-change: transform, opacity;
 }
 
 .menu-body nav a small {
@@ -200,6 +366,7 @@
   color: #74b49b;
 }
 
+/* Left-in / right-out Field Pine horizontal strikethrough */
 .menu-body nav a::after {
   content: "";
   display: block;
@@ -211,13 +378,14 @@
   background: #74b49b;
   pointer-events: none;
   transform: scaleX(0);
-  transform-origin: left center;
+  transform-origin: right center;
   transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .menu-body nav a:is([aria-current="page"], :hover, :focus-visible)::after {
   display: block;
   transform: scaleX(1);
+  transform-origin: left center;
 }
 
 @media (max-width: 700px) {
@@ -230,15 +398,12 @@
     gap: 6px;
   }
 
-  .menu-photos img,
-  .menu-photos img:nth-child(odd) {
-    --menu-y: 0px;
+  .menu-tile,
+  .menu-tile:nth-child(odd) {
+    --tile-offset: 0px;
+    --tile-parallax: 0px;
     height: 12vh;
-  }
-
-  .menu-photos img.lit,
-  .menu-photos img:nth-child(odd).lit {
-    transform: translateY(0px) scale(1.03);
+    transform: none;
   }
 
   .menu-body nav a {
@@ -248,7 +413,7 @@
 }
 
 /* -------------------------------------------------------------------------- */
-/* 3. Home Hero — Exact 100svh Composition & GPU Clip-Path Dual Layer         */
+/* 3. Home Hero — Full-Bust Damped Dual-Portrait Reveal & Pointer Parallax    */
 /* -------------------------------------------------------------------------- */
 .river.portrait-cover {
   height: calc(100svh - 64px);
@@ -259,6 +424,9 @@
   --hero-img-top: clamp(72px, 11vh, 116px);
   --hero-img-pos: 54% bottom;
   --hero-p: 0;
+  --px: 0px;
+  --py: 0px;
+  --cover-opacity: 1;
 }
 
 .portrait-cover::before {
@@ -296,7 +464,7 @@
   letter-spacing: inherit;
 }
 
-/* Base cutout and cursor-revealed alternate portrait share identical geometry */
+/* Base cutout and revealed alternate portrait share locked geometry & parallax */
 .portrait-cover > img,
 .portrait-cover .hero-peek img {
   position: absolute;
@@ -309,7 +477,11 @@
   max-height: 100%;
   object-fit: contain;
   object-position: var(--hero-img-pos);
-  transform: translate3d(0, calc(var(--hero-p, 0) * 24px), 0)
+  transform: translate3d(
+      var(--px, 0px),
+      calc(var(--hero-p, 0) * 24px + var(--py, 0px)),
+      0
+    )
     scale(calc(1 + var(--hero-p, 0) * 0.035));
   transform-origin: center bottom;
   will-change: transform;
@@ -317,6 +489,8 @@
 
 .portrait-cover > img {
   z-index: 0;
+  opacity: var(--cover-opacity, 1);
+  will-change: transform, opacity;
 }
 
 .portrait-cover .hero-peek {
@@ -335,28 +509,16 @@
   outline-offset: -4px;
 }
 
+/* Transparent iris layer keeps headline and faint contours behind Ray intact */
 .portrait-cover .hero-peek > span {
   position: absolute;
   inset: 0;
   opacity: 0;
-  background-color: #f6f5f0;
+  background: transparent;
   clip-path: circle(0px at 50% 50%);
   transition: none;
   pointer-events: none;
   will-change: clip-path, opacity;
-  isolation: isolate;
-}
-
-.portrait-cover .hero-peek > span::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  color: #141614;
-  background: currentColor;
-  mask: url("./crease-contours.svg") repeat;
-  opacity: 0.06;
-  pointer-events: none;
-  z-index: 0;
 }
 
 .portrait-cover .hero-peek > span > img {
@@ -415,7 +577,7 @@
 }
 
 /* -------------------------------------------------------------------------- */
-/* 4. Home Rhythm — Signature Stage, Fanned Deck & Ledger Focus               */
+/* 4. Home Rhythm — Signature Stage, Parabolic Fanned Deck & Ledger Focus     */
 /* -------------------------------------------------------------------------- */
 .sig-row-a em {
   font-family: var(--serif);
@@ -477,18 +639,23 @@
 }
 
 .candid-deck {
+  --fan: 0;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  overflow: visible;
   background: #f6f5f0;
   color: #111211;
-  min-height: clamp(240px, 31vw, 410px);
-  padding: clamp(28px, 4vw, 56px) var(--edge) clamp(44px, 6vw, 80px);
+  min-height: clamp(320px, 36vw, 480px);
+  padding: clamp(56px, 6vw, 88px) var(--edge) clamp(76px, 8vw, 112px);
 }
 
 .candid-deck figure {
+  --spread-x: 0px;
+  --lift-y: 0px;
+  --spread-rot: 0deg;
+  --hover-scale: 1;
   position: absolute;
   width: clamp(134px, 14vw, 204px);
   margin: 0;
@@ -497,35 +664,82 @@
   border: 1px solid rgba(17, 18, 17, 0.1);
   box-shadow: none;
   animation: none;
+  cursor: pointer;
   transform: translate3d(
-      calc(var(--card) * 108% * var(--fan, 1)),
-      calc(var(--card) * var(--card) * 5px * var(--fan, 1)),
+      calc(var(--card) * 102% * var(--fan, 1) + var(--spread-x, 0px)),
+      calc(
+        var(--card) * var(--card) * 13px * var(--fan, 1) + var(--lift-y, 0px)
+      ),
       0
     )
-    rotate(calc(var(--card) * 4.5deg * var(--fan, 1)));
+    rotate(calc(var(--card) * 7deg * var(--fan, 1) + var(--spread-rot, 0deg)))
+    scale(calc((1 - var(--abs-card, 0) * 0.055) * var(--hover-scale, 1)));
+  transition: none;
   will-change: transform;
 }
 
-.candid-deck figure:hover {
+.candid-deck:is([data-spread="active"], [data-spread="settling"]) figure {
+  transition: transform 500ms cubic-bezier(0.22, 1.28, 0.36, 1);
+}
+
+.candid-deck figure:nth-child(3) {
+  z-index: 5;
+}
+
+.candid-deck figure:nth-child(2),
+.candid-deck figure:nth-child(4) {
+  z-index: 4;
+}
+
+.candid-deck figure:nth-child(1),
+.candid-deck figure:nth-child(5) {
   z-index: 3;
+}
+
+.candid-deck figure:is(:hover, :focus-visible, [data-active="true"]) {
+  z-index: 12;
+}
+
+.candid-deck figure:focus-visible {
+  outline: 2px solid #245747;
+  outline-offset: 3px;
+}
+
+.candid-deck
+  figure:is(:hover, :focus-visible, [data-active="true"])
+  figcaption {
+  color: #245747;
+}
+
+/* Override atlas.css:1819 so the photo never detaches from its polaroid frame */
+.candid-deck figure img,
+.candid-deck figure:hover img,
+.candid-deck figure:focus-visible img {
+  transform: none;
+  transition: none;
 }
 
 @media (max-width: 700px) {
   .candid-deck {
-    min-height: 256px;
-    padding: 32px 16px 48px;
-    overflow: hidden;
+    min-height: 276px;
+    padding: 44px 16px 64px;
+    overflow: visible;
   }
 
   .candid-deck figure {
-    width: clamp(82px, 23vw, 108px);
+    width: clamp(76px, 21vw, 102px);
     padding: 4px;
     transform: translate3d(
-        calc(var(--card) * 68% * var(--fan, 1)),
-        calc(var(--card) * var(--card) * 5px * var(--fan, 1)),
+        calc(var(--card) * 66% * var(--fan, 1) + var(--spread-x, 0px)),
+        calc(
+          var(--card) * var(--card) * 7px * var(--fan, 1) + var(--lift-y, 0px)
+        ),
         0
       )
-      rotate(calc(var(--card) * 5deg * var(--fan, 1)));
+      rotate(
+        calc(var(--card) * 5.5deg * var(--fan, 1) + var(--spread-rot, 0deg))
+      )
+      scale(calc((1 - var(--abs-card, 0) * 0.045) * var(--hover-scale, 1)));
   }
 
   .candid-deck figcaption {
@@ -536,14 +750,28 @@
 }
 
 /* -------------------------------------------------------------------------- */
-/* 5. Curved Obsidian Footer & Crisp Always-Visible Signature                 */
+/* 5. Curved Obsidian Footer & Scroll-Drawn Signature                         */
 /* -------------------------------------------------------------------------- */
 .closing-card {
+  border-radius: clamp(36px, 5.5vw, 80px) clamp(36px, 5.5vw, 80px) 0 0;
+  padding: clamp(52px, 6.5vw, 92px) clamp(28px, 4.5vw, 68px) 0;
   box-shadow: none;
+}
+
+.closing-card nav {
+  padding-bottom: clamp(40px, 5vw, 72px);
 }
 
 .closing-card .footer-centerpiece {
   align-self: end;
+  margin-bottom: 0;
+}
+
+.closing-card .footer-bust img {
+  display: block;
+  width: 100%;
+  height: auto;
+  vertical-align: bottom;
 }
 
 .closing-card .footer-signature .signature,
@@ -551,8 +779,6 @@
   animation: none;
   stroke: #74b49b;
   stroke-width: 5.5;
-  stroke-dasharray: none;
-  stroke-dashoffset: 0;
   opacity: 1;
 }
 
@@ -565,12 +791,14 @@
     grid-template-columns: 1fr 1fr;
     align-items: start;
     gap: 32px 16px;
-    padding: 36px 24px 0;
+    border-radius: 36px 36px 0 0;
+    padding: 40px 24px 0;
   }
 
   .closing-card nav {
     grid-column: 1;
     grid-row: 1;
+    padding-bottom: 0;
   }
 
   .closing-card nav:last-of-type {
@@ -598,13 +826,43 @@
 @media (prefers-reduced-motion: reduce) {
   .mast .menu-key,
   .menu-top .menu-key,
+  .rolling .letter i,
+  .atlas .atlas-menu,
+  .atlas-menu::backdrop,
+  .menu-tile,
+  .menu-tile-inner,
   .menu-photos img,
   .menu-photos img:nth-child(odd),
+  .menu-photos .menu-tile-color,
   .menu-body nav a,
   .menu-body nav a::after,
   .ledger-row,
-  .candid-deck figure img {
-    transition: none;
+  .candid-deck figure,
+  .candid-deck:is([data-spread="active"], [data-spread="settling"]) figure,
+  .candid-deck figure img,
+  .signature.scroll-stroke path,
+  .signature.scroll-stroke.is-armed path {
+    transition: none !important;
+  }
+
+  .rolling .letter i {
+    transform: none !important;
+  }
+
+  .atlas .atlas-menu {
+    clip-path: none !important;
+  }
+
+  .menu-tile,
+  .menu-tile-inner,
+  .menu-body nav a {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .signature.scroll-stroke path,
+  .signature.scroll-stroke.is-armed path {
+    stroke-dashoffset: 0 !important;
   }
 
   .portrait-cover h1,

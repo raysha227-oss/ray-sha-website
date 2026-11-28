@@ -30,8 +30,9 @@
 /* 2. True Scroll-Linked Zoom-Out & Organically Scattered Collage */
 .off-track .ot-collage-section {
   --zoom-p: 0;
+  --zoom-e: 0;
   position: relative;
-  height: 155vh;
+  height: 180vh;
   background: #f6f5f0;
   color: #111211;
   border-bottom: 1px solid rgba(17, 18, 17, 0.12);
@@ -63,6 +64,7 @@
   gap: 3px;
 }
 
+.off-track .ot-collage-kicker,
 .off-track .ot-collage-title small {
   color: #245747;
   letter-spacing: 0.13em;
@@ -72,7 +74,10 @@
 
 .off-track .ot-collage-title h2 {
   margin: 0;
-  font: 700 clamp(1.75rem, 3.2vw, 2.85rem) / 0.94 var(--font-display);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 3.2vw, 2.85rem);
+  line-height: 0.94;
   text-transform: uppercase;
   letter-spacing: -0.025em;
   color: #111211;
@@ -80,15 +85,20 @@
 
 .off-track .ot-collage-title h2 em {
   color: #245747;
-  font: italic 400 1.04em / 0.94 var(--serif);
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.04em;
+  line-height: 0.94;
   text-transform: none;
 }
 
 .off-track .ot-collage-note {
   margin: 2px 0 0;
-  font:
-    400 13px / 1.45 Inter,
-    sans-serif;
+  font-family: Inter, sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.45;
   color: #565953;
   max-width: 56ch;
 }
@@ -102,7 +112,10 @@
 }
 
 .off-track .ot-collage-count {
-  font: 500 10px / 1 var(--font-caption);
+  font-family: var(--font-caption);
+  font-weight: 500;
+  font-size: 10px;
+  line-height: 1;
   letter-spacing: 0.12em;
   color: #245747;
   font-variant-numeric: tabular-nums;
@@ -135,7 +148,7 @@
 }
 
 .off-track .ot-collage-card {
-  --e: clamp(0, calc(var(--zoom-p, 0) * var(--spd, 1) - var(--lag, 0)), 1);
+  --e: var(--card-e, var(--zoom-e, 0));
   --inv: calc(1 - var(--e));
   appearance: none;
   background: transparent;
@@ -160,22 +173,29 @@
 .off-track .ot-collage-card:not(.ot-collage-focal) {
   transform: translate3d(
       calc(-50% + var(--inv) * var(--ix, 0vw)),
-      calc(-50% + var(--inv) * var(--iy, 0vh)),
+      calc(
+        -50% + var(--inv) * var(--iy, 0vh) + (var(--zoom-p, 0) - 0.5) *
+          (1 - var(--depth, 1)) * 240px
+      ),
       0
     )
-    scale(calc(0.84 + var(--e) * 0.16))
+    scale(calc(0.76 + var(--e) * 0.24))
     rotate(
       calc(var(--r0, 0deg) + var(--e) * (var(--r1, 0deg) - var(--r0, 0deg)))
     );
-  opacity: calc(0.56 + var(--e) * 0.44);
+  opacity: calc(0.16 + var(--e) * 0.84);
   will-change: transform, opacity;
 }
 
 .off-track .ot-collage-card.ot-collage-focal {
   z-index: 6;
-  transform: translate3d(-50%, -50%, 0)
-    scale(calc(1.18 - var(--zoom-p, 0) * 0.3))
-    rotate(calc(var(--zoom-p, 0) * var(--r1, -0.8deg)));
+  transform: translate3d(
+      -50%,
+      calc(-50% + (var(--zoom-p, 0) - 0.5) * (1 - var(--depth, 1)) * 240px),
+      0
+    )
+    scale(calc(1.48 - var(--zoom-e, 0) * 0.58))
+    rotate(calc(var(--zoom-e, 0) * var(--r1, -0.8deg)));
   opacity: 1;
   will-change: transform;
 }
@@ -184,7 +204,10 @@
   display: flex;
   align-items: baseline;
   gap: 6px;
-  font: 500 9.5px / 1.2 var(--font-caption);
+  font-family: var(--font-caption);
+  font-weight: 500;
+  font-size: 9.5px;
+  line-height: 1.2;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
@@ -196,8 +219,13 @@
 }
 
 .off-track .ot-card-tag em {
-  font: 600 9.5px / 1.2 var(--font-caption);
+  font-family: var(--font-caption);
+  font-weight: 600;
+  font-size: 9.5px;
+  line-height: 1.2;
   font-style: normal;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "zero" 0;
   color: #245747;
   flex-shrink: 0;
 }
@@ -242,7 +270,45 @@
   color: #111211;
 }
 
-/* Lightbox caption bar for collage frames */
+/* Lightbox GPU entrance choreography & caption bar for collage frames */
+.off-track .ot-collage-lightbox {
+  opacity: 0;
+  transform: scale(0.96);
+  box-shadow: none;
+  transition:
+    opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.off-track .ot-collage-lightbox[open] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@starting-style {
+  .off-track .ot-collage-lightbox[open] {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+.off-track .ot-collage-lightbox::backdrop {
+  background: rgba(10, 11, 10, 0.88);
+  opacity: 0;
+  transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.off-track .ot-collage-lightbox[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .off-track .ot-collage-lightbox[open]::backdrop {
+    opacity: 0;
+  }
+}
+
 .off-track .ot-collage-lightbox .ot-lightbox-meta {
   display: flex;
   flex-wrap: wrap;
@@ -261,9 +327,10 @@
 
 .off-track .ot-collage-lightbox .ot-lightbox-meta p {
   margin: 0;
-  font:
-    400 14px / 1.45 Inter,
-    sans-serif;
+  font-family: Inter, sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.45;
   color: #f4f3ee;
 }
 
@@ -274,9 +341,14 @@
   color: #74b49b;
   padding: 7px 14px;
   min-height: 36px;
-  font: 500 11px / 1 var(--font-caption);
+  font-family: var(--font-caption);
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "zero" 0;
   cursor: pointer;
   transition:
     background-color 160ms ease,
@@ -286,6 +358,17 @@
 .off-track .ot-collage-lightbox .ot-lightbox-jump:is(:hover, :focus-visible) {
   background: #74b49b;
   color: #0a0b0a;
+}
+
+/* Explicit tabular non-slashed zero cascade lock across all Off Track indices & captions */
+.off-track .ot-collage-kicker,
+.off-track .ot-collage-count,
+.off-track .ot-card-tag,
+.off-track .ot-card-tag em,
+.off-track .ot-collage-tag,
+.off-track small {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "zero" 0;
 }
 
 /* 3. Compact Subject Index Pacing & Hard Locks */
@@ -378,7 +461,11 @@
   object-position: 50% 24%;
 }
 
-/* Prevent upscaling of kirigami-go-photoshoot.jpg (594x468) */
+/* Prevent upscaling of kirigami-go-photoshoot.jpg (594x468) even on ultrawide monitors */
+.off-track #photography .print > a {
+  max-width: 594px;
+}
+
 .off-track #photography .print > a img {
   max-height: 230px;
   max-width: 100%;
@@ -526,7 +613,7 @@
     justify-self: center;
     margin-bottom: 6px;
     z-index: 4;
-    transform: scale(calc(1.08 - var(--zoom-p, 0) * 0.14))
+    transform: translate3d(0, 0, 0) scale(calc(1.08 - var(--zoom-p, 0) * 0.14))
       rotate(calc(var(--zoom-p, 0) * var(--mtilt, -0.5deg)));
   }
 
@@ -538,12 +625,15 @@
     margin-top: calc(var(--moffset, 0px) * 0.45);
     transform: translate3d(
         calc(var(--inv) * var(--mdx, 0px)),
-        calc(var(--inv) * var(--mdy, 14px)),
+        calc(
+          var(--inv) * var(--mdy, 14px) + (var(--zoom-p, 0) - 0.5) *
+            (1 - var(--depth, 1)) * 120px
+        ),
         0
       )
-      scale(calc(0.92 + var(--e) * 0.08))
+      scale(calc(0.9 + var(--e) * 0.1))
       rotate(calc(var(--e) * var(--mtilt, 0deg)));
-    opacity: calc(0.76 + var(--e) * 0.24);
+    opacity: calc(0.62 + var(--e) * 0.38);
   }
 
   .off-track .ot-collage-card:not(.ot-collage-focal) .ot-card-frame {
@@ -681,8 +771,13 @@
 
   .off-track .ot-collage-section {
     --zoom-p: 1 !important;
+    --zoom-e: 1 !important;
     height: auto;
     padding-block: 28px 36px;
+  }
+
+  .off-track .ot-collage-card {
+    --card-e: 1 !important;
   }
 
   .off-track .ot-collage-sticky {
@@ -705,12 +800,23 @@
   }
 
   .off-track .ot-collage-card.ot-collage-focal {
-    transform: translate3d(-50%, -50%, 0) scale(0.88) rotate(var(--r1, -0.8deg)) !important;
+    transform: translate3d(-50%, -50%, 0) scale(0.9) rotate(var(--r1, -0.8deg)) !important;
     opacity: 1 !important;
   }
 
   .off-track .ot-card-frame img {
     transition: none !important;
+  }
+
+  .off-track .ot-collage-lightbox,
+  .off-track .ot-collage-lightbox::backdrop {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .off-track .ot-collage-lightbox[open],
+  .off-track .ot-collage-lightbox[open]::backdrop {
+    opacity: 1 !important;
   }
 }
 
