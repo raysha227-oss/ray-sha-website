@@ -2,7 +2,7 @@ export function RollingText({ children }: { children: string }) {
   return (
     <span className="rolling">
       <span className="sr-only">{children}</span>
-      <span aria-hidden="true">
+      <span className="rolling-visual" aria-hidden="true">
         {Array.from(children, (letter, index) => {
           const ch = letter === " " ? "\u00a0" : letter;
           return (

@@ -71,7 +71,17 @@
   color: #0a0b0a;
 }
 
-/* RollingText — crisp descender clearance & Lando deceleration */
+/* RollingText — crisp descender clearance, zero copy-paste duplication & Lando deceleration */
+.rolling {
+  position: relative;
+}
+
+.rolling > [aria-hidden="true"],
+.rolling-visual {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
 .rolling .letter {
   overflow: hidden;
   vertical-align: bottom;
@@ -235,7 +245,7 @@
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  width: clamp(104px, 10vw, 148px);
+  width: clamp(92px, 8.8vw, 128px);
   stroke: #74b49b;
   stroke-width: 5;
 }
@@ -366,8 +376,22 @@
   color: #74b49b;
 }
 
-/* Left-in / right-out Field Pine horizontal strikethrough */
+.menu-body nav:has(a:hover) a[aria-current="page"]:not(:hover) {
+  color: #f4f3ee;
+}
+
+/* Left-in / right-out Field Pine strikethrough aligned strictly to label text */
 .menu-body nav a::after {
+  display: none;
+  content: none;
+}
+
+.menu-body nav a .rolling {
+  position: relative;
+  display: inline-flex;
+}
+
+.menu-body nav a .rolling::after {
   content: "";
   display: block;
   position: absolute;
@@ -382,10 +406,18 @@
   transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.menu-body nav a:is([aria-current="page"], :hover, :focus-visible)::after {
+.menu-body
+  nav
+  a:is([aria-current="page"], :hover, :focus-visible)
+  .rolling::after {
   display: block;
   transform: scaleX(1);
   transform-origin: left center;
+}
+
+.menu-body nav:has(a:hover) a[aria-current="page"]:not(:hover) .rolling::after {
+  transform: scaleX(0);
+  transform-origin: right center;
 }
 
 @media (max-width: 700px) {
@@ -577,15 +609,527 @@
 }
 
 /* -------------------------------------------------------------------------- */
-/* 4. Home Rhythm — Signature Stage, Parabolic Fanned Deck & Ledger Focus     */
+/* 4. Heading Reveals, Intro Strip, Signature Stage, Field Bridge & Home Grid */
 /* -------------------------------------------------------------------------- */
-.sig-row-a em {
+
+/* Replace legacy full-width green slab wipe-in with crisp GPU opacity + slide */
+.atlas .wipe-in::before {
+  display: none !important;
+  content: none !important;
+  animation: none !important;
+}
+
+.atlas .wipe-in {
+  isolation: auto;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .atlas .wipe-in {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    transition:
+      opacity 420ms cubic-bezier(0.22, 1, 0.36, 1) var(--wipe-delay, 0ms),
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1) var(--wipe-delay, 0ms);
+  }
+
+  .atlas .wipe-in.is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Seamless Obsidian Intro Strip & Rounded Action Pills */
+.atlas .intro-strip {
+  background: #0a0b0a;
+  color: #f4f3ee;
+  border-bottom: 1px solid rgba(244, 243, 238, 0.1);
+  padding-block: clamp(22px, 2.4vw, 32px);
+  gap: clamp(20px, 3vw, 40px);
+}
+
+.atlas .intro-strip p {
+  margin: 0;
+  max-width: 34ch;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(20px, 1.85vw, 30px);
+  line-height: 1.2;
+  color: #f4f3ee;
+  text-wrap: balance;
+}
+
+.atlas .intro-strip > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.atlas .intro-strip a {
+  border-radius: 8px;
+  border: 1px solid rgba(244, 243, 238, 0.28);
+  background: transparent;
+  color: #f4f3ee;
+  font-family: var(--font-caption);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 12px 20px;
+  min-height: 44px;
+  box-shadow: none;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.atlas .intro-strip a:is(:hover, :focus-visible) {
+  border-color: #74b49b;
+  color: #74b49b;
+  background: rgba(116, 180, 155, 0.08);
+}
+
+.atlas .pine-pill,
+.atlas .intro-strip a.pine-pill {
+  border-radius: 8px;
+  background: #74b49b;
+  border: 1px solid #74b49b;
+  color: #0a0b0a;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.atlas .pine-pill:is(:hover, :focus-visible),
+.atlas .intro-strip a.pine-pill:is(:hover, :focus-visible) {
+  background: #245747;
+  border-color: #245747;
+  color: #f6f5f0;
+}
+
+/* SignatureScrollStage — Seamless Obsidian Stage, Ambient Marquee & Full-Contrast Signature */
+.atlas .sig-stage {
+  --photo-scale: 1.16;
+  height: 215vh;
+  border-top: 0;
+  border-bottom: 0;
+}
+
+.atlas .sig-sticky::before {
+  mask: url("./crease-contours.svg") repeat;
+  mask-size: clamp(560px, 58vw, 920px) auto;
+  -webkit-mask: url("./crease-contours.svg") repeat;
+  -webkit-mask-size: clamp(560px, 58vw, 920px) auto;
+  opacity: 0.055;
+}
+
+.atlas .sig-marquee {
+  grid-template-columns: minmax(0, 1fr);
+  opacity: calc(0.18 - var(--outro, 0) * 0.1);
+}
+
+.atlas .sig-marquee-row {
+  min-width: 0;
+  width: 100%;
+}
+
+.atlas .sig-marquee-row > span {
+  flex: 0 0 auto;
+}
+
+.atlas .sig-row-a,
+.atlas .sig-row-a em {
   font-family: var(--serif);
   font-style: italic;
   font-weight: 400;
   text-transform: none;
   letter-spacing: -0.015em;
+  color: rgba(116, 180, 155, 0.55);
+}
+
+.atlas .sig-center {
+  opacity: 1;
+  transform: translate3d(0, calc(var(--outro, 0) * -20px), 0);
+  will-change: transform;
+}
+
+.atlas .sig-photo-wrap {
+  position: relative;
+  width: clamp(260px, 35vw, 520px);
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(116, 180, 155, 0.24);
+  background: #101210;
+  box-shadow: none;
+  transform: scale(var(--photo-scale, 1.16));
+  transform-origin: center center;
+}
+
+.atlas .sig-photo-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 82% 76% at 50% 50%,
+    rgba(10, 11, 10, 0.66) 0%,
+    rgba(10, 11, 10, 0.36) 56%,
+    rgba(10, 11, 10, 0.18) 100%
+  );
+  opacity: calc(0.28 + var(--sig, 0) * 0.68);
+  will-change: opacity;
+}
+
+.atlas .sig-photo-wrap img {
+  object-position: 50% 38%;
+  opacity: 0.96;
+}
+
+.atlas .sig-live-draw {
+  width: clamp(270px, 37vw, 550px);
+  stroke: #74b49b;
+  stroke-width: 7.5;
+}
+
+.atlas .sig-outro {
+  color: #d9d7d0;
+  opacity: var(--outro, 0);
+  transform: translate3d(0, calc((1 - var(--outro, 0)) * 14px), 0);
+}
+
+@media (max-width: 780px) {
+  .atlas .sig-stage {
+    height: 190vh;
+  }
+
+  .atlas .sig-photo-wrap {
+    width: clamp(260px, 84vw, 358px);
+  }
+
+  .atlas .sig-live-draw {
+    width: clamp(250px, 82vw, 360px);
+    stroke-width: 7.5;
+  }
+}
+
+/* Full-Bleed Cinematic Horizon Bridge */
+.atlas .river-break-stage {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  overflow: hidden;
+  background: #0a0b0a;
+  border-block: 1px solid rgba(244, 243, 238, 0.08);
+}
+
+.atlas .river-break-stage::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 96px;
+  background: linear-gradient(0deg, rgba(10, 11, 10, 0.56), transparent);
+  pointer-events: none;
+}
+
+.atlas .river-break-stage .river-break {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: clamp(240px, 38vw, 540px);
+  margin: 0;
+  object-fit: cover;
+  object-position: 50% 24%;
+}
+
+.atlas .river-break-stage figcaption {
+  position: absolute;
+  left: var(--edge);
+  bottom: clamp(14px, 2vw, 24px);
+  z-index: 2;
+  margin: 0;
+  padding: 6px 10px;
+  background: rgba(10, 11, 10, 0.72);
+  border: 1px solid rgba(116, 180, 155, 0.35);
+  color: #f4f3ee;
+  font-family: var(--font-caption);
+  font-weight: 500;
+  font-size: 10px;
+  line-height: 1.3;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Things in motion — Full-Edge Hairline Cards & Italic Serif Accent */
+.atlas .artifact-band {
+  padding: clamp(64px, 7vw, 112px) var(--edge);
+  background: #0a0b0a;
+  color: #f4f3ee;
+}
+
+.atlas .artifact-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.85fr);
+  align-items: end;
+  gap: clamp(18px, 3vw, 48px);
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+
+.atlas .artifact-head h2 {
+  margin: 0;
+}
+
+.atlas .artifact-head p {
+  margin: 0 0 0 auto;
+  max-width: 38ch;
+  font-family: var(--font-reading);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #b8b8b0;
+  text-align: right;
+}
+
+.atlas .artifact-band h2 em,
+.atlas .build-preview h2 em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.06em;
+  line-height: 0.92;
+  text-transform: none;
   color: #74b49b;
+}
+
+.atlas .artifact-grid {
+  max-width: none;
+  width: 100%;
+  margin-inline: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 24px);
+  align-items: start;
+}
+
+.atlas .artifact-grid a.artifact-card {
+  display: grid;
+  gap: 12px;
+  margin-top: 0;
+  padding: 12px;
+  background: #101210;
+  border: 1px solid rgba(244, 243, 238, 0.14);
+  border-radius: 14px;
+  color: #f4f3ee;
+  text-decoration: none;
+  aspect-ratio: auto;
+  overflow: hidden;
+  box-shadow: none;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease;
+  will-change: transform;
+}
+
+.atlas .artifact-grid a.artifact-card:nth-child(even) {
+  margin-top: 0;
+}
+
+.atlas .artifact-grid a.artifact-card:is(:hover, :focus-visible) {
+  transform: translate3d(0, -4px, 0);
+  border-color: #74b49b;
+}
+
+.atlas .artifact-grid .artifact-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: none;
+  overflow: hidden;
+  border: 0;
+  border-radius: 8px;
+  background: #0a0b0a;
+}
+
+.atlas .artifact-grid .artifact-meta {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 10px;
+  padding: 2px 2px 0;
+}
+
+.atlas .artifact-grid .artifact-meta small {
+  position: static;
+  padding: 0;
+  background: transparent;
+  color: #74b49b;
+  font-family: var(--font-caption);
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+}
+
+.atlas .artifact-grid .artifact-meta span {
+  position: static;
+  display: block;
+  padding: 0;
+  background: transparent;
+  text-align: left;
+  color: #f4f3ee;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(18px, 1.55vw, 23px);
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.atlas .artifact-grid .artifact-meta b {
+  color: #74b49b;
+  font-family: var(--font-caption);
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 780px) {
+  .atlas .artifact-head {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .atlas .artifact-head p {
+    margin: 0;
+    text-align: left;
+    font-size: 14px;
+  }
+
+  .atlas .artifact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .atlas .artifact-grid a.artifact-card {
+    padding: 8px;
+    gap: 8px;
+    border-radius: 12px;
+  }
+
+  .atlas .artifact-grid .artifact-meta {
+    gap: 6px;
+  }
+
+  .atlas .artifact-grid .artifact-meta span {
+    font-size: 16px;
+  }
+}
+
+/* Work & life — Uniform 4-Column Ledger Rows & Hover Flood Cushion */
+.atlas .build-preview {
+  padding: clamp(56px, 7vw, 108px) var(--edge);
+  border-top: 1px solid rgba(244, 243, 238, 0.08);
+}
+
+.atlas .build-preview h2 {
+  margin: 0 0 clamp(28px, 3.5vw, 44px);
+}
+
+.atlas .build-preview > a.ledger-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto 28px;
+  align-items: center;
+  gap: 12px 20px;
+  width: calc(100% + 32px);
+  margin-inline: -16px;
+  padding: 22px 16px;
+  border-top: 1px solid rgba(244, 243, 238, 0.14);
+  color: #f4f3ee;
+  text-decoration: none;
+}
+
+.atlas .build-preview > a.ledger-row:last-of-type {
+  border-bottom: 1px solid rgba(244, 243, 238, 0.14);
+}
+
+.atlas .build-preview > a.ledger-row .bp-index {
+  color: #74b49b;
+  font-family: var(--font-caption);
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+
+.atlas .build-preview > a.ledger-row .bp-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(24px, 2.9vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: inherit;
+}
+
+.atlas .build-preview > a.ledger-row .bp-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border: 1px solid rgba(116, 180, 155, 0.45);
+  border-radius: 4px;
+  color: #74b49b;
+  font-family: var(--font-caption);
+  font-weight: 500;
+  font-size: 10px;
+  line-height: 1.2;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.atlas .build-preview > a.ledger-row .bp-arrow {
+  margin-left: 0;
+  justify-self: end;
+  font-family: var(--font-caption);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1;
+  color: #74b49b;
+}
+
+@media (hover: none) {
+  .atlas .artifact-grid .artifact-frame img + img {
+    display: none;
+  }
+}
+
+.atlas .build-preview > a.ledger-row:is(:hover, :focus-visible) {
+  background: #74b49b;
+  color: #0a0b0a;
+}
+
+.atlas .build-preview > a.ledger-row:is(:hover, :focus-visible) .bp-index,
+.atlas .build-preview > a.ledger-row:is(:hover, :focus-visible) .bp-arrow {
+  color: #0a0b0a;
+}
+
+.atlas .build-preview > a.ledger-row:is(:hover, :focus-visible) .bp-badge {
+  color: #0a0b0a;
+  border-color: rgba(10, 11, 10, 0.45);
+}
+
+.atlas .build-preview > a.ledger-row img {
+  border: 1px solid #0a0b0a;
+  border-radius: 6px;
 }
 
 .build-preview-foot .signature {
@@ -616,10 +1160,68 @@
   }
 }
 
-.deck-title {
-  margin: 0;
-  padding: clamp(48px, 6vw, 84px) var(--edge) 0;
+@media (max-width: 700px) {
+  .atlas .build-preview > a.ledger-row {
+    grid-template-columns: 28px minmax(0, 1fr) 24px;
+    gap: 6px 10px;
+    width: calc(100% + 20px);
+    margin-inline: -10px;
+    padding: 18px 10px;
+  }
+
+  .atlas .build-preview > a.ledger-row .bp-index {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .atlas .build-preview > a.ledger-row .bp-title {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: clamp(22px, 6.2vw, 28px);
+  }
+
+  .atlas .build-preview > a.ledger-row .bp-arrow {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .atlas .build-preview > a.ledger-row .bp-badge {
+    grid-column: 2 / -1;
+    grid-row: 2;
+    justify-self: start;
+    margin-top: 2px;
+  }
+}
+
+/* Everyday frames — Borderless Rounded Overlapping Fanned Deck */
+.atlas .deck-band {
   background: #f6f5f0;
+  color: #111211;
+  padding: clamp(64px, 7vw, 108px) var(--edge) clamp(48px, 5.5vw, 84px);
+  overflow-x: clip;
+}
+
+.atlas .deck-head {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.atlas .deck-head small {
+  color: #245747;
+  font-family: var(--font-caption);
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.atlas .deck-title {
+  margin: 0;
+  padding: 0;
+  background: transparent;
   color: #111211;
   text-align: center;
   font-family: var(--font-display);
@@ -630,7 +1232,7 @@
   text-transform: uppercase;
 }
 
-.deck-title em {
+.atlas .deck-title em {
   font-family: var(--serif);
   font-style: italic;
   font-weight: 400;
@@ -638,144 +1240,379 @@
   color: #245747;
 }
 
-.candid-deck {
+.atlas .candid-deck {
   --fan: 0;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: visible;
-  background: #f6f5f0;
+  background: transparent;
   color: #111211;
-  min-height: clamp(320px, 36vw, 480px);
-  padding: clamp(56px, 6vw, 88px) var(--edge) clamp(76px, 8vw, 112px);
+  min-height: clamp(420px, 39vw, 540px);
+  padding: clamp(44px, 4vw, 60px) 0 clamp(88px, 8vw, 120px);
 }
 
-.candid-deck figure {
+.atlas .candid-deck figure {
   --spread-x: 0px;
   --lift-y: 0px;
   --spread-rot: 0deg;
   --hover-scale: 1;
   position: absolute;
-  width: clamp(134px, 14vw, 204px);
+  width: clamp(176px, 18.5vw, 264px);
+  aspect-ratio: 3 / 4;
   margin: 0;
-  padding: 5px;
-  background: #ffffff;
-  border: 1px solid rgba(17, 18, 17, 0.1);
+  padding: 0;
+  background: #141614;
+  border: 0;
+  border-radius: 18px;
+  overflow: hidden;
   box-shadow: none;
   animation: none;
   cursor: pointer;
   transform: translate3d(
-      calc(var(--card) * 102% * var(--fan, 1) + var(--spread-x, 0px)),
+      calc(var(--card) * 84% * var(--fan, 1) + var(--spread-x, 0px)),
       calc(
-        var(--card) * var(--card) * 13px * var(--fan, 1) + var(--lift-y, 0px)
+        var(--card) * var(--card) * 24px * var(--fan, 1) + var(--lift-y, 0px)
       ),
       0
     )
-    rotate(calc(var(--card) * 7deg * var(--fan, 1) + var(--spread-rot, 0deg)))
-    scale(calc((1 - var(--abs-card, 0) * 0.055) * var(--hover-scale, 1)));
+    rotate(calc(var(--card) * 8.5deg * var(--fan, 1) + var(--spread-rot, 0deg)))
+    scale(calc((1 - var(--abs-card, 0) * 0.045) * var(--hover-scale, 1)));
   transition: none;
   will-change: transform;
 }
 
-.candid-deck:is([data-spread="active"], [data-spread="settling"]) figure {
+.atlas
+  .candid-deck:is([data-spread="active"], [data-spread="settling"])
+  figure {
   transition: transform 500ms cubic-bezier(0.22, 1.28, 0.36, 1);
 }
 
-.candid-deck figure:nth-child(3) {
+.atlas .candid-deck figure:nth-child(3) {
   z-index: 5;
 }
 
-.candid-deck figure:nth-child(2),
-.candid-deck figure:nth-child(4) {
+.atlas .candid-deck figure:nth-child(2),
+.atlas .candid-deck figure:nth-child(4) {
   z-index: 4;
 }
 
-.candid-deck figure:nth-child(1),
-.candid-deck figure:nth-child(5) {
+.atlas .candid-deck figure:nth-child(1),
+.atlas .candid-deck figure:nth-child(5) {
   z-index: 3;
 }
 
-.candid-deck figure:is(:hover, :focus-visible, [data-active="true"]) {
+.atlas .candid-deck figure:is(:hover, :focus-visible, [data-active="true"]) {
   z-index: 12;
 }
 
-.candid-deck figure:focus-visible {
+.atlas .candid-deck figure:focus-visible {
   outline: 2px solid #245747;
   outline-offset: 3px;
 }
 
-.candid-deck
-  figure:is(:hover, :focus-visible, [data-active="true"])
-  figcaption {
-  color: #245747;
-}
-
-/* Override atlas.css:1819 so the photo never detaches from its polaroid frame */
-.candid-deck figure img,
-.candid-deck figure:hover img,
-.candid-deck figure:focus-visible img {
+/* Override atlas.css:1819 so the full-bleed photo stays locked inside its rounded frame */
+.atlas .candid-deck figure img,
+.atlas .candid-deck figure:hover img,
+.atlas .candid-deck figure:focus-visible img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
   transform: none;
   transition: none;
 }
 
+.atlas .candid-deck figure figcaption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 28px 14px 12px;
+  background: linear-gradient(
+    0deg,
+    rgba(10, 11, 10, 0.84) 0%,
+    rgba(10, 11, 10, 0.42) 55%,
+    transparent 100%
+  );
+  color: #f4f3ee;
+  font-family: var(--font-caption);
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1.3;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transform: translate3d(0, 6px, 0);
+  pointer-events: none;
+  transition:
+    opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.atlas
+  .candid-deck
+  figure:is(:hover, :focus-visible, [data-active="true"])
+  figcaption {
+  color: #f4f3ee;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.atlas .deck-foot {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+  margin-top: clamp(8px, 1.5vw, 20px);
+}
+
+.atlas .deck-foot p {
+  margin: 0;
+  font-family: var(--font-reading);
+  font-size: 14px;
+  line-height: 1.5;
+  color: #565953;
+}
+
+.atlas .deck-foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+}
+
+.atlas .deck-foot nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #111211;
+  font-family: var(--font-caption);
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 0;
+  transition: color 180ms ease;
+}
+
+.atlas .deck-foot nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 11px;
+  height: 1px;
+  background: rgba(36, 87, 71, 0.35);
+  transition: background-color 180ms ease;
+}
+
+.atlas .deck-foot nav a:is(:hover, :focus-visible) {
+  color: #245747;
+}
+
+.atlas .deck-foot nav a:is(:hover, :focus-visible)::after {
+  background: #245747;
+}
+
 @media (max-width: 700px) {
-  .candid-deck {
-    min-height: 276px;
-    padding: 44px 16px 64px;
+  .atlas .deck-band {
+    padding: 48px 16px 40px;
+  }
+
+  .atlas .candid-deck {
+    min-height: 248px;
+    padding: 36px 0 64px;
     overflow: visible;
   }
 
-  .candid-deck figure {
-    width: clamp(76px, 21vw, 102px);
-    padding: 4px;
+  .atlas .candid-deck figure {
+    width: clamp(92px, 25vw, 118px);
+    padding: 0;
+    border-radius: 12px;
     transform: translate3d(
-        calc(var(--card) * 66% * var(--fan, 1) + var(--spread-x, 0px)),
+        calc(var(--card) * 62% * var(--fan, 1) + var(--spread-x, 0px)),
         calc(
-          var(--card) * var(--card) * 7px * var(--fan, 1) + var(--lift-y, 0px)
+          var(--card) * var(--card) * 9px * var(--fan, 1) + var(--lift-y, 0px)
         ),
         0
       )
-      rotate(
-        calc(var(--card) * 5.5deg * var(--fan, 1) + var(--spread-rot, 0deg))
-      )
+      rotate(calc(var(--card) * 6deg * var(--fan, 1) + var(--spread-rot, 0deg)))
       scale(calc((1 - var(--abs-card, 0) * 0.045) * var(--hover-scale, 1)));
   }
 
-  .candid-deck figcaption {
+  .atlas .candid-deck figure figcaption {
+    padding: 18px 8px 7px;
     font-size: 9px;
-    line-height: 1.25;
-    padding: 3px 2px 1px;
+    line-height: 1.2;
+    letter-spacing: 0.03em;
+    white-space: normal;
   }
 }
 
 /* -------------------------------------------------------------------------- */
-/* 5. Curved Obsidian Footer & Scroll-Drawn Signature                         */
+/* 5. Curved Obsidian Footer, Crest Arch, Edge-Masked Bust & Centered CTA     */
 /* -------------------------------------------------------------------------- */
-.closing-card {
-  border-radius: clamp(36px, 5.5vw, 80px) clamp(36px, 5.5vw, 80px) 0 0;
-  padding: clamp(52px, 6.5vw, 92px) clamp(28px, 4.5vw, 68px) 0;
+.atlas .closing {
+  background-color: #f6f5f0;
+  background-image: linear-gradient(
+    180deg,
+    #f6f5f0 0%,
+    rgba(116, 180, 155, 0.34) 26%,
+    #74b49b 58%,
+    #74b49b 100%
+  );
+  padding: clamp(44px, 5.5vw, 76px) var(--edge) 0;
+}
+
+.atlas:not(.home-canvas):not(.off-track) .closing {
+  background-color: #0a0b0a;
+  background-image: linear-gradient(
+    180deg,
+    #0a0b0a 0%,
+    rgba(116, 180, 155, 0.34) 26%,
+    #74b49b 58%,
+    #74b49b 100%
+  );
+}
+
+.atlas .closing-arch {
+  display: block;
+  width: clamp(240px, 28vw, 380px);
+  height: auto;
+  margin: 0 auto -1px;
+  position: relative;
+  z-index: 1;
+  fill: #0a0b0a;
+  pointer-events: none;
+}
+
+.atlas .closing-card {
+  border-radius: 28px 28px 0 0;
+  padding: clamp(48px, 6vw, 84px) clamp(28px, 4.5vw, 68px) 0;
   box-shadow: none;
 }
 
-.closing-card nav {
+.atlas .closing-card::before {
+  mask: url("./crease-contours.svg") repeat;
+  mask-size: clamp(560px, 58vw, 920px) auto;
+  -webkit-mask: url("./crease-contours.svg") repeat;
+  -webkit-mask-size: clamp(560px, 58vw, 920px) auto;
+  opacity: 0.065;
+}
+
+.atlas .closing-card nav,
+.atlas .closing-card nav:last-of-type {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  align-self: start;
+  align-content: start;
+  justify-items: center;
+  text-align: center;
+  padding-top: clamp(92px, 11vw, 148px);
   padding-bottom: clamp(40px, 5vw, 72px);
 }
 
-.closing-card .footer-centerpiece {
+.atlas .closing-card nav small {
+  color: #74b49b;
+  font-family: var(--font-caption);
+  font-weight: 500;
+  font-size: 10px;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.atlas .closing-card nav a {
+  color: #f4f3ee;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(18px, 1.55vw, 24px);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 180ms ease;
+}
+
+.atlas .closing-card nav a:is(:hover, :focus-visible) {
+  color: #74b49b;
+}
+
+.atlas .closing-card .footer-centerpiece {
+  position: relative;
   align-self: end;
   margin-bottom: 0;
 }
 
-.closing-card .footer-bust img {
+.atlas .closing-card .footer-signature {
+  margin-bottom: -14px;
+}
+
+.atlas .closing-card .footer-bust {
+  grid-column: 1;
+  grid-row: 2;
+  position: relative;
+  z-index: 2;
+  width: clamp(220px, 23vw, 320px);
+  margin: 0;
+  line-height: 0;
+  overflow: hidden;
+}
+
+.atlas .closing-card .footer-bust img {
   display: block;
   width: 100%;
   height: auto;
   vertical-align: bottom;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 2%,
+    #000 11%,
+    #000 94%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 2%,
+    #000 11%,
+    #000 94%,
+    transparent 100%
+  );
 }
 
-.closing-card .footer-signature .signature,
-.closing-card .footer-signature .signature path {
+.atlas .closing-card a.pine-pill.footer-cta {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: end;
+  justify-self: center;
+  position: relative;
+  z-index: 4;
+  margin-bottom: clamp(16px, 2vw, 26px);
+  border-radius: 8px;
+  background: #74b49b;
+  border: 1px solid #74b49b;
+  color: #0a0b0a;
+}
+
+.atlas .closing-card a.pine-pill.footer-cta:is(:hover, :focus-visible) {
+  background: #245747;
+  border-color: #245747;
+  color: #f6f5f0;
+}
+
+.atlas .closing-card .footer-signature .signature,
+.atlas .closing-card .footer-signature .signature path {
   animation: none;
   stroke: #74b49b;
   stroke-width: 5.5;
@@ -787,36 +1624,57 @@
 }
 
 @media (max-width: 780px) {
-  .closing-card {
+  .atlas .closing {
+    padding: 36px var(--edge) 0;
+  }
+
+  .atlas .closing-arch {
+    width: clamp(190px, 56vw, 260px);
+  }
+
+  .atlas .closing-card {
     grid-template-columns: 1fr 1fr;
     align-items: start;
-    gap: 32px 16px;
-    border-radius: 36px 36px 0 0;
-    padding: 40px 24px 0;
+    gap: 28px 16px;
+    border-radius: 28px 28px 0 0;
+    padding: 36px 20px 0;
   }
 
-  .closing-card nav {
-    grid-column: 1;
+  .atlas .closing-card nav,
+  .atlas .closing-card nav:last-of-type {
     grid-row: 1;
+    padding-top: 0;
     padding-bottom: 0;
+    justify-items: center;
+    text-align: center;
   }
 
-  .closing-card nav:last-of-type {
+  .atlas .closing-card nav:first-of-type {
+    grid-column: 1;
+  }
+
+  .atlas .closing-card nav:last-of-type {
     grid-column: 2;
-    grid-row: 1;
-    justify-items: end;
-    text-align: right;
   }
 
-  .closing-card .footer-centerpiece {
+  .atlas .closing-card nav a {
+    font-size: clamp(17px, 4.8vw, 22px);
+  }
+
+  .atlas .closing-card .footer-centerpiece {
     grid-column: 1 / -1;
     grid-row: 2;
     margin-bottom: 0;
     align-self: end;
   }
 
-  .closing-card .footer-bust {
-    width: clamp(200px, 62vw, 280px);
+  .atlas .closing-card .footer-sig-overlap {
+    width: 108px;
+    margin-bottom: 6px;
+  }
+
+  .atlas .closing-card .footer-bust {
+    width: clamp(210px, 64vw, 280px);
   }
 }
 
@@ -835,14 +1693,28 @@
   .menu-photos img:nth-child(odd),
   .menu-photos .menu-tile-color,
   .menu-body nav a,
-  .menu-body nav a::after,
+  .menu-body nav a .rolling::after,
+  .atlas .deck-foot nav a::after,
+  .atlas .wipe-in,
+  .atlas .wipe-in.is-revealed,
+  .atlas .artifact-grid a.artifact-card,
   .ledger-row,
-  .candid-deck figure,
-  .candid-deck:is([data-spread="active"], [data-spread="settling"]) figure,
-  .candid-deck figure img,
+  .atlas .candid-deck figure,
+  .atlas
+    .candid-deck:is([data-spread="active"], [data-spread="settling"])
+    figure,
+  .atlas .candid-deck figure img,
+  .atlas .candid-deck figure figcaption,
   .signature.scroll-stroke path,
   .signature.scroll-stroke.is-armed path {
     transition: none !important;
+  }
+
+  .atlas .wipe-in,
+  .atlas .wipe-in.is-revealed {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
   }
 
   .rolling .letter i {
@@ -871,8 +1743,30 @@
     transform: none !important;
   }
 
-  .candid-deck {
+  .atlas .sig-photo-wrap {
+    transform: scale(0.94) !important;
+  }
+
+  .atlas .sig-photo-wrap::after {
+    opacity: 0.9 !important;
+  }
+
+  .atlas .sig-center {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .atlas .sig-outro {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .atlas .candid-deck {
     --fan: 1 !important;
+  }
+
+  .atlas .candid-deck figure figcaption {
+    transform: none !important;
   }
 }
 
@@ -891,6 +1785,7 @@ body,
 .river-hud,
 .river-hud span,
 .river-hud small,
+.river-break-stage figcaption,
 .shanghai-temp,
 .project-spec strong,
 .project-spec dt,
@@ -901,6 +1796,11 @@ body,
 .artifact-grid span,
 .artifact-grid b,
 .artifact-frame small,
+.artifact-meta small,
+.artifact-meta b,
+.bp-index,
+.bp-badge,
+.deck-head small,
 .spec-frame dt,
 .spec-frame dd,
 .spec-frame small,

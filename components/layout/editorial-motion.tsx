@@ -3,22 +3,44 @@ import { useEffect } from "react";
 
 export function EditorialMotion() {
   useEffect(() => {
+    const mqReduce = matchMedia("(prefers-reduced-motion: reduce)");
     const targets = Array.from(
-      document.querySelectorAll<HTMLElement>("main h1, main h2, .ledger-row"),
-    ).filter((el) => !el.closest(".portrait-cover"));
+      document.querySelectorAll<HTMLElement>("main h1, main h2"),
+    ).filter(
+      (el) => !el.closest(".portrait-cover, .ot-stage1, .ot-chapters-stage"),
+    );
 
-    const observer = new IntersectionObserver((entries) => {
-      let stagger = 0;
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        const el = entry.target as HTMLElement;
-        el.style.setProperty("--wipe-delay", `${stagger * 45}ms`);
-        stagger += 1;
-        el.classList.add("wipe-in");
-        observer.unobserve(el);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        let stagger = 0;
+        for (const entry of entries) {
+          if (
+            !entry.isIntersecting &&
+            entry.boundingClientRect.top >= window.innerHeight
+          ) {
+            continue;
+          }
+          const el = entry.target as HTMLElement;
+          el.style.setProperty("--wipe-delay", `${stagger * 45}ms`);
+          stagger += 1;
+          el.classList.add("wipe-in", "is-revealed");
+          observer.unobserve(el);
+        }
+      },
+      { threshold: 0.01 },
+    );
+
+    targets.forEach((el) => {
+      el.classList.add("wipe-in");
+      if (
+        mqReduce.matches ||
+        el.getBoundingClientRect().top < window.innerHeight
+      ) {
+        el.classList.add("is-revealed");
+      } else {
+        observer.observe(el);
       }
     });
-    targets.forEach((el) => observer.observe(el));
 
     const hoverWarmObserver = new IntersectionObserver(
       (entries) => {
@@ -40,7 +62,6 @@ export function EditorialMotion() {
     const rows = Array.from(
       document.querySelectorAll<HTMLElement>(".ledger-row"),
     );
-    const mqReduce = matchMedia("(prefers-reduced-motion: reduce)");
     const mqDesktopHover = matchMedia("(hover: hover) and (min-width: 800px)");
 
     let frame = 0;
@@ -277,6 +298,12 @@ export function EditorialMotion() {
     }
 
     function onMediaChange() {
+      if (mqReduce.matches) {
+        targets.forEach((el) => {
+          el.classList.add("wipe-in", "is-revealed");
+          observer.unobserve(el);
+        });
+      }
       if (mqReduce.matches || !mqDesktopHover.matches) {
         if (frame) {
           cancelAnimationFrame(frame);

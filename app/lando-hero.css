@@ -1,0 +1,149 @@
+/* Lando 1:1 Home Hero — Canvas 2D Liquid-Metaball Reveal & Drifting Fluid-Contour Overrides */
+
+/* Seamless transparent header over Home hero at y=0; solid gallery once scrolled */
+.home-canvas .mast {
+  background: transparent;
+  border-bottom-color: transparent;
+  transition: background-color 220ms ease;
+}
+
+.home-canvas.hero-scrolled .mast {
+  background: #f6f5f0;
+}
+
+/* Full-bleed 100svh hero letting Layer 1 fluid pools & contours flow uninterrupted to y=0 */
+.river.portrait-cover {
+  height: 100svh;
+  min-height: 584px;
+  margin-top: -64px;
+  overflow: hidden;
+  --cover-top: clamp(82px, 10vh, 108px);
+  --hero-img-top: clamp(86px, 10.5vh, 114px);
+  --hero-img-pos: 50% bottom;
+}
+
+/* Subtle static contour fallback during SSR; hidden cleanly once Layer 1 canvas renders */
+.portrait-cover::before {
+  opacity: 0.02;
+  z-index: 0;
+}
+
+.portrait-cover.hero-bg-ready::before,
+.portrait-cover.hero-canvas-ready::before {
+  opacity: 0;
+}
+
+/* Layer 1: Full-viewport drifting two-tone fluid pools & marching-squares contours */
+.portrait-cover .hero-bg-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Display headline sandwiched above Layer 1 contours (0) and behind Ray's hair crown (2) */
+.portrait-cover h1 {
+  z-index: 1;
+}
+
+/* SSR base cutout locked to canvas bottom-crop geometry (crops baked 225px bottom fade) */
+.portrait-cover > img {
+  top: var(--hero-img-top);
+  left: 0;
+  right: 0;
+  bottom: -112px;
+  width: 100%;
+  height: calc(100% - var(--hero-img-top) + 112px);
+  max-height: none;
+  object-fit: contain;
+  object-position: var(--hero-img-pos);
+  z-index: 2;
+  opacity: 1;
+}
+
+.portrait-cover.hero-canvas-ready > img {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Layer 2 & 3: Interactive hit layer & dual-portrait liquid-metaball canvas */
+.portrait-cover .hero-peek {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: default;
+  touch-action: pan-y;
+}
+
+.portrait-cover .hero-portrait-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+/* Translucent HUD lets sweeping Layer 1 contours read softly behind AA+ Deep Pine ink */
+.portrait-cover .river-hud {
+  z-index: 3;
+  background-color: rgba(246, 245, 240, 0.78);
+  color: #245747;
+  box-shadow: none;
+}
+
+@media (max-width: 700px) {
+  .river.portrait-cover {
+    height: 100svh;
+    min-height: 584px;
+    margin-top: -64px;
+    --hero-img-top: 132px;
+    --hero-img-pos: 50% bottom;
+  }
+
+  .portrait-cover h1 {
+    left: var(--edge);
+    right: var(--edge);
+    top: 82px;
+    bottom: auto;
+    z-index: 1;
+    transform: none;
+  }
+
+  .portrait-cover > img {
+    top: var(--hero-img-top);
+    left: -21%;
+    right: auto;
+    bottom: -90px;
+    width: 142%;
+    height: calc(100% - var(--hero-img-top) + 90px);
+    max-height: none;
+    object-fit: contain;
+    object-position: var(--hero-img-pos);
+    transform: none;
+  }
+
+  .portrait-cover .river-hud {
+    bottom: 12px;
+    left: var(--edge);
+    padding: 6px 12px 6px 32px;
+    background-color: rgba(246, 245, 240, 0.88);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-canvas .mast {
+    transition: none;
+  }
+
+  .portrait-cover h1,
+  .portrait-cover > img {
+    transform: none !important;
+  }
+}

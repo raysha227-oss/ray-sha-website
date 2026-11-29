@@ -21,7 +21,7 @@ export function SignatureScrollStage() {
       frame = 0;
       lastTime = 0;
       outer!.style.setProperty("--p", "0.72");
-      outer!.style.setProperty("--photo-scale", "0.86");
+      outer!.style.setProperty("--photo-scale", "0.94");
       outer!.style.setProperty("--sig", "1");
       outer!.style.setProperty("--outro", "0");
       outer!.style.setProperty("--mq-a", "0px");
@@ -38,24 +38,24 @@ export function SignatureScrollStage() {
     }
 
     function applyProgress(p: number) {
-      // Beat 1 (0 -> 0.34): photo shrinks smoothly from 1.24 -> 0.84
+      // Beat 1 (0 -> 0.34): photo shrinks smoothly from 1.16 -> 0.94
       const shrinkT = Math.max(0, Math.min(1, p / 0.34));
       const shrinkEase = 1 - Math.pow(1 - shrinkT, 3);
-      const photoScale = 1.24 - shrinkEase * 0.4;
+      const photoScale = 1.16 - shrinkEase * 0.22;
 
-      // Beat 2 (0.12 -> 0.92): opposing display letters glide from 0 offset with cubic ease
+      // Beat 2 (0.12 -> 0.92): opposing display letters glide ±420px with cubic ease
       const mqT = Math.max(0, Math.min(1, (p - 0.12) / 0.8));
       const mqEase =
         mqT < 0.5 ? 4 * mqT * mqT * mqT : 1 - Math.pow(-2 * mqT + 2, 3) / 2;
-      const mqShift = mqEase * 460;
+      const mqShift = mqEase * 420;
 
       // Beat 3 (0.30 -> 0.76): Ray's signature draws itself stroke-by-stroke across the portrait
       const sigT = Math.max(0, Math.min(1, (p - 0.3) / 0.46));
       const sigEase =
         sigT < 0.5 ? 2 * sigT * sigT : 1 - Math.pow(-2 * sigT + 2, 2) / 2;
 
-      // Beat 4 (0.78 -> 1.0): clean outro lift & settle
-      const outroT = Math.max(0, Math.min(1, (p - 0.78) / 0.22));
+      // Beat 4 (0.82 -> 1.0): clean outro reveal while keeping signature at full opacity
+      const outroT = Math.max(0, Math.min(1, (p - 0.82) / 0.18));
       const outroEase = 1 - Math.pow(1 - outroT, 3);
 
       outer!.style.setProperty("--p", p.toFixed(4));
@@ -142,14 +142,21 @@ export function SignatureScrollStage() {
         <div className="sig-marquee" aria-hidden="true">
           <div className="sig-marquee-row sig-row-a">
             <span>
-              <em>Lower the economic friction</em> · Build correct systems ·{" "}
-              <em>Lower the economic friction</em> · Build correct systems ·
+              {Array.from({ length: 4 }, (_, index) => (
+                <span key={index}>
+                  Lower the economic friction · Build correct systems ·{" "}
+                </span>
+              ))}
             </span>
           </div>
           <div className="sig-marquee-row sig-row-b">
             <span>
-              KIRIGAMI · SENSORS · ERHU · PAINTING · TAKE THE LONG WAY HOME ·
-              KIRIGAMI · SENSORS · ERHU ·
+              {Array.from({ length: 4 }, (_, index) => (
+                <span key={index}>
+                  KIRIGAMI · SENSORS · ERHU · PAINTING · TAKE THE LONG WAY HOME
+                  ·{" "}
+                </span>
+              ))}
             </span>
           </div>
         </div>

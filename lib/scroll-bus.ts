@@ -59,3 +59,20 @@ export function scrollToElement(el: HTMLElement, offset = -72) {
     el.scrollIntoView({ behavior: "auto", block: "start" });
   }
 }
+
+export function scrollToY(y: number, immediate = false) {
+  const clamped = Math.max(0, Math.round(y));
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (activeLenis && !reduced) {
+    activeLenis.scrollTo(clamped, {
+      immediate,
+      duration: immediate ? 0 : 0.85,
+    });
+  } else {
+    window.scrollTo(0, clamped);
+  }
+}
+
+export function resizeSmoothScroll() {
+  activeLenis?.resize();
+}
