@@ -27,36 +27,38 @@
   object-position: 50% 50%;
 }
 
-/* 2. True Scroll-Linked Zoom-Out & Organically Scattered Collage */
-.off-track .ot-collage-section {
-  --zoom-p: 0;
-  --zoom-e: 0;
+/* 2. Lando 1:1 Sticky Horizontal Right-Scrolling Scattered Collage (Desktop + Mobile) */
+.off-track .ot-collage-section.ot-hscroll-stage {
+  --pan-p: 0;
+  --focal-settle: 0;
   position: relative;
-  height: 180vh;
+  height: 260vh;
   background: #f6f5f0;
   color: #111211;
   border-bottom: 1px solid rgba(17, 18, 17, 0.12);
 }
 
-.off-track .ot-collage-sticky {
+.off-track .ot-collage-sticky.ot-hscroll-sticky {
   position: sticky;
   top: 64px;
   height: calc(100svh - 64px);
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   overflow: hidden;
-  padding: clamp(14px, 2vh, 22px) 0 clamp(12px, 1.8vh, 20px);
+  padding: clamp(14px, 2vh, 22px) 0 clamp(12px, 1.8vh, 18px);
 }
 
-.off-track .ot-collage-top {
+.off-track .ot-collage-top.ot-hscroll-hud {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 20px;
   padding-inline: var(--edge);
-  margin-bottom: clamp(8px, 1.2vh, 14px);
+  margin-bottom: clamp(6px, 1vh, 12px);
   position: relative;
   z-index: 8;
+  flex-shrink: 0;
 }
 
 .off-track .ot-collage-title {
@@ -91,16 +93,6 @@
   font-size: 1.04em;
   line-height: 0.94;
   text-transform: none;
-}
-
-.off-track .ot-collage-note {
-  margin: 2px 0 0;
-  font-family: Inter, sans-serif;
-  font-weight: 400;
-  font-size: 13px;
-  line-height: 1.45;
-  color: #565953;
-  max-width: 56ch;
 }
 
 .off-track .ot-collage-progress {
@@ -139,65 +131,138 @@
   will-change: transform;
 }
 
-.off-track .ot-collage-canvas {
+.off-track .ot-hscroll-viewport {
   position: relative;
   flex: 1;
   min-height: 0;
   width: 100%;
   overflow: hidden;
+  display: flex;
+  align-items: stretch;
 }
 
-.off-track .ot-collage-card {
-  --e: var(--card-e, var(--zoom-e, 0));
-  --inv: calc(1 - var(--e));
+.off-track .ot-hscroll-track {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  height: 100%;
+  width: max-content;
+  padding: clamp(10px, 2vh, 22px) clamp(32px, 5vw, 84px);
+  will-change: transform;
+}
+
+.off-track .ot-hscroll-card {
   appearance: none;
   background: transparent;
   border: 0;
   padding: 0;
-  margin: 0;
+  margin: 0 0 0 var(--gap-d, 48px);
   text-align: left;
-  font: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
   color: inherit;
   cursor: pointer;
   box-shadow: none;
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  width: var(--w);
-  z-index: var(--z, 2);
+  position: relative;
+  flex: 0 0 auto;
+  z-index: var(--z, 3);
   display: grid;
-  gap: 5px;
+  gap: 6px;
   transform-origin: center center;
-}
-
-.off-track .ot-collage-card:not(.ot-collage-focal) {
   transform: translate3d(
-      calc(-50% + var(--inv) * var(--ix, 0vw)),
-      calc(
-        -50% + var(--inv) * var(--iy, 0vh) + (var(--zoom-p, 0) - 0.5) *
-          (1 - var(--depth, 1)) * 240px
-      ),
+      calc((var(--pan-p, 0) - 0.5) * var(--depth-tier, 0) * var(--px-d, 0px)),
+      var(--oy-d, 0px),
       0
     )
-    scale(calc(0.76 + var(--e) * 0.24))
-    rotate(
-      calc(var(--r0, 0deg) + var(--e) * (var(--r1, 0deg) - var(--r0, 0deg)))
-    );
-  opacity: calc(0.16 + var(--e) * 0.84);
-  will-change: transform, opacity;
-}
-
-.off-track .ot-collage-card.ot-collage-focal {
-  z-index: 6;
-  transform: translate3d(
-      -50%,
-      calc(-50% + (var(--zoom-p, 0) - 0.5) * (1 - var(--depth, 1)) * 240px),
-      0
-    )
-    scale(calc(1.48 - var(--zoom-e, 0) * 0.58))
-    rotate(calc(var(--zoom-e, 0) * var(--r1, -0.8deg)));
-  opacity: 1;
+    rotate(var(--tilt, 0deg));
   will-change: transform;
+}
+
+.off-track .ot-hscroll-card.ot-hscroll-focal {
+  margin-left: 0;
+  transform: translate3d(0, var(--oy-d, 0px), 0)
+    scale(calc(1.09 - var(--focal-settle, 0) * 0.09))
+    rotate(calc(var(--tilt, -0.6deg) * var(--focal-settle, 0)));
+}
+
+/* Varied Lando-style editorial scale tiers */
+.off-track .ot-hscroll-card.ot-tier-hero {
+  width: clamp(320px, 30vw, 440px);
+}
+
+.off-track .ot-hscroll-card.ot-tier-large {
+  width: clamp(255px, 23.5vw, 345px);
+}
+
+.off-track .ot-hscroll-card.ot-tier-mid {
+  width: clamp(220px, 19.5vw, 290px);
+}
+
+.off-track .ot-hscroll-card.ot-tier-accent {
+  width: clamp(175px, 15.8vw, 235px);
+}
+
+/* Vertical lane stagger inside sticky viewport */
+.off-track .ot-lane-high {
+  align-self: flex-start;
+  padding-top: clamp(4px, 1.2vh, 14px);
+}
+
+.off-track .ot-lane-mid-high,
+.off-track .ot-lane-mid,
+.off-track .ot-lane-mid-low {
+  align-self: center;
+}
+
+.off-track .ot-lane-low {
+  align-self: flex-end;
+  padding-bottom: clamp(4px, 1.4vh, 16px);
+}
+
+/* Floating chapter editorial micro-notes in negative space */
+.off-track .ot-hscroll-note {
+  flex: 0 0 auto;
+  width: clamp(185px, 15.5vw, 236px);
+  margin: 0 0 0 var(--gap-d, 52px);
+  display: grid;
+  gap: 8px;
+  color: #242624;
+  transform: translate3d(
+    calc((var(--pan-p, 0) - 0.5) * var(--depth-tier, 0) * var(--px-d, 0px)),
+    var(--oy-d, 0px),
+    0
+  );
+  will-change: transform;
+}
+
+.off-track .ot-hscroll-note-rule {
+  display: block;
+  width: 28px;
+  height: 2px;
+  background: #245747;
+}
+
+.off-track .ot-hscroll-note-kicker {
+  font-family: var(--font-caption);
+  font-weight: 600;
+  font-size: 9.5px;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "zero" 0;
+  color: #245747;
+}
+
+.off-track .ot-hscroll-note p {
+  margin: 0;
+  font-family: Inter, sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #4a4d48;
 }
 
 .off-track .ot-card-tag {
@@ -240,6 +305,15 @@
   transition: border-color 180ms ease;
 }
 
+.off-track .ot-card-zoom {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scale(1.07)
+    translate3d(calc((var(--pan-p, 0) - var(--anchor-p, 0.5)) * -24px), 0, 0);
+  will-change: transform;
+}
+
 .off-track .ot-card-frame img {
   display: block;
   width: 100%;
@@ -248,26 +322,58 @@
   transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.off-track .ot-collage-card:is(:hover, :focus-visible) {
+.off-track .ot-hscroll-card:is(:hover, :focus-visible) {
   z-index: 12;
   outline: none;
 }
 
-.off-track .ot-collage-card:is(:hover, :focus-visible) .ot-card-frame {
+.off-track .ot-hscroll-card:is(:hover, :focus-visible) .ot-card-frame {
   border-color: #245747;
 }
 
-.off-track .ot-collage-card:focus-visible .ot-card-frame {
+.off-track .ot-hscroll-card:focus-visible .ot-card-frame {
   outline: 2px solid #245747;
   outline-offset: 2px;
 }
 
-.off-track .ot-collage-card:is(:hover, :focus-visible) .ot-card-frame img {
+.off-track .ot-hscroll-card:is(:hover, :focus-visible) .ot-card-frame img {
   transform: scale(1.035);
 }
 
-.off-track .ot-collage-card:is(:hover, :focus-visible) .ot-card-tag {
+.off-track .ot-hscroll-card:is(:hover, :focus-visible) .ot-card-tag {
   color: #111211;
+}
+
+/* Sticky horizontal stage bottom status strip */
+.off-track .ot-hscroll-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-inline: var(--edge);
+  padding-top: 8px;
+  border-top: 1px solid rgba(17, 18, 17, 0.09);
+  flex-shrink: 0;
+}
+
+.off-track .ot-hscroll-foot-chapter,
+.off-track .ot-hscroll-foot-hint {
+  font-family: var(--font-caption);
+  font-weight: 500;
+  font-size: 9.5px;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "zero" 0;
+}
+
+.off-track .ot-hscroll-foot-chapter {
+  color: #245747;
+}
+
+.off-track .ot-hscroll-foot-hint {
+  color: #6b6e68;
 }
 
 /* Lightbox GPU entrance choreography & caption bar for collage frames */
@@ -366,6 +472,9 @@
 .off-track .ot-card-tag,
 .off-track .ot-card-tag em,
 .off-track .ot-collage-tag,
+.off-track .ot-hscroll-note-kicker,
+.off-track .ot-hscroll-foot-chapter,
+.off-track .ot-hscroll-foot-hint,
 .off-track small {
   font-variant-numeric: tabular-nums;
   font-feature-settings: "zero" 0;
@@ -553,25 +662,26 @@
   }
 }
 
-/* Mobile (<= 780px): True scroll-linked zoom-out & 2-col asymmetric scattered collage */
+/* Mobile (<= 780px): Sticky horizontal right-scrolling scattered track with 0px page overflow */
 @media (max-width: 780px) {
-  .off-track .ot-collage-section {
-    height: auto;
-    padding-block: 18px 24px;
+  .off-track .ot-collage-section.ot-hscroll-stage {
+    height: 240vh;
+    padding-block: 0;
   }
 
-  .off-track .ot-collage-sticky {
-    position: static;
-    height: auto;
-    overflow: visible;
-    padding: 0;
+  .off-track .ot-collage-sticky.ot-hscroll-sticky {
+    position: sticky;
+    top: 64px;
+    height: calc(100svh - 64px);
+    overflow: hidden;
+    padding: 12px 0 12px;
   }
 
-  .off-track .ot-collage-top {
+  .off-track .ot-collage-top.ot-hscroll-hud {
     flex-direction: column;
     align-items: flex-start;
-    gap: 8px;
-    margin-bottom: 10px;
+    gap: 6px;
+    margin-bottom: 6px;
   }
 
   .off-track .ot-collage-progress {
@@ -588,69 +698,57 @@
     width: auto;
   }
 
-  .off-track .ot-collage-canvas {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px 10px;
-    align-items: start;
-    padding: 16px var(--edge) 10px;
-    overflow-x: clip;
-    overflow-y: visible;
+  .off-track .ot-hscroll-track {
+    padding: 12px var(--edge);
   }
 
-  .off-track .ot-collage-card {
-    position: relative;
-    left: auto;
-    top: auto;
-    width: 100%;
-    z-index: 2;
-    gap: 4px;
-  }
-
-  .off-track .ot-collage-card.ot-collage-focal {
-    grid-column: 1 / -1;
-    width: 90%;
-    justify-self: center;
-    margin-bottom: 6px;
-    z-index: 4;
-    transform: translate3d(0, 0, 0) scale(calc(1.08 - var(--zoom-p, 0) * 0.14))
-      rotate(calc(var(--zoom-p, 0) * var(--mtilt, -0.5deg)));
-  }
-
-  .off-track .ot-collage-card.ot-collage-focal .ot-card-frame {
-    max-height: 205px;
-  }
-
-  .off-track .ot-collage-card:not(.ot-collage-focal) {
-    margin-top: calc(var(--moffset, 0px) * 0.45);
+  .off-track .ot-hscroll-card,
+  .off-track .ot-hscroll-card.ot-tier-hero,
+  .off-track .ot-hscroll-card.ot-tier-large,
+  .off-track .ot-hscroll-card.ot-tier-mid,
+  .off-track .ot-hscroll-card.ot-tier-accent {
+    width: var(--wm, 60vw);
+    max-width: 280px;
+    margin: 0 0 0 var(--gap-m, 24px);
+    gap: 5px;
     transform: translate3d(
-        calc(var(--inv) * var(--mdx, 0px)),
-        calc(
-          var(--inv) * var(--mdy, 14px) + (var(--zoom-p, 0) - 0.5) *
-            (1 - var(--depth, 1)) * 120px
-        ),
+        calc((var(--pan-p, 0) - 0.5) * var(--depth-tier, 0) * var(--px-m, 0px)),
+        var(--oy-m, 0px),
         0
       )
-      scale(calc(0.9 + var(--e) * 0.1))
-      rotate(calc(var(--e) * var(--mtilt, 0deg)));
-    opacity: calc(0.62 + var(--e) * 0.38);
+      rotate(var(--tilt, 0deg));
   }
 
-  .off-track .ot-collage-card:not(.ot-collage-focal) .ot-card-frame {
-    max-height: 158px;
+  .off-track .ot-hscroll-card.ot-hscroll-focal {
+    margin-left: 0;
+    transform: translate3d(0, var(--oy-m, 0px), 0)
+      scale(calc(1.07 - var(--focal-settle, 0) * 0.07))
+      rotate(calc(var(--tilt, -0.6deg) * var(--focal-settle, 0)));
   }
 
-  /* Break 9 surrounding cards cleanly: 2+2+2 + 1 compact wide breather (#08) + 2 */
-  .off-track .ot-collage-card:nth-child(8) {
-    grid-column: 1 / -1;
-    width: 80%;
-    justify-self: end;
-    margin-top: 2px;
+  .off-track .ot-hscroll-note {
+    width: 56vw;
+    max-width: 224px;
+    margin: 0 0 0 var(--gap-m, 26px);
+    transform: translate3d(
+      calc((var(--pan-p, 0) - 0.5) * var(--depth-tier, 0) * var(--px-m, 0px)),
+      var(--oy-m, 0px),
+      0
+    );
   }
 
-  .off-track .ot-collage-card:nth-child(8) .ot-card-frame {
-    aspect-ratio: 16 / 9 !important;
-    max-height: 145px;
+  .off-track .ot-hscroll-note p {
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .off-track .ot-card-zoom {
+    transform: scale(1.06)
+      translate3d(calc((var(--pan-p, 0) - var(--anchor-p, 0.5)) * -16px), 0, 0);
+  }
+
+  .off-track .ot-hscroll-foot {
+    padding-top: 6px;
   }
 
   /* Compact Subject Index on Mobile */
@@ -769,42 +867,56 @@
     transform: none !important;
   }
 
-  .off-track .ot-collage-section {
-    --zoom-p: 1 !important;
-    --zoom-e: 1 !important;
-    height: auto;
-    padding-block: 28px 36px;
+  .off-track .ot-collage-section.ot-hscroll-stage {
+    height: auto !important;
+    padding-block: 24px 32px;
   }
 
-  .off-track .ot-collage-card {
-    --card-e: 1 !important;
-  }
-
-  .off-track .ot-collage-sticky {
+  .off-track .ot-collage-sticky.ot-hscroll-sticky {
     position: static;
     height: auto;
     overflow: visible;
+    padding: 0;
   }
 
   .off-track .ot-collage-bar span {
     transform: scaleX(1) !important;
   }
 
-  .off-track .ot-collage-canvas {
-    min-height: clamp(560px, 68vh, 700px);
+  .off-track .ot-hscroll-viewport {
+    overflow: visible;
+    display: block;
   }
 
-  .off-track .ot-collage-card:not(.ot-collage-focal) {
-    transform: translate3d(-50%, -50%, 0) scale(1) rotate(var(--r1, 0deg)) !important;
-    opacity: 1 !important;
+  .off-track .ot-hscroll-track {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    align-items: start;
+    width: 100%;
+    height: auto;
+    padding: 16px var(--edge) 20px;
+    transform: none !important;
   }
 
-  .off-track .ot-collage-card.ot-collage-focal {
-    transform: translate3d(-50%, -50%, 0) scale(0.9) rotate(var(--r1, -0.8deg)) !important;
-    opacity: 1 !important;
+  .off-track .ot-hscroll-card,
+  .off-track .ot-hscroll-card.ot-tier-hero,
+  .off-track .ot-hscroll-card.ot-tier-large,
+  .off-track .ot-hscroll-card.ot-tier-mid,
+  .off-track .ot-hscroll-card.ot-tier-accent,
+  .off-track .ot-hscroll-card.ot-hscroll-focal,
+  .off-track .ot-hscroll-note {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    align-self: start;
+    transform: none !important;
   }
 
+  .off-track .ot-card-zoom,
   .off-track .ot-card-frame img {
+    transform: none !important;
     transition: none !important;
   }
 
@@ -821,14 +933,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) and (max-width: 780px) {
-  .off-track .ot-collage-canvas {
-    min-height: 0;
+  .off-track .ot-hscroll-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
 
-  .off-track .ot-collage-card,
-  .off-track .ot-collage-card.ot-collage-focal,
-  .off-track .ot-collage-card:not(.ot-collage-focal) {
-    transform: rotate(var(--mtilt, 0deg)) !important;
-    opacity: 1 !important;
+  .off-track .ot-hscroll-note {
+    grid-column: 1 / -1;
   }
 }
