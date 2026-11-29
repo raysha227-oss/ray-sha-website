@@ -72,23 +72,13 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
-        <section
-          className="about-colophon"
-          aria-label="Design and motion reference"
-        >
-          <small>Colophon{" // "}Design &amp; motion reference</small>
+        <aside className="about-colophon" aria-label="Colophon">
           <p>
-            Every photograph, hardware build, painting, and line of writing on
-            this site is my own. Typography is set in open-source Barlow
-            Condensed, Instrument Serif, Inter, and JetBrains Mono over an
-            Obsidian, Light Gallery, and Field Pine palette anchored by my
-            kirigami fold mark and handwritten signature. The scroll-linked
-            choreography and smooth-scroll physics draw open craft inspiration
-            from contemporary motorsport editorial web design—rebuilt from
-            scratch in Next.js, CSS, and Lenis with zero shared assets, code, or
-            affiliation.
+            Colophon: Built from scratch in React and TypeScript with Lenis
+            smooth scroll; spatial pacing and kinetic choreography draw
+            inspiration from contemporary motorsport editorial sites.
           </p>
-        </section>
+        </aside>
       </main>
       <SiteFooter />
     </div>
