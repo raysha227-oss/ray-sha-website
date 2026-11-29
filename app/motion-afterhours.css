@@ -1,6 +1,6 @@
-/* Lando 1:1 Off Track Stage 2 — Sticky Horizontal Subject Chapters, Filter HUD & Hard Locks */
+/* After Hours Stage 2 — Sticky Horizontal Subject Chapters, Filter HUD & Hard Locks */
 
-/* Explicit tabular non-slashed zero cascade lock across all Off Track Stage 2 indices & captions */
+/* Explicit tabular non-slashed zero cascade lock across all After Hours Stage 2 indices & captions */
 .off-track .ot-chapters-count,
 .off-track .ot-chapters-foot-label,
 .off-track .ot-chapters-foot-hint,
@@ -16,7 +16,7 @@
   font-feature-settings: "zero" 0;
 }
 
-/* 3. Stage 2 — Lando 1:1 Sticky Horizontal Right-Scrolling Subject Chapters & Pinned Filter HUD */
+/* 3. Stage 2 — Sticky Horizontal Right-Scrolling Subject Chapters & Pinned Filter HUD */
 .off-track .ot-chapters-stage {
   --hud-opacity: 1;
   position: relative;
@@ -535,7 +535,7 @@
   white-space: normal;
 }
 
-/* Lando Alternating Multi-Scale Lanes & Ratios */
+/* Alternating Multi-Scale Lanes & Ratios */
 .off-track .ot-chapters-stage .subject .print.ot-slot-high {
   align-self: flex-start;
   margin-top: clamp(6px, 1.8vh, 22px);

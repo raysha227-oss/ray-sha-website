@@ -4,11 +4,11 @@ import { siteMetadata } from "@/lib/metadata/site";
 import "./globals.css";
 import "./editorial.css";
 import "./atlas.css";
-import "./lando-core.css";
-import "./lando-hero.css";
-import "./lando-work.css";
-import "./lando-offtrack-stage1.css";
-import "./lando-offtrack.css";
+import "./motion-core.css";
+import "./motion-hero.css";
+import "./motion-work.css";
+import "./motion-afterhours-stage1.css";
+import "./motion-afterhours.css";
 import { SmoothScroll, CurtainTransition } from "@/components/layout/motion";
 
 export const metadata: Metadata = {

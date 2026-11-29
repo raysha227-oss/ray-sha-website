@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     "A collected record of Ray Sha’s research, engineering, school media, and community activities.",
 };
 
-const SEASONS_LEDGER = [
+const MILESTONES_LEDGER = [
   [
     "2026",
     "Grade 12",
@@ -148,11 +148,11 @@ export default function WorkPage() {
         </SpreadHeading>
         <WorkStatStage />
 
-        <section className="seasons-plain" aria-label="Seasons and milestones">
+        <section className="seasons-plain" aria-label="Years and milestones">
           <div className="seasons-plain-head">
             <small>2023–2026{" // "}Record</small>
             <h2>
-              Seasons &amp; <em>milestones</em>
+              Years &amp; <em>milestones</em>
             </h2>
           </div>
           <div className="seasons-table" role="table">
@@ -162,7 +162,7 @@ export default function WorkPage() {
               <span role="columnheader">Role / Honors</span>
               <span role="columnheader">Focus</span>
             </div>
-            {SEASONS_LEDGER.map(([year, grade, role, focus]) => (
+            {MILESTONES_LEDGER.map(([year, grade, role, focus]) => (
               <div key={year} className="seasons-row" role="row">
                 <strong role="cell">{year}</strong>
                 <span role="cell">{grade}</span>

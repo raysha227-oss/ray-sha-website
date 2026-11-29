@@ -1,4 +1,4 @@
-/* Lando 1:1 Work, Project Pages, About Sticky Bio & Notes Overrides */
+/* Motion Work, Project Pages, About Sticky Bio & Notes Overrides */
 
 /* 1. WorkStatStage — non-interactive metrics, flat crisp surfaces */
 .work-stat-stage .stat-stage-cell {
@@ -63,7 +63,7 @@
   margin-top: 8px;
 }
 
-/* 3. Lando /on-track Ledger Row — 120ms Field Pine Flood & Zero-Teleport Elliptical Preview */
+/* 3. Field Work Ledger Row — 120ms Field Pine Flood & Zero-Teleport Elliptical Preview */
 .ledger-row {
   box-shadow: none;
   transition:
@@ -735,6 +735,39 @@
     aspect-ratio: 4 / 5;
     object-fit: cover;
     object-position: 50% 20%;
+  }
+}
+
+/* Transparent Design & Motion Reference colophon on /about */
+.about-colophon {
+  margin: clamp(32px, 4vw, 56px) var(--edge) clamp(48px, 6vw, 80px);
+  padding-top: 20px;
+  border-top: 1px solid var(--border-hairline, rgba(244, 243, 238, 0.14));
+  display: grid;
+  grid-template-columns: minmax(180px, 280px) minmax(0, 62ch);
+  gap: 12px clamp(20px, 4vw, 48px);
+  align-items: baseline;
+  box-shadow: none;
+}
+.about-colophon small {
+  font-family: var(--font-caption);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #74b49b;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "zero" 0;
+}
+.about-colophon p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-muted, #b8b8b0);
+}
+@media (max-width: 800px) {
+  .about-colophon {
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 }
 

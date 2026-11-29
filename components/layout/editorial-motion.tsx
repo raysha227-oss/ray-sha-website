@@ -151,7 +151,7 @@ export function EditorialMotion() {
         : 1 / 60;
       lastFrameTime = now;
 
-      // Frame-independent chase lerp matching Lando tau = 129ms (alpha_60 = 0.12)
+      // Frame-independent chase lerp (tau = 129ms, alpha_60 = 0.12)
       const chaseEase = 1 - Math.exp(-7.75 * dt);
       x += (goalX - x) * chaseEase;
       y += (goalY - y) * chaseEase;

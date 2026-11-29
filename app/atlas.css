@@ -1918,7 +1918,7 @@ button.ledger-row{width:100%;text-align:left;cursor:pointer}.motto{background:#1
 .ray-mark { display: block; height: auto; pointer-events: none; }
 .mast .ray-mark { width: 32px; stroke: none; }
 
-/* WorkStatStage — Lando on-track inspired interactive numeral & cursor photo trail */
+/* WorkStatStage — interactive numeral & cursor photo trail */
 .work-stat-stage {
   position: relative;
   display: block;
@@ -2029,7 +2029,7 @@ button.ledger-row{width:100%;text-align:left;cursor:pointer}.motto{background:#1
   color: #74b49b;
 }
 
-/* KineticManifesto — Lando on-track inspired scroll-lit monumental statement */
+/* KineticManifesto — scroll-lit monumental statement */
 .kinetic-manifesto {
   background: #0a0b0a;
   color: #f4f3ee;
@@ -2092,7 +2092,7 @@ button.ledger-row{width:100%;text-align:left;cursor:pointer}.motto{background:#1
   }
 }
 
-/* Seamless light-canvas header on Home (matches Lando's integrated top bar) */
+/* Seamless light-canvas header on Home */
 .home-canvas .mast {
   background: #f6f5f0;
   color: #111211;
@@ -2108,7 +2108,7 @@ button.ledger-row{width:100%;text-align:left;cursor:pointer}.motto{background:#1
   fill: #111211;
 }
 
-/* Field Pine CTA pill (Lando's signature accent action) */
+/* Field Pine CTA pill (primary accent action) */
 .pine-pill,
 .intro-strip a.pine-pill {
   display: inline-flex;
@@ -2140,7 +2140,7 @@ button.ledger-row{width:100%;text-align:left;cursor:pointer}.motto{background:#1
   margin-top: 32px;
 }
 
-/* Lando-inspired Field Pine framed Obsidian footer across all pages */
+/* Field Pine framed Obsidian footer across all pages */
 .atlas .closing {
   display: block;
   background: #74b49b;
@@ -2267,7 +2267,7 @@ button.ledger-row{width:100%;text-align:left;cursor:pointer}.motto{background:#1
   text-transform: uppercase;
 }
 
-/* Plain tabular seasons listing (Lando F1 SEASONS — no hover photos, no clicking) */
+/* Plain tabular years & milestones listing (no hover photos, no clicking) */
 .seasons-plain {
   padding: clamp(56px, 7vw, 104px) var(--edge);
   background: #0a0b0a;
@@ -2418,7 +2418,7 @@ button.ledger-row{width:100%;text-align:left;cursor:pointer}.motto{background:#1
   color: #9e9e97;
 }
 
-/* ArtifactsHall — Lando Helmets Hall of Fame 4-card click-to-inspect grid */
+/* ArtifactsHall — Selected builds 4-card click-to-inspect grid */
 .artifacts-hall {
   padding: clamp(64px, 8vw, 120px) var(--edge);
   background: #0a0b0a;
@@ -2702,7 +2702,7 @@ button.ledger-row{width:100%;text-align:left;cursor:pointer}.motto{background:#1
   will-change: opacity;
 }
 
-/* OffTrackReel — Lando off-track inspired airy asymmetric horizontal scroll with center-focus scaling */
+/* OffTrackReel — airy asymmetric horizontal scroll with center-focus scaling */
 .ot-reel-section {
   position: relative;
   height: 260vh;
@@ -2885,7 +2885,7 @@ button.ledger-row{width:100%;text-align:left;cursor:pointer}.motto{background:#1
   }
 }
 
-/* Lando-inspired restrained editorial photo proportions (more gallery whitespace, less viewport bloat) */
+/* Restrained editorial photo proportions (more gallery whitespace, less viewport bloat) */
 .river-break {
   display: block;
   width: min(1120px, calc(100% - 2 * var(--edge)));
@@ -2958,7 +2958,7 @@ button.ledger-row{width:100%;text-align:left;cursor:pointer}.motto{background:#1
   }
 }
 
-/* SignatureScrollStage — Lando message stage: shrink photo -> scrolling back letters -> live-signed signature -> outro */
+/* SignatureScrollStage — message stage: shrink photo -> scrolling back letters -> live-signed signature -> outro */
 .sig-stage {
   --p: 0;
   --photo-scale: 1.2;

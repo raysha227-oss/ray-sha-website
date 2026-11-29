@@ -178,7 +178,7 @@ export function ArtifactsHall() {
         <div>
           <small>Build archive{" // "}Click to inspect</small>
           <h2>
-            Builds <em>Hall of Fame</em>
+            Selected <em>builds</em>
           </h2>
         </div>
         <p>

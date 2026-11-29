@@ -213,7 +213,7 @@ export function OffTrackReel() {
       if (mqReduce.matches) return;
       const { isMobile, startOffsetX, startCyRel, endCyRel } = metrics;
 
-      // Exact Lando-style shrinking scale curve (never mutating width/height!)
+      // Smooth shrinking scale curve (never mutating width/height!)
       const minScale = isMobile ? 0.3 : 0.145;
       const scale = minScale + (1 - minScale) * Math.pow(1 - p, 1.55);
 
@@ -366,7 +366,7 @@ export function OffTrackReel() {
         );
         stage!.style.setProperty("--ot-mobile-spacer", `${clearPx}px`);
       } else {
-        // ~68px overlap on desktop keeps upper half of "hours" crisp on #F6F5F0 (Lando 1:1)
+        // ~68px overlap on desktop keeps upper half of "hours" crisp on #F6F5F0
         cardTop0Rel = Math.max(122, h1BottomRel - 68);
         stage!.style.removeProperty("--ot-mobile-spacer");
       }
@@ -440,7 +440,7 @@ export function OffTrackReel() {
       className="ot-stage1"
       aria-label="After Hours opening spread and focal flipbook"
     >
-      {/* Band 1A — Lando 1:1 Opening Spread (faint contours via .spread-head::before) */}
+      {/* Band 1A — Opening Spread (faint contours via .spread-head::before) */}
       <header className="spread-head ot-open-head">
         <h1 ref={h1Ref} className="ot-open-h1">
           After <em>hours</em>

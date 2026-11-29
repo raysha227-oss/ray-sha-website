@@ -1,4 +1,4 @@
-/* Lando 1:1 Core Overrides — Header, Full-Screen Menu, Home Hero, Signature Stage, Fanned Deck, Curved Footer, Global Tabular Numerals */
+/* Core Motion Overrides — Header, Full-Screen Menu, Home Hero, Signature Stage, Fanned Deck, Curved Footer, Global Tabular Numerals */
 
 /* -------------------------------------------------------------------------- */
 /* 1. Floating 64px Header, Kirigami Mark, RollingText & Scroll Signatures    */
@@ -71,7 +71,7 @@
   color: #0a0b0a;
 }
 
-/* RollingText — crisp descender clearance, zero copy-paste duplication & Lando deceleration */
+/* RollingText — crisp descender clearance, zero copy-paste duplication & smooth deceleration */
 .rolling {
   position: relative;
 }
