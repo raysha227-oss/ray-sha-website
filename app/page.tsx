@@ -57,7 +57,7 @@ export default function Home() {
             alt="Golden-green rice fields lined by pine trees under a clear sky."
             loading="lazy"
           />
-          <figcaption>Chongming Rice Fields · Shanghai 31.6° N</figcaption>
+          <figcaption>Xingbang Rice Fields · Songjiang 30.92° N</figcaption>
         </figure>
         <section className="artifact-band">
           <div className="artifact-head">
