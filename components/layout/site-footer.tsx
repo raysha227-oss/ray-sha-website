@@ -4,6 +4,14 @@ import { RollingText } from "./rolling-text";
 export function SiteFooter() {
   return (
     <footer className="closing">
+      <svg
+        className="closing-arch"
+        viewBox="0 0 360 36"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="M0 36 C68 36 108 0 180 0 C252 0 292 36 360 36 Z" />
+      </svg>
       <div className="closing-card">
         <nav aria-label="Footer navigation">
           <small>Pages</small>
@@ -30,12 +38,24 @@ export function SiteFooter() {
             </strong>
           </a>
           <div className="footer-bust" aria-hidden="true">
-            <img src="/media/footer-ray.webp" alt="" loading="lazy" />
+            <img
+              src="/media/footer-ray.webp"
+              alt=""
+              width={1100}
+              height={1362}
+              loading="lazy"
+            />
           </div>
+          <a className="pine-pill footer-cta" href="/about">
+            <RollingText>About Ray ↗</RollingText>
+          </a>
         </div>
 
-        <nav aria-label="External links">
+        <nav aria-label="Archive and external links">
           <small>Archive</small>
+          <a href="/work/pesticide-array">
+            <RollingText>Pesticide Array</RollingText>
+          </a>
           <a href="/work/kirigami">
             <RollingText>Kirigami</RollingText>
           </a>

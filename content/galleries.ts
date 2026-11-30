@@ -642,11 +642,12 @@ export const galleries = {
       height: 1200,
     },
     {
-      src: "/media/array-field-setup.webp",
+      src: "/media/array-field-roof.webp",
       alt: "Wiring the portable sensor array on the car roof beside green rice fields.",
-      caption: "Setting up the portable sensor array on the car roof beside the rice plots.",
-      width: 1400,
-      height: 1050,
+      caption:
+        "Setting up the portable sensor array on the car roof beside the rice plots.",
+      width: 900,
+      height: 1200,
     },
     {
       src: "/media/sensors-5.jpg",

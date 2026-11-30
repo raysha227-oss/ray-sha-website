@@ -1,6 +1,10 @@
 "use client";
 import { useEffect, useRef, type ReactNode } from "react";
 
+import { subscribeScroll } from "@/lib/scroll-bus";
+
+const STICKY_OFFSET = 64;
+
 export function HorizontalScrollStage({
   id,
   kicker,
@@ -34,77 +38,158 @@ export function HorizontalScrollStage({
     const mqReduce = matchMedia("(prefers-reduced-motion: reduce)");
     const mqMobile = matchMedia("(max-width: 780px)");
 
+    let vw = window.innerWidth;
+    let vwCenter = vw * 0.5;
+    let startX = 0;
+    let totalShift = 0;
+    let scrollSpan = 1;
+    let trackBaseLeft = 0;
+    let cardCenters: number[] = [];
+
+    let targetProgress = 0;
+    let targetX = 0;
+    let curX = 0;
+    let initialized = false;
+    let rafId = 0;
+    let measureRaf = 0;
+    let lastTime = 0;
+
+    function stopLoop() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      lastTime = 0;
+    }
+
     function resetStatic() {
+      stopLoop();
+      initialized = false;
       outer!.style.height = "";
       track!.style.transform = "none";
-      cards.forEach((c) => c.style.setProperty("--focus", "1"));
+      for (let i = 0; i < cards.length; i++) {
+        cards[i].style.setProperty("--focus", "1");
+      }
       if (barRef.current) barRef.current.style.transform = "scaleX(1)";
     }
 
-    if (mqReduce.matches || mqMobile.matches) {
-      resetStatic();
-      return;
+    function applyVisuals(x: number, progress: number) {
+      track!.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
+      if (barRef.current) {
+        barRef.current.style.transform = `scaleX(${progress.toFixed(4)})`;
+      }
+      const invRadius = 1 / Math.max(1, vw * 0.65);
+      for (let i = 0; i < cards.length; i++) {
+        const screenCenter = trackBaseLeft + (cardCenters[i] ?? 0) + x;
+        const dist = Math.abs(screenCenter - vwCenter) * invRadius;
+        const focus = Math.max(0, Math.min(1, 1 - dist));
+        cards[i].style.setProperty("--focus", focus.toFixed(3));
+      }
     }
 
-    let frame = 0;
+    function tick(now: number) {
+      if (mqReduce.matches || mqMobile.matches) {
+        stopLoop();
+        return;
+      }
+      const dt = lastTime
+        ? Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000))
+        : 1 / 60;
+      lastTime = now;
 
-    function update() {
-      frame = 0;
+      const ease = 1 - Math.exp(-9 * dt);
+      curX += (targetX - curX) * ease;
+
+      const curProgress =
+        totalShift > 0
+          ? Math.max(0, Math.min(1, (startX - curX) / totalShift))
+          : targetProgress;
+
+      if (Math.abs(targetX - curX) > 0.25) {
+        applyVisuals(curX, curProgress);
+        rafId = requestAnimationFrame(tick);
+      } else {
+        curX = targetX;
+        applyVisuals(curX, targetProgress);
+        rafId = 0;
+        lastTime = 0;
+      }
+    }
+
+    function syncTarget() {
+      if (mqReduce.matches || mqMobile.matches) return;
+      const rectTop = outer!.getBoundingClientRect().top;
+      targetProgress = Math.max(
+        0,
+        Math.min(1, (STICKY_OFFSET - rectTop) / scrollSpan),
+      );
+      targetX = startX - targetProgress * totalShift;
+
+      if (!initialized) {
+        initialized = true;
+        curX = targetX;
+        applyVisuals(curX, targetProgress);
+      } else if (!rafId) {
+        lastTime = 0;
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    function measure() {
+      measureRaf = 0;
       if (mqReduce.matches || mqMobile.matches) {
         resetStatic();
         return;
       }
 
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
+      vw = outer!.clientWidth || window.innerWidth;
+      vwCenter = vw * 0.5;
+      const vh = Math.max(360, window.innerHeight - STICKY_OFFSET);
       const trackWidth = track!.scrollWidth;
 
-      // Stage cards to the right so scrolling down glides them in from the right
-      const startX = Math.round(vw * 0.16);
+      // Stage cards slightly right so scrolling down glides them in smoothly
+      startX = Math.round(vw * 0.12);
       const endMargin = Math.max(48, Math.round(vw * 0.06));
       const endX = Math.min(0, vw - trackWidth - endMargin);
-      const totalShift = Math.max(0, startX - endX);
+      totalShift = Math.max(0, startX - endX);
 
-      // Calibrate vertical scroll height proportionally to horizontal travel
-      const desiredHeight = Math.round(vh + Math.max(vh * 0.5, totalShift * 0.85));
+      // Brisk 0.55x vertical-to-horizontal ratio avoids multi-thousand-pixel scroll marathons
+      const desiredHeight = Math.round(
+        vh + Math.max(vh * 0.45, totalShift * 0.55),
+      );
       if (Math.abs(outer!.offsetHeight - desiredHeight) > 4) {
         outer!.style.height = `${desiredHeight}px`;
       }
+      scrollSpan = Math.max(1, desiredHeight - vh);
+      trackBaseLeft = track!.offsetLeft;
+      cardCenters = cards.map(
+        (card) => card.offsetLeft + card.offsetWidth * 0.5,
+      );
 
-      const rect = outer!.getBoundingClientRect();
-      const scrollSpan = Math.max(1, desiredHeight - vh);
-      const progress = Math.max(0, Math.min(1, -rect.top / scrollSpan));
-      const currentX = startX - progress * totalShift;
-
-      track!.style.transform = `translate3d(${currentX.toFixed(1)}px, 0, 0)`;
-      if (barRef.current) {
-        barRef.current.style.transform = `scaleX(${progress.toFixed(4)})`;
-      }
-
-      const vwCenter = vw * 0.5;
-      cards.forEach((card) => {
-        const cr = card.getBoundingClientRect();
-        const cardCenter = cr.left + cr.width * 0.5;
-        const dist = Math.abs(cardCenter - vwCenter) / (vw * 0.65);
-        const focus = Math.max(0, Math.min(1, 1 - dist));
-        card.style.setProperty("--focus", focus.toFixed(3));
-      });
+      syncTarget();
     }
 
-    function queue() {
-      if (!frame) frame = requestAnimationFrame(update);
+    function scheduleMeasure() {
+      if (!measureRaf) measureRaf = requestAnimationFrame(measure);
     }
 
-    const ro = new ResizeObserver(queue);
+    const ro = new ResizeObserver(scheduleMeasure);
     ro.observe(track);
-    update();
-    addEventListener("scroll", queue, { passive: true });
-    addEventListener("resize", queue);
+    measure();
+
+    const unsubScroll = subscribeScroll(syncTarget);
+    addEventListener("resize", scheduleMeasure);
+    mqReduce.addEventListener("change", scheduleMeasure);
+    mqMobile.addEventListener("change", scheduleMeasure);
+
     return () => {
-      cancelAnimationFrame(frame);
+      stopLoop();
+      if (measureRaf) cancelAnimationFrame(measureRaf);
       ro.disconnect();
-      removeEventListener("scroll", queue);
-      removeEventListener("resize", queue);
+      unsubScroll();
+      removeEventListener("resize", scheduleMeasure);
+      mqReduce.removeEventListener("change", scheduleMeasure);
+      mqMobile.removeEventListener("change", scheduleMeasure);
     };
   }, []);
 

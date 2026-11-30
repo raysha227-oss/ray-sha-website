@@ -16,8 +16,8 @@ export default function ProjectPage() {
       photos={galleries.pesticideArray}
       specs={[
         ["Status", "ACTIVE · 2026"],
-        ["Hardware", "CoreS3 · SEN66 · BME688 · Jetson"],
         ["Field tests", "14 · ECUST"],
+        ["Hardware", "CoreS3 · SEN66 · BME688 · Jetson"],
       ]}
     >
       <h2 id="sample-graph-title">Active field research &amp; hardware.</h2>
@@ -35,19 +35,19 @@ export default function ProjectPage() {
         air, then working on sample extraction and analysis as second author.
       </p>
       <p>
-        Building on that fieldwork, I’m developing the portable Pesticide Array
-        combining particulate and gas sensors (CoreS3, SEN66, BME688) with GPS,
-        an RS-485 wind vane and anemometer, and wireless telemetry. Learning the
-        industrial RS-485 protocol and adapting the wind-speed and direction
-        sensors onto my own platform lets me pair air-quality logs with live
-        drift context. I run outdoor dual-node verification tests and use an
-        NVIDIA Jetson developer kit for edge inference alongside QGIS spatial
-        mapping.
+        Building on that fieldwork, my portable CoreS3 + SEN66 + BME688 + GPS
+        platform is actively deployed in 2026 for live particulate, VOC,
+        meteorological, and spray-drift telemetry. Learning the industrial
+        RS-485 protocol and adapting a wind vane and three-cup anemometer onto
+        my own board lets me pair air-quality logs directly with live drift
+        context, alongside outdoor dual-node verification tests, an NVIDIA
+        Jetson developer kit for edge inference, and QGIS spatial mapping.
       </p>
       <p>
-        The hardware build is ongoing. Its current air-quality signals measure
-        environmental conditions and drift context, and have not yet
-        demonstrated pesticide-specific detection.
+        In this active 2026 build, the field telemetry reliably tracks
+        environmental conditions and spray-drift context while ongoing lab
+        calibration works toward pesticide-specific signal separation—it has not
+        yet demonstrated pesticide-specific detection on its own.
       </p>
 
       <aside id="research-note" className="research-short-note">
